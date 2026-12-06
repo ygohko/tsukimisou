@@ -43,7 +43,7 @@ class GoogleDriveFile {
   /// Writes contents as a string.
   Future<void> writeAsString(String contents) async {
     late _AuthenticatableClient client;
-    const platform = LocalPlatform();
+    final platform = NativePlatform.current!;
     if (platform.isDesktop) {
       client = _AuthenticatableDesktopClient();
     } else {
@@ -73,7 +73,7 @@ class GoogleDriveFile {
   /// Reads contents as a string.
   Future<String> readAsString() async {
     late _AuthenticatableClient client;
-    const platform = LocalPlatform();
+    final platform = NativePlatform.current!;
     if (platform.isDesktop) {
       client = _AuthenticatableDesktopClient();
     } else {
@@ -103,7 +103,7 @@ class GoogleDriveFile {
   /// Reads contents as a string with locking.
   Future<String> readAsStringLocked() async {
     late _AuthenticatableClient client;
-    const platform = LocalPlatform();
+    final platform = NativePlatform.current!;
     if (platform.isDesktop) {
       client = _AuthenticatableDesktopClient();
     } else {
@@ -147,7 +147,7 @@ class GoogleDriveFile {
   /// Unlock this file.
   Future<void> unlock() async {
     late _AuthenticatableClient client;
-    const platform = LocalPlatform();
+    final platform = NativePlatform.current!;
     if (platform.isDesktop) {
       client = _AuthenticatableDesktopClient();
     } else {
@@ -288,7 +288,7 @@ class _AuthenticatableDesktopClient extends _AuthenticatableClient {
     }
 
     // Try to refresh credentials
-    const platform = LocalPlatform();
+    final platform = NativePlatform.current!;
     final id = switch (platform.isAndroid) {
       true => ClientId(getIdentifierAndroid(), getSecretAndroid()),
       _ => ClientId(getIdentifier(), getSecret()),
@@ -353,7 +353,7 @@ class _AuthenticatableMobileClient extends _AuthenticatableClient {
     }
 
     final signIn = GoogleSignIn.instance;
-    const platform = LocalPlatform();
+    final platform = NativePlatform.current!;
     final identifier = switch (platform.isAndroid) {
       true => getIdentifierAndroid(),
       _ => getIdentifier(),

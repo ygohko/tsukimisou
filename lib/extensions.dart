@@ -59,6 +59,17 @@ extension AbstractProviding on Platform {
   bool get isApple => isMacOS || isIOS;
 }
 
+extension AbstractProvidingForNative on NativePlatform {
+  /// Returns whether platform is desktop or not.
+  bool get isDesktop => isWindows || isMacOS || isLinux;
+
+  /// Returns whether platform is mobile or not.
+  bool get isMobile => isAndroid || isIOS;
+
+  /// Returns whether platform is developed by Apple or not.
+  bool get isApple => isMacOS || isIOS;
+}
+
 extension ListSorting on List<String> {
   void sortByScores(Map<String, double> scores) {
     sort((aTag, bTag) {

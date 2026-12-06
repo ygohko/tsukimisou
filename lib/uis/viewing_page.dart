@@ -76,7 +76,7 @@ class _ViewingPageState extends State<ViewingPage>
   @override
   void initState() {
     super.initState();
-    const platform = LocalPlatform();
+    final platform = NativePlatform.current!;
     if (platform.isDesktop) {
       HardwareKeyboard.instance.addHandler(_handleKeyboard);
     }
@@ -91,7 +91,7 @@ class _ViewingPageState extends State<ViewingPage>
     _scrollController.dispose();
     _animationController.dispose();
     _textEditingController.dispose();
-    const platform = LocalPlatform();
+    final platform = NativePlatform.current!;
     if (platform.isDesktop) {
       HardwareKeyboard.instance.removeHandler(_handleKeyboard);
     }
@@ -100,7 +100,7 @@ class _ViewingPageState extends State<ViewingPage>
 
   @override
   Widget build(BuildContext context) {
-    const platform = LocalPlatform();
+    final platform = NativePlatform.current!;
     final localizations = AppLocalizations.of(context)!;
     final dateTime = DateTime.fromMillisecondsSinceEpoch(_memo.lastModified);
     final lastModified =
@@ -350,7 +350,7 @@ class _ViewingPageState extends State<ViewingPage>
       await common_uis.showTransitioningDialog(
         context: context,
         builder: (context) {
-          const platform = LocalPlatform();
+          final platform = NativePlatform.current!;
           return Center(
             child: Dialog(
               insetPadding: const EdgeInsets.all(0.0),

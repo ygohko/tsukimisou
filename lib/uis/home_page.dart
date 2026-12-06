@@ -98,7 +98,7 @@ class _HomePageState extends State<HomePage> {
 
   Future<void> _initAsync() async {
     await _load();
-    const platform = LocalPlatform();
+    final platform = NativePlatform.current!;
     if (platform.isAndroid) {
       final intent = ReceiveSharingIntent.instance;
       final medias = await intent.getInitialMedia();
@@ -726,7 +726,7 @@ class _HomePageState extends State<HomePage> {
                   rightPaneWidget = SearchingPageContents(
                       shownArchiveNames: _shownArchiveNames);
                 }
-                const platform = LocalPlatform();
+                final platform = NativePlatform.current!;
                 if (platform.isMobile) {
                   rightPaneWidget = Scrollbar(
                     child: rightPaneWidget,
