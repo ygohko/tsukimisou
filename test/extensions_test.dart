@@ -29,12 +29,12 @@ void main() {
 
   group('AbstructProviding', () {
     test('Platform should return whether platform is desktop or not.', () {
-      const platform = LocalPlatform();
+      final platform = NativePlatform.current!;
       expect(platform.isDesktop, true);
     });
 
     test('Platform should return whether platform is mobile or not.', () {
-      const platform = LocalPlatform();
+      final platform = NativePlatform.current!;
       expect(platform.isMobile, false);
     });
   });

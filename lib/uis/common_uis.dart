@@ -281,7 +281,7 @@ void init(BuildContext context) {
 
 /// Shows dialogs to indicate progressing.
 void showProgressIndicatorDialog(BuildContext context) {
-  const platform = LocalPlatform();
+  final platform = NativePlatform.current!;
   late final Widget indicator;
   if (!platform.isApple) {
     indicator = const CircularProgressIndicator();
@@ -313,7 +313,7 @@ Future<bool> showConfirmationDialog(
   Exception? exception,
   StackTrace? stackTrace,
 }) async {
-  const platform = LocalPlatform();
+  final platform = NativePlatform.current!;
   final localizations = AppLocalizations.of(context)!;
   var accepted = false;
   if (!platform.isIOS) {
@@ -427,7 +427,7 @@ Future<void> showErrorDialog(
     BuildContext context, String title, String content, String acceptingText,
     {Exception? exception, StackTrace? stackTrace}) async {
   final localizations = AppLocalizations.of(context)!;
-  const platform = LocalPlatform();
+  final platform = NativePlatform.current!;
   if (!platform.isIOS) {
     final actions = <Widget>[];
     if (isDevelopmentFlavor()) {
@@ -676,7 +676,7 @@ Container subtitle(BuildContext context, String text) {
 
 /// Returns whether this device has a large screen.
 bool hasLargeScreen() {
-  const platform = LocalPlatform();
+  final platform = NativePlatform.current!;
   if (platform.isDesktop) {
     return true;
   }
@@ -693,7 +693,7 @@ bool hasLargeScreen() {
 
 /// Returns whether this application is development flavor.
 bool isDevelopmentFlavor() {
-  const platform = LocalPlatform();
+  final platform = NativePlatform.current!;
   if (platform.isMobile) {
     if (appFlavor == "development") {
       return true;

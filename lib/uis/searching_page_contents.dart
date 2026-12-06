@@ -103,7 +103,7 @@ class _SearchingPageContentsState extends State<SearchingPageContents> {
       contents = common_uis.noMemosIndicator(
           context, Icons.question_mark, localizations.noMemosFound);
     }
-    const platform = LocalPlatform();
+    final platform = NativePlatform.current!;
     if (platform.isMobile) {
       contents = Scrollbar(
         child: contents,
