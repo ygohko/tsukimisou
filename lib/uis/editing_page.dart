@@ -74,7 +74,7 @@ class _EditingPageState extends State<EditingPage> {
       title = localizations.editAMemo;
     }
     late Widget leading;
-    if (hasLargeScreen() && widget.memo != null) {
+    if (hasLargeScreen(context) && widget.memo != null) {
       leading = const BackButton();
     } else {
       leading = const CloseButton();

@@ -142,7 +142,7 @@ class _ViewingPageState extends State<ViewingPage>
         ),
       );
     }
-    if (common_uis.hasLargeScreen()) {
+    if (common_uis.hasLargeScreen(context)) {
       actions.add(
         IconButton(
           icon: _fullScreen
@@ -233,7 +233,7 @@ class _ViewingPageState extends State<ViewingPage>
         key: _scaffoldMessengerKey,
         child: Scaffold(
           appBar: AppBar(
-            leading: common_uis.hasLargeScreen()
+            leading: common_uis.hasLargeScreen(context)
                 ? const CloseButton()
                 : const BackButton(),
             title: Text(_memo.name),
@@ -334,7 +334,7 @@ class _ViewingPageState extends State<ViewingPage>
   }
 
   Future<void> _edit() async {
-    if (!common_uis.hasLargeScreen()) {
+    if (!common_uis.hasLargeScreen(context)) {
       await Navigator.of(context).push(PageRouteBuilder(
         pageBuilder: (context, animation, secondaryAnimation) {
           return EditingPage(memo: _memo);
@@ -546,7 +546,7 @@ class _ViewingPageState extends State<ViewingPage>
     final memoStore = Provider.of<MemoStore>(context, listen: false);
     final settings = Provider.of<Settings>(context, listen: false);
     final tagScores = settings.getTagScores();
-    if (!common_uis.hasLargeScreen()) {
+    if (!common_uis.hasLargeScreen(context)) {
       await Navigator.of(context).push(MaterialPageRoute(
         builder: (context) {
           return BindingTagsPage(
