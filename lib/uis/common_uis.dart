@@ -38,9 +38,6 @@ typedef DialogTransitionBuilder = AnimatedWidget Function(
     Alignment alignment,
     Widget child);
 
-// TODO: Remove this.
-late Size _size;
-
 enum ArchiveNotFoundDialogResult {
   ok,
   removeThisArchive,
@@ -273,11 +270,6 @@ class ScalingTransition extends AnimatedWidget {
       child: child,
     );
   }
-}
-
-/// Initializes this library.
-void init(BuildContext context) {
-  _size = MediaQuery.of(context).size;
 }
 
 /// Shows dialogs to indicate progressing.

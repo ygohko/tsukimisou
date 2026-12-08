@@ -63,7 +63,6 @@ class _HomePageState extends State<HomePage> {
   var _availableTags = <String>[];
   final _shownArchiveNames = <String>[];
   var _includesMain = true;
-  var _commonUiInitialized = false;
   var _savingToGoogleDrive = false;
   var _searching = false;
   var _actionButtonShown = true;
@@ -85,10 +84,6 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
-    if (!_commonUiInitialized) {
-      common_uis.init(context);
-      _commonUiInitialized = true;
-    }
     if (!common_uis.hasLargeScreen(context)) {
       return _buildForSmallScreen(context);
     } else {
