@@ -63,7 +63,6 @@ class _HomePageState extends State<HomePage> {
   var _availableTags = <String>[];
   final _shownArchiveNames = <String>[];
   var _includesMain = true;
-  var _commonUiInitialized = false;
   var _savingToGoogleDrive = false;
   var _searching = false;
   var _actionButtonShown = true;
@@ -85,11 +84,7 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
-    if (!_commonUiInitialized) {
-      common_uis.init(context);
-      _commonUiInitialized = true;
-    }
-    if (!common_uis.hasLargeScreen()) {
+    if (!common_uis.hasLargeScreen(context)) {
       return _buildForSmallScreen(context);
     } else {
       return _buildForLargeScreen(context);
@@ -199,7 +194,7 @@ class _HomePageState extends State<HomePage> {
   }
 
   Future<void> _addMemo({String? initialText}) async {
-    if (!common_uis.hasLargeScreen()) {
+    if (!common_uis.hasLargeScreen(context)) {
       await Navigator.of(context).push(PageRouteBuilder(
         pageBuilder: (context, animation, secondaryAnimation) {
           return EditingPage(initialText: initialText);
@@ -232,7 +227,7 @@ class _HomePageState extends State<HomePage> {
   }
 
   Future<void> _mergeWithGoogleDrive() async {
-    if (!common_uis.hasLargeScreen()) {
+    if (!common_uis.hasLargeScreen(context)) {
       Navigator.of(context).pop();
     }
 
@@ -542,7 +537,7 @@ class _HomePageState extends State<HomePage> {
   }
 
   Future<void> _showSettings() async {
-    if (!common_uis.hasLargeScreen()) {
+    if (!common_uis.hasLargeScreen(context)) {
       Navigator.of(context).pop();
       await Future.delayed(const Duration(milliseconds: 100));
       if (!mounted) {
@@ -928,7 +923,7 @@ class _HomePageState extends State<HomePage> {
     setState(() {
       _updateShownMemos();
     });
-    if (!common_uis.hasLargeScreen()) {
+    if (!common_uis.hasLargeScreen(context)) {
       Navigator.of(context).pop();
     }
   }
@@ -939,7 +934,7 @@ class _HomePageState extends State<HomePage> {
     setState(() {
       _updateShownMemos();
     });
-    if (!common_uis.hasLargeScreen()) {
+    if (!common_uis.hasLargeScreen(context)) {
       Navigator.of(context).pop();
     }
   }

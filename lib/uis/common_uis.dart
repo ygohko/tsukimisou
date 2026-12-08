@@ -38,8 +38,6 @@ typedef DialogTransitionBuilder = AnimatedWidget Function(
     Alignment alignment,
     Widget child);
 
-late Size _size;
-
 enum ArchiveNotFoundDialogResult {
   ok,
   removeThisArchive,
@@ -272,11 +270,6 @@ class ScalingTransition extends AnimatedWidget {
       child: child,
     );
   }
-}
-
-/// Initializes this library.
-void init(BuildContext context) {
-  _size = MediaQuery.of(context).size;
 }
 
 /// Shows dialogs to indicate progressing.
@@ -632,7 +625,7 @@ Future<T?> showScalingDialog<T>({
 /// Views this memo.
 Future<ViewingPageResult?> viewMemo(BuildContext context, Memo memo) async {
   ViewingPageResult? result;
-  if (!hasLargeScreen()) {
+  if (!hasLargeScreen(context)) {
     result = await Navigator.of(context).push(
       MaterialPageRoute<ViewingPageResult>(
         builder: (context) {
@@ -675,20 +668,13 @@ Container subtitle(BuildContext context, String text) {
 }
 
 /// Returns whether this device has a large screen.
-bool hasLargeScreen() {
-  final platform = NativePlatform.current!;
-  if (platform.isDesktop) {
-    return true;
-  }
-  if (platform.isMobile) {
-    if (_size.width < 600 || _size.height < 600) {
-      return false;
-    }
-
-    return true;
+bool hasLargeScreen(BuildContext context) {
+  final size = MediaQuery.sizeOf(context);
+  if (size.width < 600 || size.height < 600) {
+    return false;
   }
 
-  return false;
+  return true;
 }
 
 /// Returns whether this application is development flavor.
