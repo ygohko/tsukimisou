@@ -84,6 +84,7 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
+    final _ = MediaQuery.sizeOf(context);
     if (!common_uis.hasLargeScreen(context)) {
       return _buildForSmallScreen(context);
     } else {
