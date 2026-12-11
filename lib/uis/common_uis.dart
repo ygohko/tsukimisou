@@ -625,12 +625,12 @@ Future<T?> showScalingDialog<T>({
 /// Views this memo.
 Future<ViewingPageResult?> viewMemo(BuildContext context, Memo memo) async {
   ViewingPageResult? result;
-  final fullScreen = !hasLargeScreen(context);
   result = await showTransitioningDialog(
     context: context,
     builder: (context) {
       return Builder(
         builder: (context) {
+          final fullScreen = !hasLargeScreen(context);
           return Center(
             child: Dialog(
               insetPadding: const EdgeInsets.all(0.0),
