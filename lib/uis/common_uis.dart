@@ -625,31 +625,26 @@ Future<T?> showScalingDialog<T>({
 /// Views this memo.
 Future<ViewingPageResult?> viewMemo(BuildContext context, Memo memo) async {
   ViewingPageResult? result;
-  if (!hasLargeScreen(context)) {
-    result = await Navigator.of(context).push(
-      MaterialPageRoute<ViewingPageResult>(
+  final fullScreen = !hasLargeScreen(context);
+  result = await showTransitioningDialog(
+    context: context,
+    builder: (context) {
+      return Builder(
         builder: (context) {
-          return ViewingPage(memo: memo);
+          return Center(
+            child: Dialog(
+              insetPadding: const EdgeInsets.all(0.0),
+              child: ViewingPage(memo: memo, fullScreen: fullScreen),
+            ),
+          );
         },
-      ),
-    );
-  } else {
-    result = await showTransitioningDialog(
-      context: context,
-      builder: (context) {
-        return Center(
-          child: Dialog(
-            insetPadding: const EdgeInsets.all(0.0),
-            child: ViewingPage(memo: memo, fullScreen: false),
-          ),
-        );
-      },
-      barrierDismissible: false,
-      transitionBuilder: DialogTransitionBuilders.primary,
-      curve: Curves.fastOutSlowIn,
-      duration: const Duration(milliseconds: 500),
-    );
-  }
+      );
+    },
+    barrierDismissible: false,
+    transitionBuilder: DialogTransitionBuilders.primary,
+    curve: Curves.fastOutSlowIn,
+    duration: const Duration(milliseconds: 500),
+  );
 
   return result;
 }
