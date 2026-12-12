@@ -547,6 +547,7 @@ class _HomePageState extends State<HomePage> {
       }
     }
 
+    /*
     await common_uis.showTransitioningDialog(
       context: context,
       builder: (context) {
@@ -557,6 +558,16 @@ class _HomePageState extends State<HomePage> {
       curve: Curves.fastOutSlowIn,
       duration: common_uis.Durations.editing,
     );
+    */
+
+    await showDialog(
+      context: context,
+      builder: (context) {
+        return SettingsPage();
+      },
+      useSafeArea: false,
+    );
+
   }
 
   void _showSnackBar(SnackBar snackBar) {
