@@ -34,11 +34,8 @@ import '../models/settings.dart';
 
 /// Page to modify settings.
 class SettingsPage extends StatefulWidget {
-  // TODO: Remove this.
-  final bool fullScreen;
-
   /// Create a settings page.
-  const SettingsPage({super.key, this.fullScreen = true});
+  const SettingsPage({super.key});
 
   @override
   State<StatefulWidget> createState() => _SettingsPageState();
