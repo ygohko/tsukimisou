@@ -538,37 +538,31 @@ class _HomePageState extends State<HomePage> {
   }
 
   Future<void> _showSettings() async {
-    if (!common_uis.hasLargeScreen(context)) {
+    final fullScreen = !common_uis.hasLargeScreen(context);
+    if (fullScreen) {
       Navigator.of(context).pop();
       await Future.delayed(const Duration(milliseconds: 100));
       if (!mounted) {
         return;
       }
-      await Navigator.of(context).push(
-        MaterialPageRoute(
-          builder: (context) {
-            return const SettingsPage(fullScreen: true);
-          },
-        ),
-      );
-    } else {
-      await common_uis.showTransitioningDialog(
-        context: context,
-        builder: (context) {
-          return const Center(
-            child: SizedBox(
-              width: 450.0,
-              height: 215.0,
-              child: SettingsPage(fullScreen: false),
-            ),
-          );
-        },
-        barrierDismissible: false,
-        transitionBuilder: common_uis.DialogTransitionBuilders.editing,
-        curve: Curves.fastOutSlowIn,
-        duration: common_uis.Durations.editing,
-      );
     }
+
+    await common_uis.showTransitioningDialog(
+      context: context,
+      builder: (context) {
+        return Center(
+          child: SizedBox(
+            width: 450.0,
+            height: 215.0,
+            child: SettingsPage(fullScreen: fullScreen),
+          ),
+        );
+      },
+      barrierDismissible: false,
+      transitionBuilder: common_uis.DialogTransitionBuilders.editing,
+      curve: Curves.fastOutSlowIn,
+      duration: common_uis.Durations.editing,
+    );
   }
 
   void _showSnackBar(SnackBar snackBar) {
