@@ -28,11 +28,13 @@ import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'app_state.dart';
+import 'common_uis.dart';
 import '../gen_l10n/app_localizations.dart';
 import '../models/settings.dart';
 
 /// Page to modify settings.
 class SettingsPage extends StatefulWidget {
+  // TODO: Remove this.
   final bool fullScreen;
 
   /// Create a settings page.
@@ -58,14 +60,16 @@ class _SettingsPageState extends State<SettingsPage> {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
+    final fullScreen = !hasLargeScreen(context);
 
     late final IconButton leading;
-    if (widget.fullScreen) {
+    if (fullScreen) {
       leading = const BackButton();
     } else {
       leading = const CloseButton();
     }
-    return Scaffold(
+
+    final dialog = Scaffold(
       appBar: AppBar(
         leading: leading,
         title: Text(localizations.settings),
@@ -97,6 +101,18 @@ class _SettingsPageState extends State<SettingsPage> {
             onTap: _showPrivacyPolicy,
           ),
         ],
+      ),
+    );
+
+    if (fullScreen) {
+      return dialog;
+    }
+      
+    return Center(
+      child: SizedBox(
+        width: 450.0,
+        height: 215.0,
+        child: dialog,
       ),
     );
   }

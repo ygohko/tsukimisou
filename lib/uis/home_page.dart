@@ -550,13 +550,7 @@ class _HomePageState extends State<HomePage> {
     await common_uis.showTransitioningDialog(
       context: context,
       builder: (context) {
-        return Center(
-          child: SizedBox(
-            width: 450.0,
-            height: 215.0,
-            child: SettingsPage(fullScreen: fullScreen),
-          ),
-        );
+        return SettingsPage(fullScreen: fullScreen);
       },
       barrierDismissible: false,
       transitionBuilder: common_uis.DialogTransitionBuilders.editing,
