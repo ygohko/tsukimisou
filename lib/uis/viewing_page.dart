@@ -127,10 +127,14 @@ class _ViewingPageState extends State<ViewingPage>
         common_uis.TsukimisouTextStyles.viewingPageMemoText(context);
     final attributeStyle =
         common_uis.TsukimisouTextStyles.viewingPageMemoAttribute(context);
-    final size = MediaQuery.of(context).size;
-    final width = _fullScreen ? size.width : common_uis.MemoDialogsSize.width;
+    final size = MediaQuery.sizeOf(context);
+    var fullScreen = _fullScreen;
+    if (!common_uis.hasLargeScreen(context)) {
+      fullScreen = true;
+    }
+    final width = fullScreen ? size.width : common_uis.MemoDialogsSize.width;
     final height =
-        _fullScreen ? size.height : common_uis.MemoDialogsSize.height;
+        fullScreen ? size.height : common_uis.MemoDialogsSize.height;
     var actions = <Widget>[];
     if (_previousMemos.isNotEmpty) {
       actions.add(
