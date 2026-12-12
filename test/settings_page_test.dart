@@ -15,7 +15,7 @@ Future<void> init(WidgetTester tester) async {
         localizationsDelegates: [
           AppLocalizations.delegate,
         ],
-        home: SettingsPage(fullScreen: false),
+        home: SettingsPage(),
       ),
     ),
   );
