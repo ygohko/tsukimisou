@@ -622,10 +622,7 @@ class _HomePageState extends State<HomePage> {
         title: Text(localizations.tsukimisou),
         actions: [
           IconButton(
-            icon: Icon(_searching
-              ? Icons.search_off
-              : Icons.search
-            ),
+            icon: Icon(_searching ? Icons.search_off : Icons.search),
             onPressed: _searching ? _leaveSearching : _searchForLargeScreen,
             tooltip: _searching ? localizations.leaveSearching : localizations.search,
           ),
@@ -689,9 +686,9 @@ class _HomePageState extends State<HomePage> {
         title: Text(localizations.tsukimisou),
         actions: [
           IconButton(
-            icon: const Icon(Icons.search),
-            onPressed: _searching ? null : _searchForLargeScreen,
-            tooltip: _searching ? null : localizations.search,
+            icon: Icon(_searching ? Icons.search_off : Icons.search),
+            onPressed: _searching ? _leaveSearching : _searchForLargeScreen,
+            tooltip: _searching ? localizations.leaveSearching : localizations.search,
           ),
         ],
       ),
