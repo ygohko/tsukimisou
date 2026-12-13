@@ -74,14 +74,19 @@ class _EditingPageState extends State<EditingPage> {
       title = localizations.editAMemo;
     }
     late Widget leading;
-    if (hasLargeScreen(context) && widget.memo != null) {
+    final largeScreen = hasLargeScreen(context);
+    if (largeScreen && widget.memo != null) {
       leading = const BackButton();
     } else {
       leading = const CloseButton();
     }
-    final size = MediaQuery.of(context).size;
-    final width = widget.fullScreen ? size.width : MemoDialogsSize.width;
-    final height = widget.fullScreen ? size.height : MemoDialogsSize.height;
+    final size = MediaQuery.sizeOf(context);
+    var fullScreen = widget.fullScreen;
+    if (!largeScreen) {
+      fullScreen = true;
+    }
+    final width = fullScreen ? size.width : MemoDialogsSize.width;
+    final height = fullScreen ? size.height : MemoDialogsSize.height;
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: _confirm,
