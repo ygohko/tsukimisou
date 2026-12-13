@@ -617,7 +617,7 @@ class _HomePageState extends State<HomePage> {
         actions: [
           IconButton(
             icon: const Icon(Icons.search),
-            onPressed: _searchForSmallScreen,
+            onPressed: _searchForLargeScreen,
             tooltip: localizations.search,
           ),
         ],
@@ -625,12 +625,17 @@ class _HomePageState extends State<HomePage> {
       body: Scrollbar(
         child: Consumer2<MemoStore, AppState>(
           builder: (context, memoStore, appState, child) {
-            if (memoStore.memos.isNotEmpty) {
-              _updateShownMemos();
-              return _memoListView();
-            } else {
-              return common_uis.noMemosIndicator(
+            if (!_searching) {
+              if (memoStore.memos.isNotEmpty) {
+                _updateShownMemos();
+                return _memoListView();
+              } else {
+                return common_uis.noMemosIndicator(
                   context, Icons.add, localizations.toCreateANewMemo);
+              }
+            } else {
+              return SearchingPageContents(
+                shownArchiveNames: _shownArchiveNames);
             }
           },
         ),
