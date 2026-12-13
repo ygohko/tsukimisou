@@ -538,39 +538,6 @@ class _HomePageState extends State<HomePage> {
   }
 
   Future<void> _showSettings() async {
-    Future<T?> showDialogTest<T extends Object?>({
-        required BuildContext context,
-        required RoutePageBuilder pageBuilder,
-        bool barrierDismissible = false,
-        String? barrierLabel,
-        Color barrierColor = const Color(0x80000000),
-        Duration transitionDuration = const Duration(milliseconds: 200),
-        RouteTransitionsBuilder? transitionBuilder,
-        RouteBarrierBuilder? barrierBuilder,
-        bool useRootNavigator = true,
-        bool fullscreenDialog = false,
-        RouteSettings? routeSettings,
-        Offset? anchorPoint,
-        bool? requestFocus,
-    }) {
-      assert(!barrierDismissible || barrierLabel != null);
-      return Navigator.of(context, rootNavigator: useRootNavigator).push<T>(
-        RawDialogRoute<T>(
-          pageBuilder: pageBuilder,
-          barrierDismissible: barrierDismissible,
-          barrierLabel: barrierLabel,
-          barrierColor: barrierColor,
-          transitionDuration: transitionDuration,
-          transitionBuilder: transitionBuilder,
-          barrierBuilder: barrierBuilder,
-          settings: routeSettings,
-          anchorPoint: anchorPoint,
-          requestFocus: requestFocus,
-          fullscreenDialog: fullscreenDialog,
-        ),
-      );
-    }
-
     final fullScreen = !common_uis.hasLargeScreen(context);
     if (fullScreen) {
       Navigator.of(context).pop();
@@ -590,25 +557,6 @@ class _HomePageState extends State<HomePage> {
       curve: Curves.fastOutSlowIn,
       duration: common_uis.Durations.editing,
     );
-
-    /*
-    await showDialog(
-    context: context,
-    builder: (context) {
-    return SettingsPage();
-  },
-    useSafeArea: false,
-  );
-    */
-
-    /*
-    await showDialogTest(
-      context: context,
-      pageBuilder: (context, animation, secondaryAnimation) {
-        return SettingsPage();
-      },
-    );
-    */
   }
 
   void _showSnackBar(SnackBar snackBar) {
