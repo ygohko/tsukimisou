@@ -562,6 +562,7 @@ Future<T?> showTransitioningDialog<T>({
       final Widget pageChild = Builder(builder: builder);
       return SafeArea(
         top: false,
+        bottom: false,
         child: Builder(builder: (BuildContext context) {
           return Theme(data: theme, child: pageChild);
         }),
@@ -598,6 +599,7 @@ Future<T?> showScalingDialog<T>({
       final Widget pageChild = Builder(builder: builder);
       return SafeArea(
         top: false,
+        bottom: false,
         child: Builder(builder: (BuildContext context) {
           return Theme(data: theme, child: pageChild);
         }),
