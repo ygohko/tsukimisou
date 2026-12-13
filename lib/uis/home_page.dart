@@ -537,6 +537,12 @@ class _HomePageState extends State<HomePage> {
     });
   }
 
+  void _leaveSearching() {
+    setState(() {
+      _searching = false;
+    });
+  }
+
   Future<void> _showSettings() async {
     final fullScreen = !common_uis.hasLargeScreen(context);
     if (fullScreen) {
@@ -616,9 +622,12 @@ class _HomePageState extends State<HomePage> {
         title: Text(localizations.tsukimisou),
         actions: [
           IconButton(
-            icon: const Icon(Icons.search),
-            onPressed: _searchForLargeScreen,
-            tooltip: localizations.search,
+            icon: Icon(_searching
+              ? Icons.search_off
+              : Icons.search
+            ),
+            onPressed: _searching ? _leaveSearching : _searchForLargeScreen,
+            tooltip: _searching ? localizations.leaveSearching : localizations.search,
           ),
         ],
       ),

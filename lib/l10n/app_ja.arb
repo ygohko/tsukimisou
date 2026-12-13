@@ -1,6 +1,7 @@
 {
     "tsukimisou": "Tsukimisou",
     "search": "検索",
+    "leaveSearching": "検索を抜ける",
     "showingMemos": "{shownMemosCount}件のメモを表示中\n全{memosCount}件のメモと全{tagsCount}個のタグ",
     "allMemos": "すべてのメモ",
     "updated": "更新: {dateTime}",

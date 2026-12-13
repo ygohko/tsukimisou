@@ -15,6 +15,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get search => 'Search';
 
   @override
+  String get leaveSearching => 'Leave searching';
+
+  @override
   String showingMemos(
       Object shownMemosCount, Object memosCount, Object tagsCount) {
     return 'Showing $shownMemosCount memos\nTotal $memosCount memos and $tagsCount tags';

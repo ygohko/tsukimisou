@@ -107,6 +107,12 @@ abstract class AppLocalizations {
   /// **'Search'**
   String get search;
 
+  /// Tooltip for leave searching button
+  ///
+  /// In en, this message translates to:
+  /// **'Leave searching'**
+  String get leaveSearching;
+
   /// Text for drawer header in home page
   ///
   /// In en, this message translates to:
