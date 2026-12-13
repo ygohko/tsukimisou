@@ -30,7 +30,6 @@ import 'package:receive_sharing_intent/receive_sharing_intent.dart';
 import 'app_state.dart';
 import 'common_uis.dart' as common_uis;
 import 'editing_page.dart';
-import 'searching_page.dart';
 import 'searching_page_contents.dart';
 import 'settings_page.dart';
 import 'viewing_page.dart';
@@ -521,19 +520,15 @@ class _HomePageState extends State<HomePage> {
     await file.unlock();
   }
 
-  Future<void> _searchForSmallScreen() async {
-    await Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (context) {
-          return SearchingPage(shownArchiveNames: _shownArchiveNames);
-        },
-      ),
-    );
-  }
-
-  void _searchForLargeScreen() {
+  void _search() {
     setState(() {
       _searching = true;
+    });
+  }
+
+  void _leaveSearching() {
+    setState(() {
+      _searching = false;
     });
   }
 
@@ -616,21 +611,26 @@ class _HomePageState extends State<HomePage> {
         title: Text(localizations.tsukimisou),
         actions: [
           IconButton(
-            icon: const Icon(Icons.search),
-            onPressed: _searchForSmallScreen,
-            tooltip: localizations.search,
+            icon: Icon(_searching ? Icons.search_off : Icons.search),
+            onPressed: _searching ? _leaveSearching : _search,
+            tooltip: _searching ? localizations.leaveSearching : localizations.search,
           ),
         ],
       ),
       body: Scrollbar(
         child: Consumer2<MemoStore, AppState>(
           builder: (context, memoStore, appState, child) {
-            if (memoStore.memos.isNotEmpty) {
-              _updateShownMemos();
-              return _memoListView();
-            } else {
-              return common_uis.noMemosIndicator(
+            if (!_searching) {
+              if (memoStore.memos.isNotEmpty) {
+                _updateShownMemos();
+                return _memoListView();
+              } else {
+                return common_uis.noMemosIndicator(
                   context, Icons.add, localizations.toCreateANewMemo);
+              }
+            } else {
+              return SearchingPageContents(
+                shownArchiveNames: _shownArchiveNames);
             }
           },
         ),
@@ -675,9 +675,9 @@ class _HomePageState extends State<HomePage> {
         title: Text(localizations.tsukimisou),
         actions: [
           IconButton(
-            icon: const Icon(Icons.search),
-            onPressed: _searching ? null : _searchForLargeScreen,
-            tooltip: _searching ? null : localizations.search,
+            icon: Icon(_searching ? Icons.search_off : Icons.search),
+            onPressed: _searching ? _leaveSearching : _search,
+            tooltip: _searching ? localizations.leaveSearching : localizations.search,
           ),
         ],
       ),

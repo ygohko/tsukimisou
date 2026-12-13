@@ -15,6 +15,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get search => '検索';
 
   @override
+  String get leaveSearching => '検索を抜ける';
+
+  @override
   String showingMemos(
       Object shownMemosCount, Object memosCount, Object tagsCount) {
     return '$shownMemosCount件のメモを表示中\n全$memosCount件のメモと全$tagsCount個のタグ';

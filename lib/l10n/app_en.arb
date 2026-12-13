@@ -7,6 +7,10 @@
     "@search": {
         "description": "Tooltip for search button"
     },
+    "leaveSearching": "Leave searching",
+    "@leaveSearching": {
+        "description": "Tooltip for leave searching button"
+    },
     "showingMemos": "Showing {shownMemosCount} memos\nTotal {memosCount} memos and {tagsCount} tags",
     "@showingMemos": {
         "description": "Text for drawer header in home page",
