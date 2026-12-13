@@ -30,7 +30,6 @@ import 'package:receive_sharing_intent/receive_sharing_intent.dart';
 import 'app_state.dart';
 import 'common_uis.dart' as common_uis;
 import 'editing_page.dart';
-import 'searching_page.dart';
 import 'searching_page_contents.dart';
 import 'settings_page.dart';
 import 'viewing_page.dart';
@@ -521,17 +520,7 @@ class _HomePageState extends State<HomePage> {
     await file.unlock();
   }
 
-  Future<void> _searchForSmallScreen() async {
-    await Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (context) {
-          return SearchingPage(shownArchiveNames: _shownArchiveNames);
-        },
-      ),
-    );
-  }
-
-  void _searchForLargeScreen() {
+  void _search() {
     setState(() {
       _searching = true;
     });
@@ -623,7 +612,7 @@ class _HomePageState extends State<HomePage> {
         actions: [
           IconButton(
             icon: Icon(_searching ? Icons.search_off : Icons.search),
-            onPressed: _searching ? _leaveSearching : _searchForLargeScreen,
+            onPressed: _searching ? _leaveSearching : _search,
             tooltip: _searching ? localizations.leaveSearching : localizations.search,
           ),
         ],
@@ -687,7 +676,7 @@ class _HomePageState extends State<HomePage> {
         actions: [
           IconButton(
             icon: Icon(_searching ? Icons.search_off : Icons.search),
-            onPressed: _searching ? _leaveSearching : _searchForLargeScreen,
+            onPressed: _searching ? _leaveSearching : _search,
             tooltip: _searching ? localizations.leaveSearching : localizations.search,
           ),
         ],
