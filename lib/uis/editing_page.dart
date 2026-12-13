@@ -94,6 +94,7 @@ class _EditingPageState extends State<EditingPage> {
         width: width,
         height: height,
         child: Scaffold(
+          primary: fullScreen,
           appBar: AppBar(
             leading: leading,
             title: Text(title),
@@ -104,6 +105,7 @@ class _EditingPageState extends State<EditingPage> {
                 tooltip: localizations.save,
               ),
             ],
+            primary: fullScreen,
           ),
           body: Container(
             color: TsukimisouColors.memoCard,

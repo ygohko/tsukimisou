@@ -236,12 +236,14 @@ class _ViewingPageState extends State<ViewingPage>
       child: ScaffoldMessenger(
         key: _scaffoldMessengerKey,
         child: Scaffold(
+          primary: fullScreen,
           appBar: AppBar(
             leading: common_uis.hasLargeScreen(context)
                 ? const CloseButton()
                 : const BackButton(),
             title: Text(_memo.name),
             actions: actions,
+            primary: fullScreen,
           ),
           body: ListView(
             controller: _scrollController,
