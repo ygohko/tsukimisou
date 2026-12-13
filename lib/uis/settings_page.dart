@@ -58,7 +58,6 @@ class _SettingsPageState extends State<SettingsPage> {
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
     final fullScreen = !hasLargeScreen(context);
-
     late final IconButton leading;
     if (fullScreen) {
       leading = const BackButton();
@@ -67,9 +66,11 @@ class _SettingsPageState extends State<SettingsPage> {
     }
 
     final dialog = Scaffold(
+      primary: fullScreen,
       appBar: AppBar(
         leading: leading,
         title: Text(localizations.settings),
+        primary: fullScreen,
       ),
       body: ListView(
         children: [
