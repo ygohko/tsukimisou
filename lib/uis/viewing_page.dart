@@ -552,40 +552,27 @@ class _ViewingPageState extends State<ViewingPage>
     final memoStore = Provider.of<MemoStore>(context, listen: false);
     final settings = Provider.of<Settings>(context, listen: false);
     final tagScores = settings.getTagScores();
-    if (!common_uis.hasLargeScreen(context)) {
-      await Navigator.of(context).push(MaterialPageRoute(
-        builder: (context) {
-          return BindingTagsPage(
+    await common_uis.showTransitioningDialog(
+      context: context,
+      builder: (context) {
+        return Center(
+          child: Dialog(
+            insetPadding: const EdgeInsets.all(0.0),
+            elevation: 0,
+            child: BindingTagsPage(
               memo: _memo,
               additionalTags: memoStore.tags,
               tagScores: tagScores,
-              updatesLastModified: updatesLastModified);
-        },
-      ));
-    } else {
-      await common_uis.showTransitioningDialog(
-        context: context,
-        builder: (context) {
-          return Center(
-            child: Dialog(
-              insetPadding: const EdgeInsets.all(0.0),
-              elevation: 0,
-              child: BindingTagsPage(
-                  memo: _memo,
-                  additionalTags: memoStore.tags,
-                  tagScores: tagScores,
-                  fullScreen: _fullScreen,
-                  updatesLastModified: updatesLastModified),
-            ),
-          );
-        },
-        barrierDismissible: false,
-        barrierColor: const Color(0x00000000),
-        transitionBuilder: common_uis.DialogTransitionBuilders.dialogToDialog,
-        curve: Curves.fastOutSlowIn,
-        duration: const Duration(milliseconds: 150),
-      );
-    }
+              updatesLastModified: updatesLastModified),
+          ),
+        );
+      },
+      barrierDismissible: false,
+      barrierColor: const Color(0x00000000),
+      transitionBuilder: common_uis.DialogTransitionBuilders.dialogToDialog,
+      curve: Curves.fastOutSlowIn,
+      duration: const Duration(milliseconds: 150),
+    );
     setState(() {});
   }
 
