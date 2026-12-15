@@ -86,8 +86,10 @@ class _BindingTagsPageState extends State<BindingTagsPage> {
           width: width,
           height: height,
           child: Scaffold(
+            primary: fullScreen,
             appBar: AppBar(
               title: Text(localizations.bindTags),
+              primary: fullScreen,
             ),
             body: ListView.builder(
               itemCount: itemCount,
