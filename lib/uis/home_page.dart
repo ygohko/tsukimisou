@@ -635,7 +635,7 @@ class _HomePageState extends State<HomePage> {
           },
         ),
       ),
-      floatingActionButton: _actionButtonShown
+      floatingActionButton: _actionButtonShown && !_searching
           ? Consumer<AppState>(
               builder: (context, appState, child) {
                 return FloatingActionButton(
@@ -722,7 +722,7 @@ class _HomePageState extends State<HomePage> {
           ),
         ],
       ),
-      floatingActionButton: _actionButtonShown
+      floatingActionButton: _actionButtonShown && !_searching
           ? Consumer<AppState>(
               builder: (context, appState, child) {
                 return FloatingActionButton(
