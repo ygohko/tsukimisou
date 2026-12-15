@@ -36,7 +36,6 @@ class BindingTagsPage extends StatefulWidget {
   final Memo memo;
   final List<String> additionalTags;
   final Map<String, double> tagScores;
-  final bool fullScreen;
   final bool updatesLastModified;
 
   /// Creates a binding tags page.
@@ -45,7 +44,6 @@ class BindingTagsPage extends StatefulWidget {
       required this.memo,
       required this.additionalTags,
       required this.tagScores,
-      this.fullScreen = true,
       this.updatesLastModified = true});
 
   @override
@@ -76,9 +74,10 @@ class _BindingTagsPageState extends State<BindingTagsPage> {
     final localizations = AppLocalizations.of(context)!;
     final listCount = _candidateTags.length + 1;
     final itemCount = listCount * 2;
-    final size = MediaQuery.of(context).size;
-    final width = widget.fullScreen ? size.width : MemoDialogsSize.width;
-    final height = widget.fullScreen ? size.height : MemoDialogsSize.height;
+    final size = MediaQuery.sizeOf(context);
+    final fullScreen = !hasLargeScreen(context);
+    final width = fullScreen ? size.width : MemoDialogsSize.width;
+    final height = fullScreen ? size.height : MemoDialogsSize.height;
     return PopScope(
       onPopInvokedWithResult: _apply,
       child: ScaffoldMessenger(
@@ -87,8 +86,10 @@ class _BindingTagsPageState extends State<BindingTagsPage> {
           width: width,
           height: height,
           child: Scaffold(
+            primary: fullScreen,
             appBar: AppBar(
               title: Text(localizations.bindTags),
+              primary: fullScreen,
             ),
             body: ListView.builder(
               itemCount: itemCount,
@@ -107,18 +108,18 @@ class _BindingTagsPageState extends State<BindingTagsPage> {
                 final tag = _candidateTags[index];
                 final bound = _boundTags.contains(tag);
                 return ListTile(
-                    title: Text(tag),
-                    trailing: Icon(
-                      bound ? Icons.check_circle : Icons.check_circle_outline,
-                      color: bound ? TsukimisouColors.scheme.primary : null,
-                    ),
-                    onTap: () {
-                      if (bound) {
-                        _unbindTag(tag);
-                      } else {
-                        _bindTag(tag);
-                      }
-                    });
+                  title: Text(tag),
+                  trailing: Icon(
+                    bound ? Icons.check_circle : Icons.check_circle_outline,
+                    color: bound ? TsukimisouColors.scheme.primary : null,
+                  ),
+                  onTap: () {
+                    if (bound) {
+                      _unbindTag(tag);
+                    } else {
+                      _bindTag(tag);
+                    }
+                });
               },
             ),
           ),
