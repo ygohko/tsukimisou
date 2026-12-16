@@ -64,7 +64,8 @@ class _HomePageState extends State<HomePage> {
   var _includesMain = true;
   var _savingToGoogleDrive = false;
   var _searching = false;
-  var _actionButtonShown = true;
+  var _viewingMemo = false;
+  var _snackBarShown = false;
   var _fileLockedCount = 0;
 
   @override
@@ -147,19 +148,22 @@ class _HomePageState extends State<HomePage> {
 
   Future<void> _viewMemo(Memo memo) async {
     setState(() {
-      _actionButtonShown = false;
+      _viewingMemo = true;
     });
     final result = await common_uis.viewMemo(context, memo);
+    setState(() {
+      _viewingMemo = false;
+    });
     if (result == null) {
-      setState(() {
-        _actionButtonShown = true;
-      });
       return;
     }
     if (!mounted) {
       return;
     }
 
+    setState(() {
+        _snackBarShown = true;
+    });
     if (result == ViewingPageResult.archived) {
       final localizations = AppLocalizations.of(context)!;
       final snackBar = SnackBar(
@@ -558,7 +562,7 @@ class _HomePageState extends State<HomePage> {
     final controller = ScaffoldMessenger.of(context).showSnackBar(snackBar);
     controller.closed.then((reason) {
       setState(() {
-        _actionButtonShown = true;
+        _snackBarShown = false;
       });
     });
   }
@@ -635,7 +639,7 @@ class _HomePageState extends State<HomePage> {
           },
         ),
       ),
-      floatingActionButton: _actionButtonShown
+      floatingActionButton: !_viewingMemo && !_snackBarShown && !_searching
           ? Consumer<AppState>(
               builder: (context, appState, child) {
                 return FloatingActionButton(
@@ -722,7 +726,7 @@ class _HomePageState extends State<HomePage> {
           ),
         ],
       ),
-      floatingActionButton: _actionButtonShown
+      floatingActionButton: !_viewingMemo && !_snackBarShown && !_searching
           ? Consumer<AppState>(
               builder: (context, appState, child) {
                 return FloatingActionButton(
