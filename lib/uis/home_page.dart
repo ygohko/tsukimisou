@@ -621,35 +621,38 @@ class _HomePageState extends State<HomePage> {
           ),
         ],
       ),
-      body: Scrollbar(
-        child: Consumer2<MemoStore, AppState>(
-          builder: (context, memoStore, appState, child) {
-            if (!_searching) {
-              if (memoStore.memos.isNotEmpty) {
-                _updateShownMemos();
-                return _memoListView();
-              } else {
-                return common_uis.noMemosIndicator(
-                  context, Icons.add, localizations.toCreateANewMemo);
-              }
+      body: Consumer2<MemoStore, AppState>(
+        builder: (context, memoStore, appState, child) {
+          if (!_searching) {
+            late Widget content;
+            if (memoStore.memos.isNotEmpty) {
+              _updateShownMemos();
+              content = _memoListView();
             } else {
-              return SearchingPageContents(
-                shownArchiveNames: _shownArchiveNames);
+              content = common_uis.noMemosIndicator(
+                context, Icons.add, localizations.toCreateANewMemo);
             }
-          },
-        ),
+
+            return Scrollbar(
+              child: content,
+            );
+          } else {
+            return SearchingPageContents(
+              shownArchiveNames: _shownArchiveNames);
+          }
+        },
       ),
       floatingActionButton: !_viewingMemo && !_snackBarShown && !_searching
-          ? Consumer<AppState>(
-              builder: (context, appState, child) {
-                return FloatingActionButton(
-                  onPressed: appState.mergingWithGoogleDrive ? null : _addMemo,
-                  tooltip: localizations.addAMemo,
-                  child: const Icon(Icons.add),
-                );
-              },
-            )
-          : null,
+      ? Consumer<AppState>(
+        builder: (context, appState, child) {
+          return FloatingActionButton(
+            onPressed: appState.mergingWithGoogleDrive ? null : _addMemo,
+            tooltip: localizations.addAMemo,
+            child: const Icon(Icons.add),
+          );
+        },
+      )
+      : null,
       drawer: SafeArea(
         bottom: false,
         child: Drawer(
