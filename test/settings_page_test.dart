@@ -12,9 +12,7 @@ Future<void> init(WidgetTester tester) async {
     ChangeNotifierProvider(
       create: (context) => Settings(),
       child: const MaterialApp(
-        localizationsDelegates: [
-          AppLocalizations.delegate,
-        ],
+        localizationsDelegates: [AppLocalizations.delegate],
         home: SettingsPage(),
       ),
     ),
@@ -33,8 +31,9 @@ void main() {
       Settings.sharedPreferencesCreatorHook = null;
     });
 
-    testWidgets('SettinsPage should have specified widgets.',
-        (WidgetTester tester) async {
+    testWidgets('SettinsPage should have specified widgets.', (
+      WidgetTester tester,
+    ) async {
       await init(tester);
       expect(find.text('Settings'), findsOneWidget);
       expect(find.text('Hide Google Drive integration'), findsOneWidget);

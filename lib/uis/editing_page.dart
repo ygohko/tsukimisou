@@ -38,8 +38,12 @@ class EditingPage extends StatefulWidget {
   final bool fullScreen;
 
   /// Creates a editing page.
-  const EditingPage(
-      {super.key, this.memo, this.initialText, this.fullScreen = true});
+  const EditingPage({
+    super.key,
+    this.memo,
+    this.initialText,
+    this.fullScreen = true,
+  });
 
   @override
   State<EditingPage> createState() => _EditingPageState();
@@ -120,9 +124,7 @@ class _EditingPageState extends State<EditingPage> {
               decoration: const InputDecoration(
                 filled: true,
                 fillColor: TsukimisouColors.memoCard,
-                border: UnderlineInputBorder(
-                  borderSide: BorderSide.none,
-                ),
+                border: UnderlineInputBorder(borderSide: BorderSide.none),
               ),
             ),
           ),
@@ -139,8 +141,9 @@ class _EditingPageState extends State<EditingPage> {
       // Add a new memo
       final newMemo = Memo();
       newMemo.text = _controller.text;
-      final lastModified =
-          DateTime.fromMillisecondsSinceEpoch(newMemo.lastModified);
+      final lastModified = DateTime.fromMillisecondsSinceEpoch(
+        newMemo.lastModified,
+      );
       newMemo.name = lastModified.toDetailedString();
       memoStore.addMemo(newMemo);
     } else {
@@ -149,18 +152,21 @@ class _EditingPageState extends State<EditingPage> {
       memo.text = _controller.text;
       memoStore.markAsChanged();
     }
-    final memoStoreSaver =
-        await MemoStoreLocalSaver.fromFileName(memoStore, 'MemoStore.json');
+    final memoStoreSaver = await MemoStoreLocalSaver.fromFileName(
+      memoStore,
+      'MemoStore.json',
+    );
     try {
       memoStoreSaver.execute();
     } on IOException {
       if (mounted) {
         // Save error
         await showErrorDialog(
-            context,
-            localizations.savingWasFailed,
-            localizations.couldNotSaveMemoStoreToLocalStorage,
-            localizations.ok);
+          context,
+          localizations.savingWasFailed,
+          localizations.couldNotSaveMemoStoreToLocalStorage,
+          localizations.ok,
+        );
       }
     }
     if (mounted) {
@@ -189,12 +195,13 @@ class _EditingPageState extends State<EditingPage> {
       }
     }
     final accepted = await showConfirmationDialog(
-        context,
-        localizations.discardThisChanges,
-        localizations.thisActionCannotBeUndone,
-        localizations.ok,
-        localizations.cancel,
-        true);
+      context,
+      localizations.discardThisChanges,
+      localizations.thisActionCannotBeUndone,
+      localizations.ok,
+      localizations.cancel,
+      true,
+    );
     if (!mounted) {
       return;
     }

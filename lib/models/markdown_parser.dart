@@ -40,10 +40,7 @@ enum _LineKind {
   blockQuote,
 }
 
-enum _BlockState {
-  normal,
-  code,
-}
+enum _BlockState { normal, code }
 
 enum _SpanState {
   normal,
@@ -75,8 +72,11 @@ class MarkdownParser {
   static TextTheme? _textTheme;
 
   /// Creates a markdown parser.
-  MarkdownParser(BuildContext context, String text,
-      {MemoLinkCallback? onMemoLinkRequested}) {
+  MarkdownParser(
+    BuildContext context,
+    String text, {
+    MemoLinkCallback? onMemoLinkRequested,
+  }) {
     _context = context;
     _text = text;
     _onMemoLinkRequested = onMemoLinkRequested;
@@ -86,24 +86,27 @@ class MarkdownParser {
       if (headlineLargeStyle != null) {
         final fontSize = headlineLargeStyle.fontSize;
         if (fontSize != null) {
-          headlineLargeStyle =
-              headlineLargeStyle.copyWith(fontSize: fontSize * 0.7);
+          headlineLargeStyle = headlineLargeStyle.copyWith(
+            fontSize: fontSize * 0.7,
+          );
         }
       }
       var headlineMediumStyle = theme.textTheme.headlineMedium;
       if (headlineMediumStyle != null) {
         final fontSize = headlineMediumStyle.fontSize;
         if (fontSize != null) {
-          headlineMediumStyle =
-              headlineMediumStyle.copyWith(fontSize: fontSize * 0.7);
+          headlineMediumStyle = headlineMediumStyle.copyWith(
+            fontSize: fontSize * 0.7,
+          );
         }
       }
       var headlineSmallStyle = theme.textTheme.headlineSmall;
       if (headlineSmallStyle != null) {
         final fontSize = headlineSmallStyle.fontSize;
         if (fontSize != null) {
-          headlineSmallStyle =
-              headlineSmallStyle.copyWith(fontSize: fontSize * 0.7);
+          headlineSmallStyle = headlineSmallStyle.copyWith(
+            fontSize: fontSize * 0.7,
+          );
         }
       }
       _textTheme = theme.textTheme.copyWith(
@@ -291,8 +294,9 @@ class MarkdownParser {
                     color: TsukimisouColors.codeBlockBackground,
                     child: Text.rich(
                       TextSpan(
-                        style:
-                            TsukimisouTextStyles.viewingPageCodeBlock(_context),
+                        style: TsukimisouTextStyles.viewingPageCodeBlock(
+                          _context,
+                        ),
                         children: processedLine.spans,
                       ),
                     ),
@@ -307,14 +311,10 @@ class MarkdownParser {
               children: [
                 Container(
                   width: 2.0,
-                  constraints: const BoxConstraints(
-                    minHeight: 20.0,
-                  ),
+                  constraints: const BoxConstraints(minHeight: 20.0),
                   color: TsukimisouColors.blockQuoteIndicator,
                 ),
-                const SizedBox(
-                  width: 10.0,
-                ),
+                const SizedBox(width: 10.0),
                 Flexible(
                   child: Text.rich(
                     TextSpan(
@@ -353,10 +353,7 @@ class MarkdownParser {
     final regExp = RegExp(r'^https?://');
     final matched = regExp.firstMatch(link);
     if (matched != null) {
-      launchUrl(
-        Uri.parse(link),
-        mode: LaunchMode.externalApplication,
-      );
+      launchUrl(Uri.parse(link), mode: LaunchMode.externalApplication);
     } else {
       _onMemoLinkRequested!(link);
     }
@@ -461,12 +458,12 @@ class MarkdownParser {
         _spanState = _SpanState.strikethroughStarted;
       } else {
         if (aLine.isNotEmpty) {
-          _processedLine.spans.add(TextSpan(
-            text: aLine,
-            style: const TextStyle(
-              decoration: TextDecoration.lineThrough,
+          _processedLine.spans.add(
+            TextSpan(
+              text: aLine,
+              style: const TextStyle(decoration: TextDecoration.lineThrough),
             ),
-          ));
+          );
         }
         _spanState = _SpanState.normal;
       }
@@ -493,10 +490,12 @@ class MarkdownParser {
         final aLine = line.substring(0, index);
         line = line.substring(index + 1);
         if (aLine.isNotEmpty) {
-          _processedLine.spans.add(TextSpan(
-            text: aLine,
-            style: TsukimisouTextStyles.viewingPageCodeSpan(_context),
-          ));
+          _processedLine.spans.add(
+            TextSpan(
+              text: aLine,
+              style: TsukimisouTextStyles.viewingPageCodeSpan(_context),
+            ),
+          );
         }
         _spanState = _SpanState.normal;
 
@@ -622,14 +621,16 @@ class MarkdownParser {
               };
           }
 
-          _processedLine.spans.add(TextSpan(
-            text: _linkText,
-            style: TextStyle(
-              color: _colorScheme.primary,
-              decoration: TextDecoration.underline,
+          _processedLine.spans.add(
+            TextSpan(
+              text: _linkText,
+              style: TextStyle(
+                color: _colorScheme.primary,
+                decoration: TextDecoration.underline,
+              ),
+              recognizer: recognizer,
             ),
-            recognizer: recognizer,
-          ));
+          );
         }
         _spanState = _SpanState.normal;
       }
@@ -683,14 +684,16 @@ class MarkdownParser {
               };
           }
 
-          _processedLine.spans.add(TextSpan(
-            text: aLine,
-            style: TextStyle(
-              color: _colorScheme.primary,
-              decoration: TextDecoration.underline,
+          _processedLine.spans.add(
+            TextSpan(
+              text: aLine,
+              style: TextStyle(
+                color: _colorScheme.primary,
+                decoration: TextDecoration.underline,
+              ),
+              recognizer: recognizer,
             ),
-            recognizer: recognizer,
-          ));
+          );
         }
         _spanState = _SpanState.normal;
       }
@@ -746,22 +749,16 @@ class MarkdownParser {
       line = '';
       _processedLine.spans.add(
         WidgetSpan(
-            child: Row(
-          children: [
-            const SizedBox(
-              width: 10.0,
-            ),
-            Expanded(
-              child: Container(
-                height: 3.0,
-                color: _colorScheme.surfaceDim,
+          child: Row(
+            children: [
+              const SizedBox(width: 10.0),
+              Expanded(
+                child: Container(height: 3.0, color: _colorScheme.surfaceDim),
               ),
-            ),
-            const SizedBox(
-              width: 10.0,
-            ),
-          ],
-        )),
+              const SizedBox(width: 10.0),
+            ],
+          ),
+        ),
       );
 
       return (line, true);
@@ -791,7 +788,8 @@ class MarkdownParser {
   }
 
   static Map<int, int> _listLevelsFromProcessedLines(
-      List<_ProcessedLine> processedLines) {
+    List<_ProcessedLine> processedLines,
+  ) {
     final indents = [];
     for (final processedLine in processedLines) {
       final indent = processedLine.indent;

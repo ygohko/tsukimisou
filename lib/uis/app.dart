@@ -58,10 +58,7 @@ class App extends StatelessWidget {
         useMaterial3: true,
       ),
       color: TsukimisouColors.scheme.primaryContainer,
-      supportedLocales: const [
-        Locale('en', ''),
-        Locale('ja', ''),
-      ],
+      supportedLocales: const [Locale('en', ''), Locale('ja', '')],
       title: 'Tsukimisou',
       home: const HomePage(),
     );

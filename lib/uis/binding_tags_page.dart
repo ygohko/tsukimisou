@@ -39,12 +39,13 @@ class BindingTagsPage extends StatefulWidget {
   final bool updatesLastModified;
 
   /// Creates a binding tags page.
-  const BindingTagsPage(
-      {super.key,
-      required this.memo,
-      required this.additionalTags,
-      required this.tagScores,
-      this.updatesLastModified = true});
+  const BindingTagsPage({
+    super.key,
+    required this.memo,
+    required this.additionalTags,
+    required this.tagScores,
+    this.updatesLastModified = true,
+  });
 
   @override
   State<BindingTagsPage> createState() => _BindingTagsPageState();
@@ -126,7 +127,8 @@ class _BindingTagsPageState extends State<BindingTagsPage> {
                     } else {
                       _bindTag(tag);
                     }
-                });
+                  },
+                );
               },
             ),
           ),
@@ -159,13 +161,16 @@ class _BindingTagsPageState extends State<BindingTagsPage> {
               child: Text(localizations.cancel),
               onPressed: () {
                 Navigator.of(context).pop(null);
-            }),
+              },
+            ),
             TextButton(
               child: Text(localizations.ok),
               onPressed: () {
                 Navigator.of(context).pop(_controller.text);
-            }),
-        ]);
+              },
+            ),
+          ],
+        );
       },
     );
     if (tag != null) {
@@ -191,9 +196,7 @@ class _BindingTagsPageState extends State<BindingTagsPage> {
         final snackBar = SnackBar(
           content: Text(
             snackBarText,
-            style: TextStyle(
-              color: TsukimisouColors.scheme.onSecondary,
-            ),
+            style: TextStyle(color: TsukimisouColors.scheme.onSecondary),
           ),
           backgroundColor: TsukimisouColors.scheme.secondary,
         );
@@ -220,21 +223,25 @@ class _BindingTagsPageState extends State<BindingTagsPage> {
       return;
     }
     widget.memo.beginModification();
-    widget.memo.setTags([..._boundTags],
-        updatesLastModified: widget.updatesLastModified);
+    widget.memo.setTags([
+      ..._boundTags,
+    ], updatesLastModified: widget.updatesLastModified);
     memoStore.markAsChanged();
-    final memoStoreSaver =
-        await MemoStoreLocalSaver.fromFileName(memoStore, 'MemoStore.json');
+    final memoStoreSaver = await MemoStoreLocalSaver.fromFileName(
+      memoStore,
+      'MemoStore.json',
+    );
     try {
       memoStoreSaver.execute();
     } on IOException {
       if (mounted) {
         // Save error
         await showErrorDialog(
-            context,
-            localizations.savingWasFailed,
-            localizations.couldNotSaveMemoStoreToLocalStorage,
-            localizations.ok);
+          context,
+          localizations.savingWasFailed,
+          localizations.couldNotSaveMemoStoreToLocalStorage,
+          localizations.ok,
+        );
       }
     }
   }

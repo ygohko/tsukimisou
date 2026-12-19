@@ -21,18 +21,14 @@ void main() {
       expect(Settings(), isNotNull);
     });
 
-    test(
-        'Settings.getSynchronizationHidden() should get whether synchronization is hidden',
-        () async {
+    test('Settings.getSynchronizationHidden() should get whether synchronization is hidden', () async {
       final settings = Settings();
       await settings.init();
       final hidden = settings.getSynchronizationHidden();
       expect(hidden, false);
     });
 
-    test(
-        'Settings.setSynchronizationHidden() should set whether synchronization is hidden',
-        () async {
+    test('Settings.setSynchronizationHidden() should set whether synchronization is hidden', () async {
       final settings = Settings();
       await settings.init();
       await settings.setSynchronizationHidden(true);
@@ -51,10 +47,7 @@ void main() {
     test('Settings.setTagScores() should set tag scores', () async {
       final settings = Settings();
       await settings.init();
-      await settings.setTagScores({
-        'c': 1.0,
-        'd': 0.5,
-      });
+      await settings.setTagScores({'c': 1.0, 'd': 0.5});
       final scores = settings.getTagScores();
       expect(scores['c'], 1.0);
       expect(scores['d'], 0.5);

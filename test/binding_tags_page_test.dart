@@ -6,15 +6,16 @@ import 'package:tsukimisou/uis/binding_tags_page.dart';
 import 'package:tsukimisou/gen_l10n/app_localizations.dart';
 
 Future<void> init(WidgetTester tester, Memo memo) async {
-  await tester.pumpWidget(MaterialApp(
-    localizationsDelegates: const [
-      AppLocalizations.delegate,
-    ],
-    home: BindingTagsPage(
+  await tester.pumpWidget(
+    MaterialApp(
+      localizationsDelegates: const [AppLocalizations.delegate],
+      home: BindingTagsPage(
         memo: memo,
         additionalTags: const ['d', 'e', 'f'],
-        tagScores: const <String, double>{}),
-  ));
+        tagScores: const <String, double>{},
+      ),
+    ),
+  );
 }
 
 void main() {
@@ -29,8 +30,9 @@ void main() {
       MemoStoreLocalSaver.constructorHook = null;
     });
 
-    testWidgets('BindingTagsPage should have specified widgets.',
-        (WidgetTester tester) async {
+    testWidgets('BindingTagsPage should have specified widgets.', (
+      WidgetTester tester,
+    ) async {
       final memo = Memo();
       memo.text = 'This is a test.';
       memo.setTags(['a', 'b', 'c']);
@@ -45,8 +47,9 @@ void main() {
       expect(find.byIcon(Icons.check_circle_outline), findsNWidgets(3));
     });
 
-    testWidgets('BindingTagsPage should add tags to memo.',
-        (WidgetTester tester) async {
+    testWidgets('BindingTagsPage should add tags to memo.', (
+      WidgetTester tester,
+    ) async {
       final memo = Memo();
       memo.text = 'This is a test.';
       memo.setTags(['a', 'b', 'c']);
@@ -57,8 +60,9 @@ void main() {
       expect(find.byIcon(Icons.check_circle_outline), findsNWidgets(2));
     });
 
-    testWidgets('BindingTagsPage should remove tags from memo.',
-        (WidgetTester tester) async {
+    testWidgets('BindingTagsPage should remove tags from memo.', (
+      WidgetTester tester,
+    ) async {
       final memo = Memo();
       memo.text = 'This is a test.';
       memo.setTags(['a', 'b', 'c']);

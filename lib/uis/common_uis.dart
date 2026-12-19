@@ -33,15 +33,13 @@ import '../models/markdown_parser.dart';
 import '../models/memo.dart';
 
 typedef DialogTransitionBuilder = AnimatedWidget Function(
-    Animation<double> animation,
-    Curve curve,
-    Alignment alignment,
-    Widget child);
+  Animation<double> animation,
+  Curve curve,
+  Alignment alignment,
+  Widget child,
+);
 
-enum ArchiveNotFoundDialogResult {
-  ok,
-  removeThisArchive,
-}
+enum ArchiveNotFoundDialogResult { ok, removeThisArchive }
 
 class MemoDialogsSize {
   /// Width of memo dialogs.
@@ -135,10 +133,7 @@ class TsukimisouTextStyles {
     var style = Theme.of(context).textTheme.bodyMedium;
     style ??= const TextStyle();
     style = GoogleFonts.mPlus1Code(textStyle: style);
-    style = style.apply(
-      color: TsukimisouColors.codeText,
-      fontWeightDelta: 2,
-    );
+    style = style.apply(color: TsukimisouColors.codeText, fontWeightDelta: 2);
 
     return style;
   }
@@ -147,9 +142,7 @@ class TsukimisouTextStyles {
   static TextStyle editingPageTextField(BuildContext context) {
     var style = Theme.of(context).textTheme.bodyMedium;
     style ??= const TextStyle();
-    style = style.apply(
-      fontSizeFactor: 1.1,
-    );
+    style = style.apply(fontSizeFactor: 1.1);
 
     return style;
   }
@@ -171,25 +164,29 @@ class Durations {
 
 class DialogTransitionBuilders {
   /// Primary dialog transition.
-  static AnimatedWidget primary(Animation<double> animation, Curve curve,
-      Alignment alignment, Widget child) {
+  static AnimatedWidget primary(
+    Animation<double> animation,
+    Curve curve,
+    Alignment alignment,
+    Widget child,
+  ) {
     return ScaleTransition(
       alignment: alignment,
       scale: CurvedAnimation(
         parent: animation,
-        curve: Interval(
-          0.00,
-          0.50,
-          curve: curve,
-        ),
+        curve: Interval(0.00, 0.50, curve: curve),
       ),
       child: child,
     );
   }
 
   /// Transition for editing dialog.
-  static AnimatedWidget editing(Animation<double> animation, Curve curve,
-      Alignment alignment, Widget child) {
+  static AnimatedWidget editing(
+    Animation<double> animation,
+    Curve curve,
+    Alignment alignment,
+    Widget child,
+  ) {
     return SlideTransition(
       transformHitTests: false,
       position: Tween<Offset>(
@@ -201,15 +198,16 @@ class DialogTransitionBuilders {
   }
 
   /// Transition when showing dialogs from other dialog.
-  static AnimatedWidget dialogToDialog(Animation<double> animation, Curve curve,
-      Alignment alignment, Widget child) {
+  static AnimatedWidget dialogToDialog(
+    Animation<double> animation,
+    Curve curve,
+    Alignment alignment,
+    Widget child,
+  ) {
     return DialogToDialogTransition(
       phase: animation,
       alignment: alignment,
-      child: FadeTransition(
-        opacity: animation,
-        child: child,
-      ),
+      child: FadeTransition(opacity: animation, child: child),
     );
   }
 }
@@ -219,12 +217,12 @@ class DialogToDialogTransition extends AnimatedWidget {
   final Widget child;
 
   /// Creates a dialog to dialog transition.
-  const DialogToDialogTransition(
-      {super.key,
-      required Animation<double> phase,
-      this.alignment = Alignment.center,
-      required this.child})
-      : super(listenable: phase);
+  const DialogToDialogTransition({
+    super.key,
+    required Animation<double> phase,
+    this.alignment = Alignment.center,
+    required this.child,
+  }) : super(listenable: phase);
 
   Animation<double> get _phase => listenable as Animation<double>;
 
@@ -232,11 +230,7 @@ class DialogToDialogTransition extends AnimatedWidget {
   Widget build(BuildContext context) {
     final scale = 1.0 + (1.0 - _phase.value) * -0.2;
     final transform = Matrix4.diagonal3Values(scale, scale, scale);
-    return Transform(
-      transform: transform,
-      alignment: alignment,
-      child: child,
-    );
+    return Transform(transform: transform, alignment: alignment, child: child);
   }
 }
 
@@ -246,13 +240,13 @@ class ScalingTransition extends AnimatedWidget {
   final Offset startingOffset;
 
   /// Creates a scaling transition.
-  const ScalingTransition(
-      {super.key,
-      required Animation<double> phase,
-      this.alignment = Alignment.center,
-      required this.child,
-      this.startingOffset = Offset.zero})
-      : super(listenable: phase);
+  const ScalingTransition({
+    super.key,
+    required Animation<double> phase,
+    this.alignment = Alignment.center,
+    required this.child,
+    this.startingOffset = Offset.zero,
+  }) : super(listenable: phase);
 
   Animation<double> get _phase => listenable as Animation<double>;
 
@@ -260,15 +254,12 @@ class ScalingTransition extends AnimatedWidget {
   Widget build(BuildContext context) {
     final scale = _phase.value;
     final transform = Matrix4.translationValues(
-        (1.0 - _phase.value) * startingOffset.dx,
-        (1.0 - _phase.value) * startingOffset.dy,
-        0.0);
-    transform.scaleByDouble(scale, scale, scale, 1.0);
-    return Transform(
-      transform: transform,
-      alignment: alignment,
-      child: child,
+      (1.0 - _phase.value) * startingOffset.dx,
+      (1.0 - _phase.value) * startingOffset.dy,
+      0.0,
     );
+    transform.scaleByDouble(scale, scale, scale, 1.0);
+    return Transform(transform: transform, alignment: alignment, child: child);
   }
 }
 
@@ -287,9 +278,7 @@ void showProgressIndicatorDialog(BuildContext context) {
   showDialog(
     context: context,
     builder: (context) {
-      return Center(
-        child: indicator,
-      );
+      return Center(child: indicator);
     },
     barrierDismissible: false,
   );
@@ -325,26 +314,29 @@ Future<bool> showConfirmationDialog(
     }
     actions.addAll([
       TextButton(
-          child: Text(rejectingText),
-          onPressed: () {
-            Navigator.of(context).pop();
-          }),
+        child: Text(rejectingText),
+        onPressed: () {
+          Navigator.of(context).pop();
+        },
+      ),
       TextButton(
-          child: Text(acceptingText),
-          onPressed: () {
-            accepted = true;
-            Navigator.of(context).pop();
-          }),
+        child: Text(acceptingText),
+        onPressed: () {
+          accepted = true;
+          Navigator.of(context).pop();
+        },
+      ),
     ]);
     await showDialog(
-        context: context,
-        builder: (context) {
-          return AlertDialog(
-            title: Text(title),
-            content: Text(content),
-            actions: actions,
-          );
-        });
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: Text(title),
+          content: Text(content),
+          actions: actions,
+        );
+      },
+    );
   } else {
     late final Widget leftWidget;
     if (destructive) {
@@ -396,20 +388,18 @@ Future<bool> showConfirmationDialog(
         ),
       );
     }
-    actions.addAll([
-      leftWidget,
-      rightWidget,
-    ]);
+    actions.addAll([leftWidget, rightWidget]);
 
     await showCupertinoDialog(
-        context: context,
-        builder: (context) {
-          return CupertinoAlertDialog(
-            title: Text(title),
-            content: Text(content),
-            actions: actions,
-          );
-        });
+      context: context,
+      builder: (context) {
+        return CupertinoAlertDialog(
+          title: Text(title),
+          content: Text(content),
+          actions: actions,
+        );
+      },
+    );
   }
 
   return accepted;
@@ -417,8 +407,13 @@ Future<bool> showConfirmationDialog(
 
 /// Shows dialogs to indicate errors.
 Future<void> showErrorDialog(
-    BuildContext context, String title, String content, String acceptingText,
-    {Exception? exception, StackTrace? stackTrace}) async {
+  BuildContext context,
+  String title,
+  String content,
+  String acceptingText, {
+  Exception? exception,
+  StackTrace? stackTrace,
+}) async {
   final localizations = AppLocalizations.of(context)!;
   final platform = NativePlatform.current!;
   if (!platform.isIOS) {
@@ -492,9 +487,10 @@ Future<void> showErrorDialog(
 }
 
 Future<ArchiveNotFoundDialogResult> showArchiveNotFoundDialog(
-    BuildContext context,
-    {Exception? exception,
-    StackTrace? stackTrace}) async {
+  BuildContext context, {
+  Exception? exception,
+  StackTrace? stackTrace,
+}) async {
   final localizations = AppLocalizations.of(context)!;
   final actions = <Widget>[];
   if (isDevelopmentFlavor()) {
@@ -526,15 +522,17 @@ Future<ArchiveNotFoundDialogResult> showArchiveNotFoundDialog(
   ]);
 
   final result = await showDialog(
-      context: context,
-      builder: (context) {
-        return AlertDialog(
-          title: Text(localizations.archiveNotFound),
-          content:
-              Text(localizations.cloudNotLoadArchiveMemoStoreFromLocalStorage),
-          actions: actions,
-        );
-      });
+    context: context,
+    builder: (context) {
+      return AlertDialog(
+        title: Text(localizations.archiveNotFound),
+        content: Text(
+          localizations.cloudNotLoadArchiveMemoStoreFromLocalStorage,
+        ),
+        actions: actions,
+      );
+    },
+  );
   if (result == null) {
     return ArchiveNotFoundDialogResult.ok;
   }
@@ -557,25 +555,36 @@ Future<T?> showTransitioningDialog<T>({
   final ThemeData theme = Theme.of(context);
   return showGeneralDialog(
     context: context,
-    pageBuilder: (BuildContext buildContext, Animation<double> animation,
-        Animation<double> secondaryAnimation) {
-      final Widget pageChild = Builder(builder: builder);
-      return SafeArea(
-        top: false,
-        bottom: false,
-        child: Builder(builder: (BuildContext context) {
-          return Theme(data: theme, child: pageChild);
-        }),
-      );
-    },
+    pageBuilder:
+        (
+          BuildContext buildContext,
+          Animation<double> animation,
+          Animation<double> secondaryAnimation,
+        ) {
+          final Widget pageChild = Builder(builder: builder);
+          return SafeArea(
+            top: false,
+            bottom: false,
+            child: Builder(
+              builder: (BuildContext context) {
+                return Theme(data: theme, child: pageChild);
+              },
+            ),
+          );
+        },
     barrierDismissible: barrierDismissible,
     barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
     barrierColor: barrierColor ?? Colors.black54,
     transitionDuration: duration ?? const Duration(milliseconds: 400),
-    transitionBuilder: (BuildContext context, Animation<double> animation,
-        Animation<double> secondaryAnimation, Widget child) {
-      return transitionBuilder(animation, curve, alignment, child);
-    },
+    transitionBuilder:
+        (
+          BuildContext context,
+          Animation<double> animation,
+          Animation<double> secondaryAnimation,
+          Widget child,
+        ) {
+          return transitionBuilder(animation, curve, alignment, child);
+        },
   );
 }
 
@@ -594,33 +603,41 @@ Future<T?> showScalingDialog<T>({
   final ThemeData theme = Theme.of(context);
   return showGeneralDialog(
     context: context,
-    pageBuilder: (BuildContext buildContext, Animation<double> animation,
-        Animation<double> secondaryAnimation) {
-      final Widget pageChild = Builder(builder: builder);
-      return SafeArea(
-        top: false,
-        bottom: false,
-        child: Builder(builder: (BuildContext context) {
-          return Theme(data: theme, child: pageChild);
-        }),
-      );
-    },
+    pageBuilder:
+        (
+          BuildContext buildContext,
+          Animation<double> animation,
+          Animation<double> secondaryAnimation,
+        ) {
+          final Widget pageChild = Builder(builder: builder);
+          return SafeArea(
+            top: false,
+            bottom: false,
+            child: Builder(
+              builder: (BuildContext context) {
+                return Theme(data: theme, child: pageChild);
+              },
+            ),
+          );
+        },
     barrierDismissible: barrierDismissible,
     barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
     barrierColor: barrierColor ?? Colors.black54,
     transitionDuration: duration ?? const Duration(milliseconds: 400),
-    transitionBuilder: (BuildContext context, Animation<double> animation,
-        Animation<double> secondaryAnimation, Widget child) {
-      return ScalingTransition(
-        phase: CurvedAnimation(
-          parent: animation,
-          curve: curve,
-        ),
-        alignment: alignment,
-        startingOffset: startingOffset,
-        child: child,
-      );
-    },
+    transitionBuilder:
+        (
+          BuildContext context,
+          Animation<double> animation,
+          Animation<double> secondaryAnimation,
+          Widget child,
+        ) {
+          return ScalingTransition(
+            phase: CurvedAnimation(parent: animation, curve: curve),
+            alignment: alignment,
+            startingOffset: startingOffset,
+            child: child,
+          );
+        },
   );
 }
 
@@ -653,9 +670,11 @@ Container subtitle(BuildContext context, String text) {
     padding: const EdgeInsets.only(left: 10),
     child: Align(
       alignment: AlignmentDirectional.centerStart,
-      child: Text(text,
-          style: Theme.of(context).textTheme.bodySmall,
-          textAlign: TextAlign.start),
+      child: Text(
+        text,
+        style: Theme.of(context).textTheme.bodySmall,
+        textAlign: TextAlign.start,
+      ),
     ),
   );
 }
@@ -705,29 +724,28 @@ Widget memoCardContents(BuildContext context, Memo memo, bool unsynchronized) {
     memoContents,
     Align(
       alignment: Alignment.centerRight,
-      child: Text(
-        localizations.updated(updated),
-        style: attributeStyle,
-      ),
+      child: Text(localizations.updated(updated), style: attributeStyle),
     ),
   ];
   if (unsynchronized) {
     contents.add(
       Align(
         alignment: Alignment.centerRight,
-        child: Text(
-          localizations.unsynchronized,
-          style: attributeStyle,
-        ),
+        child: Text(localizations.unsynchronized, style: attributeStyle),
       ),
     );
   }
   final archiveName = memo.archiveName;
   if (archiveName != null) {
-    contents.add(Align(
-      alignment: Alignment.centerRight,
-      child: Text(localizations.inArchive(archiveName), style: attributeStyle),
-    ));
+    contents.add(
+      Align(
+        alignment: Alignment.centerRight,
+        child: Text(
+          localizations.inArchive(archiveName),
+          style: attributeStyle,
+        ),
+      ),
+    );
   }
 
   return Padding(
@@ -740,10 +758,16 @@ Widget memoCardContents(BuildContext context, Memo memo, bool unsynchronized) {
 }
 
 /// Returns rich text contents.
-Widget richTextContents(BuildContext context, String text,
-    {MemoLinkCallback? onMemoLinkRequested}) {
-  final parser =
-      MarkdownParser(context, text, onMemoLinkRequested: onMemoLinkRequested);
+Widget richTextContents(
+  BuildContext context,
+  String text, {
+  MemoLinkCallback? onMemoLinkRequested,
+}) {
+  final parser = MarkdownParser(
+    context,
+    text,
+    onMemoLinkRequested: onMemoLinkRequested,
+  );
   parser.execute();
 
   return parser.contents;
@@ -756,14 +780,8 @@ Widget noMemosIndicator(BuildContext context, IconData icon, String text) {
     child: Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Icon(
-          icon,
-          color: TsukimisouColors.scheme.primary,
-          size: 150.0,
-        ),
-        const SizedBox(
-          height: 20.0,
-        ),
+        Icon(icon, color: TsukimisouColors.scheme.primary, size: 150.0),
+        const SizedBox(height: 20.0),
         Text(
           text,
           style: TsukimisouTextStyles.noMemosIndicator(context),

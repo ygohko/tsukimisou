@@ -37,15 +37,9 @@ import '../models/memo_store_local_saver.dart';
 import '../models/settings.dart';
 import '../gen_l10n/app_localizations.dart';
 
-enum ViewingPageResult {
-  deleted,
-  archived,
-}
+enum ViewingPageResult { deleted, archived }
 
-enum _Direction {
-  forward,
-  backward,
-}
+enum _Direction { forward, backward }
 
 class ViewingPage extends StatefulWidget {
   final Memo memo;
@@ -63,8 +57,9 @@ class _ViewingPageState extends State<ViewingPage>
   final _textEditingController = TextEditingController();
   late final AnimationController _animationController;
   final _scrollController = ScrollController();
-  Animation<Offset> _animation =
-      const AlwaysStoppedAnimation<Offset>(Offset(0.0, 0.0));
+  Animation<Offset> _animation = const AlwaysStoppedAnimation<Offset>(
+    Offset(0.0, 0.0),
+  );
   final _viewingModeListTileKey = GlobalKey();
   final _modifyingNameListTileKey = GlobalKey();
   final _scaffoldMessengerKey = GlobalKey<ScaffoldMessengerState>();
@@ -81,7 +76,9 @@ class _ViewingPageState extends State<ViewingPage>
       HardwareKeyboard.instance.addHandler(_handleKeyboard);
     }
     _animationController = AnimationController(
-        duration: const Duration(milliseconds: 300), vsync: this);
+      duration: const Duration(milliseconds: 300),
+      vsync: this,
+    );
     _memo = widget.memo;
     _fullScreen = widget.fullScreen;
   }
@@ -103,10 +100,12 @@ class _ViewingPageState extends State<ViewingPage>
     final platform = NativePlatform.current!;
     final localizations = AppLocalizations.of(context)!;
     final dateTime = DateTime.fromMillisecondsSinceEpoch(_memo.lastModified);
-    final lastModified =
-        DateTime.fromMillisecondsSinceEpoch(_memo.lastModified);
+    final lastModified = DateTime.fromMillisecondsSinceEpoch(
+      _memo.lastModified,
+    );
     final lastMerged = DateTime.fromMillisecondsSinceEpoch(
-        Provider.of<MemoStore>(context, listen: false).lastMerged);
+      Provider.of<MemoStore>(context, listen: false).lastMerged,
+    );
     final settings = Provider.of<Settings>(context, listen: false);
     late final bool unsynchronized;
     if (!settings.getSynchronizationHidden() &&
@@ -123,8 +122,9 @@ class _ViewingPageState extends State<ViewingPage>
       tagsString = tagsString.substring(0, tagsString.length - 2);
     }
     final archiveName = _memo.archiveName;
-    final textStyle =
-        common_uis.TsukimisouTextStyles.viewingPageMemoText(context);
+    final textStyle = common_uis.TsukimisouTextStyles.viewingPageMemoText(
+      context,
+    );
     final attributeStyle =
         common_uis.TsukimisouTextStyles.viewingPageMemoAttribute(context);
     final size = MediaQuery.sizeOf(context);
@@ -133,8 +133,7 @@ class _ViewingPageState extends State<ViewingPage>
       fullScreen = true;
     }
     final width = fullScreen ? size.width : common_uis.MemoDialogsSize.width;
-    final height =
-        fullScreen ? size.height : common_uis.MemoDialogsSize.height;
+    final height = fullScreen ? size.height : common_uis.MemoDialogsSize.height;
     var actions = <Widget>[];
     if (_previousMemos.isNotEmpty) {
       actions.add(
@@ -163,11 +162,13 @@ class _ViewingPageState extends State<ViewingPage>
         ),
       );
     }
-    actions.add(IconButton(
-      icon: const Icon(Icons.share),
-      onPressed: _share,
-      tooltip: localizations.share,
-    ));
+    actions.add(
+      IconButton(
+        icon: const Icon(Icons.share),
+        onPressed: _share,
+        tooltip: localizations.share,
+      ),
+    );
     if (archiveName == null) {
       actions.addAll([
         IconButton(
@@ -187,19 +188,24 @@ class _ViewingPageState extends State<ViewingPage>
         ),
       ]);
     } else {
-      actions.add(IconButton(
-        key: const ValueKey('unarchiveMemoButton'),
-        icon: const Icon(Icons.unarchive_outlined),
-        onPressed: _unarchive,
-        tooltip: localizations.unarchive,
-      ));
+      actions.add(
+        IconButton(
+          key: const ValueKey('unarchiveMemoButton'),
+          icon: const Icon(Icons.unarchive_outlined),
+          onPressed: _unarchive,
+          tooltip: localizations.unarchive,
+        ),
+      );
     }
     late final Widget textContents;
     // TODO: Consider expandable implementation.
     if (_memo.viewingMode == 'TinyMarkdown') {
       textContents = SelectionArea(
-        child: common_uis.richTextContents(context, _memo.text,
-            onMemoLinkRequested: _showLinkedMemo),
+        child: common_uis.richTextContents(
+          context,
+          _memo.text,
+          onMemoLinkRequested: _showLinkedMemo,
+        ),
       );
     } else {
       textContents = SelectableText(
@@ -211,20 +217,23 @@ class _ViewingPageState extends State<ViewingPage>
           final string = value.selection.textInside(value.text);
           if (string.startsWith('http') && string.contains('://')) {
             items.insert(
-                0,
-                ContextMenuButtonItem(
-                    label: localizations.openAsUrl,
-                    onPressed: () {
-                      ContextMenuController.removeAny();
-                      launchUrl(
-                        Uri.parse(string),
-                        mode: LaunchMode.externalApplication,
-                      );
-                    }));
+              0,
+              ContextMenuButtonItem(
+                label: localizations.openAsUrl,
+                onPressed: () {
+                  ContextMenuController.removeAny();
+                  launchUrl(
+                    Uri.parse(string),
+                    mode: LaunchMode.externalApplication,
+                  );
+                },
+              ),
+            );
           }
           return AdaptiveTextSelectionToolbar.buttonItems(
-              anchors: editableTextState.contextMenuAnchors,
-              buttonItems: items);
+            anchors: editableTextState.contextMenuAnchors,
+            buttonItems: items,
+          );
         },
       );
     }
@@ -265,13 +274,17 @@ class _ViewingPageState extends State<ViewingPage>
                 ),
               ),
               ListTile(
-                title: Text(localizations.updated(dateTime.toDetailedString()),
-                    style: attributeStyle),
+                title: Text(
+                  localizations.updated(dateTime.toDetailedString()),
+                  style: attributeStyle,
+                ),
               ),
               const Divider(),
               ListTile(
-                title: Text(localizations.boundTags(tagsString),
-                    style: attributeStyle),
+                title: Text(
+                  localizations.boundTags(tagsString),
+                  style: attributeStyle,
+                ),
                 onTap: archiveName == null
                     ? () {
                         _bindTags(!_controlKeyPressed);
@@ -286,15 +299,19 @@ class _ViewingPageState extends State<ViewingPage>
               const Divider(),
               ListTile(
                 key: _modifyingNameListTileKey,
-                title:
-                    Text(localizations.name(_memo.name), style: attributeStyle),
+                title: Text(
+                  localizations.name(_memo.name),
+                  style: attributeStyle,
+                ),
                 onTap: archiveName == null ? _modifyName : null,
               ),
               const Divider(),
               ListTile(
                 key: _viewingModeListTileKey,
-                title: Text(localizations.viewingMode(_memo.viewingMode),
-                    style: attributeStyle),
+                title: Text(
+                  localizations.viewingMode(_memo.viewingMode),
+                  style: attributeStyle,
+                ),
                 onTap: archiveName == null ? _chooseViewingMode : null,
               ),
               const Divider(),
@@ -315,7 +332,7 @@ class _ViewingPageState extends State<ViewingPage>
                   ),
                 ),
                 const Divider(),
-              ]
+              ],
             ],
           ),
         ),
@@ -341,17 +358,24 @@ class _ViewingPageState extends State<ViewingPage>
 
   Future<void> _edit() async {
     if (!common_uis.hasLargeScreen(context)) {
-      await Navigator.of(context).push(PageRouteBuilder(
-        pageBuilder: (context, animation, secondaryAnimation) {
-          return EditingPage(memo: _memo);
-        },
-        transitionsBuilder: (context, animation, secondaryAnimation, child) {
-          return const OpenUpwardsPageTransitionsBuilder().buildTransitions(
-              null, context, animation, secondaryAnimation, child);
-        },
-        transitionDuration: common_uis.Durations.editing,
-        reverseTransitionDuration: common_uis.Durations.editing,
-      ));
+      await Navigator.of(context).push(
+        PageRouteBuilder(
+          pageBuilder: (context, animation, secondaryAnimation) {
+            return EditingPage(memo: _memo);
+          },
+          transitionsBuilder: (context, animation, secondaryAnimation, child) {
+            return const OpenUpwardsPageTransitionsBuilder().buildTransitions(
+              null,
+              context,
+              animation,
+              secondaryAnimation,
+              child,
+            );
+          },
+          transitionDuration: common_uis.Durations.editing,
+          reverseTransitionDuration: common_uis.Durations.editing,
+        ),
+      );
     } else {
       await common_uis.showTransitioningDialog(
         context: context,
@@ -401,8 +425,10 @@ class _ViewingPageState extends State<ViewingPage>
     }
 
     memoStore.removeMemo(_memo);
-    final memoStoreSaver =
-        await MemoStoreLocalSaver.fromFileName(memoStore, 'MemoStore.json');
+    final memoStoreSaver = await MemoStoreLocalSaver.fromFileName(
+      memoStore,
+      'MemoStore.json',
+    );
     try {
       memoStoreSaver.execute();
     } on Exception catch (exception, stackTrace) {
@@ -456,10 +482,14 @@ class _ViewingPageState extends State<ViewingPage>
       return;
     }
 
-    final saver =
-        await MemoStoreLocalSaver.fromFileName(memoStore, 'MemoStore.json');
+    final saver = await MemoStoreLocalSaver.fromFileName(
+      memoStore,
+      'MemoStore.json',
+    );
     final archiveSaver = await MemoStoreLocalSaver.fromFileName(
-        archiveMemoStore, 'Archive-$archiveName.json');
+      archiveMemoStore,
+      'Archive-$archiveName.json',
+    );
     try {
       saver.execute();
       archiveSaver.execute();
@@ -509,10 +539,14 @@ class _ViewingPageState extends State<ViewingPage>
       return;
     }
 
-    final saver =
-        await MemoStoreLocalSaver.fromFileName(memoStore, 'MemoStore.json');
+    final saver = await MemoStoreLocalSaver.fromFileName(
+      memoStore,
+      'MemoStore.json',
+    );
     final archiveSaver = await MemoStoreLocalSaver.fromFileName(
-        archiveMemoStore, 'Archive-$archiveName.json');
+      archiveMemoStore,
+      'Archive-$archiveName.json',
+    );
     try {
       saver.execute();
       archiveSaver.execute();
@@ -563,7 +597,8 @@ class _ViewingPageState extends State<ViewingPage>
               memo: _memo,
               additionalTags: memoStore.tags,
               tagScores: tagScores,
-              updatesLastModified: updatesLastModified),
+              updatesLastModified: updatesLastModified,
+            ),
           ),
         );
       },
@@ -581,16 +616,18 @@ class _ViewingPageState extends State<ViewingPage>
     final viewSize = MediaQuery.of(context).size;
     var tappedPositionX = viewSize.width * 0.5;
     var tappedPositionY = viewSize.height * 0.5;
-    final renderBox =
-        _modifyingNameListTileKey.currentContext?.findRenderObject();
+    final renderBox = _modifyingNameListTileKey.currentContext
+        ?.findRenderObject();
     if (renderBox is RenderBox) {
       final position = renderBox.localToGlobal(Offset.zero);
       final size = renderBox.size;
       tappedPositionX = position.dx + size.width * 0.5;
       tappedPositionY = position.dy + size.height * 0.5;
     }
-    final startingOffset = Offset(tappedPositionX - viewSize.width * 0.5,
-        tappedPositionY - viewSize.height * 0.5);
+    final startingOffset = Offset(
+      tappedPositionX - viewSize.width * 0.5,
+      tappedPositionY - viewSize.height * 0.5,
+    );
     final memoStore = Provider.of<MemoStore>(context, listen: false);
     _textEditingController.text = _memo.name;
     var error = false;
@@ -598,27 +635,29 @@ class _ViewingPageState extends State<ViewingPage>
     final name = await common_uis.showScalingDialog(
       context: context,
       builder: (context) {
-        return StatefulBuilder(builder: (context, setState) {
-          return AlertDialog(
+        return StatefulBuilder(
+          builder: (context, setState) {
+            return AlertDialog(
               title: Text(localizations.modifyTheName),
               content: TextField(
-                  controller: _textEditingController,
-                  decoration: InputDecoration(
-                    hintText: localizations.enterTheMemoName,
-                    errorText: error ? localizations.nameAlreadyExists : null,
-                    border: const OutlineInputBorder(),
-                  ),
-                  autofocus: true,
-                  onSubmitted: (name) {
-                    final memo = memoStore.memoFromName(name);
-                    if (memo != null) {
-                      setState(() {
-                        error = true;
-                      });
-                    } else {
-                      Navigator.of(context).pop(name);
-                    }
-                  }),
+                controller: _textEditingController,
+                decoration: InputDecoration(
+                  hintText: localizations.enterTheMemoName,
+                  errorText: error ? localizations.nameAlreadyExists : null,
+                  border: const OutlineInputBorder(),
+                ),
+                autofocus: true,
+                onSubmitted: (name) {
+                  final memo = memoStore.memoFromName(name);
+                  if (memo != null) {
+                    setState(() {
+                      error = true;
+                    });
+                  } else {
+                    Navigator.of(context).pop(name);
+                  }
+                },
+              ),
               actions: [
                 TextButton(
                   child: Text(localizations.cancel),
@@ -627,24 +666,27 @@ class _ViewingPageState extends State<ViewingPage>
                   },
                 ),
                 TextButton(
-                    child: Text(localizations.ok),
-                    onPressed: () {
-                      final name = _textEditingController.text;
-                      final memo = memoStore.memoFromName(name);
-                      if (memo != null) {
-                        if (memo != _memo) {
-                          setState(() {
-                            error = true;
-                          });
-                        } else {
-                          Navigator.of(context).pop(null);
-                        }
+                  child: Text(localizations.ok),
+                  onPressed: () {
+                    final name = _textEditingController.text;
+                    final memo = memoStore.memoFromName(name);
+                    if (memo != null) {
+                      if (memo != _memo) {
+                        setState(() {
+                          error = true;
+                        });
                       } else {
-                        Navigator.of(context).pop(name);
+                        Navigator.of(context).pop(null);
                       }
-                    }),
-              ]);
-        });
+                    } else {
+                      Navigator.of(context).pop(name);
+                    }
+                  },
+                ),
+              ],
+            );
+          },
+        );
       },
       barrierDismissible: true,
       curve: Curves.fastOutSlowIn,
@@ -667,16 +709,18 @@ class _ViewingPageState extends State<ViewingPage>
     final viewSize = MediaQuery.of(context).size;
     var tappedPositionX = viewSize.width * 0.5;
     var tappedPositionY = viewSize.height * 0.5;
-    final renderBox =
-        _viewingModeListTileKey.currentContext?.findRenderObject();
+    final renderBox = _viewingModeListTileKey.currentContext
+        ?.findRenderObject();
     if (renderBox is RenderBox) {
       final position = renderBox.localToGlobal(Offset.zero);
       final size = renderBox.size;
       tappedPositionX = position.dx + size.width * 0.5;
       tappedPositionY = position.dy + size.height * 0.5;
     }
-    final startingOffset = Offset(tappedPositionX - viewSize.width * 0.5,
-        tappedPositionY - viewSize.height * 0.5);
+    final startingOffset = Offset(
+      tappedPositionX - viewSize.width * 0.5,
+      tappedPositionY - viewSize.height * 0.5,
+    );
 
     final tiles = <Widget>[];
     for (final name in viewingModeNames) {
@@ -714,10 +758,7 @@ class _ViewingPageState extends State<ViewingPage>
                   Navigator.of(context).pop();
                 }
               },
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: tiles,
-              ),
+              child: Column(mainAxisSize: MainAxisSize.min, children: tiles),
             ),
           ),
         );
@@ -734,8 +775,10 @@ class _ViewingPageState extends State<ViewingPage>
     final localizations = AppLocalizations.of(context)!;
     final memoStore = Provider.of<MemoStore>(context, listen: false);
     memoStore.markAsChanged();
-    final memoStoreSaver =
-        await MemoStoreLocalSaver.fromFileName(memoStore, 'MemoStore.json');
+    final memoStoreSaver = await MemoStoreLocalSaver.fromFileName(
+      memoStore,
+      'MemoStore.json',
+    );
     try {
       memoStoreSaver.execute();
     } on Exception catch (exception, stackTrace) {
@@ -759,8 +802,12 @@ class _ViewingPageState extends State<ViewingPage>
     final memo = memoStore.memoFromName(memoName);
     if (memo == null) {
       if (mounted) {
-        await common_uis.showErrorDialog(context, localizations.memoNotFound,
-            localizations.linkedMemoIsNotFound, localizations.ok);
+        await common_uis.showErrorDialog(
+          context,
+          localizations.memoNotFound,
+          localizations.linkedMemoIsNotFound,
+          localizations.ok,
+        );
       }
 
       return;
@@ -794,9 +841,6 @@ class _ViewingPageState extends State<ViewingPage>
       end: const Offset(0.0, 0.0),
     ).animate(_animationController);
     _animationController.value = 0.0;
-    _animationController.animateTo(
-      1.0,
-      curve: Curves.easeOutCubic,
-    );
+    _animationController.animateTo(1.0, curve: Curves.easeOutCubic);
   }
 }

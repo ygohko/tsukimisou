@@ -4,11 +4,14 @@ import 'package:tsukimisou/models/diff_generator.dart';
 void main() {
   group('DiffGenerator', () {
     test('should return input text when texts are identical', () {
-      final generator = DiffGenerator('''hello
+      final generator = DiffGenerator(
+        '''hello
 world
-''', '''hello
+''',
+        '''hello
 world
-''');
+''',
+      );
       generator.execute();
       const expected = '''hello
 world
@@ -17,12 +20,15 @@ world
     });
 
     test('should generate diff for insertion', () {
-      final generator = DiffGenerator('''hello
+      final generator = DiffGenerator(
+        '''hello
 world
-''', '''hello
+''',
+        '''hello
 new
 world
-''');
+''',
+      );
       generator.execute();
       const expected = '''This memo has conflicts.
 
@@ -36,10 +42,13 @@ world
     });
 
     test('should generate diff for insertion (no trailing LF)', () {
-      final generator = DiffGenerator('''hello
-world''', '''hello
+      final generator = DiffGenerator(
+        '''hello
+world''',
+        '''hello
 new
-world''');
+world''',
+      );
       generator.execute();
       const expected = '''This memo has conflicts.
 
@@ -52,12 +61,15 @@ world''';
     });
 
     test('should generate diff for deletion', () {
-      final generator = DiffGenerator('''hello
+      final generator = DiffGenerator(
+        '''hello
 new
 world
-''', '''hello
+''',
+        '''hello
 world
-''');
+''',
+      );
       generator.execute();
       const expected = '''This memo has conflicts.
 
@@ -71,13 +83,16 @@ world
     });
 
     test('should generate diff for replacement', () {
-      final generator = DiffGenerator('''hello
+      final generator = DiffGenerator(
+        '''hello
 old
 world
-''', '''hello
+''',
+        '''hello
 new
 world
-''');
+''',
+      );
       generator.execute();
       const expected = '''This memo has conflicts.
 
@@ -94,14 +109,17 @@ world
     });
 
     test('should generate diff for complex changes', () {
-      final generator = DiffGenerator('''first
+      final generator = DiffGenerator(
+        '''first
 second
 third
-''', '''first
+''',
+        '''first
 -second-
 third
 fourth
-''');
+''',
+      );
       generator.execute();
       const expected = '''This memo has conflicts.
 
@@ -121,10 +139,13 @@ fourth
     });
 
     test('should handle texts without trailing newline', () {
-      final generator = DiffGenerator('''hello
-world''', '''hello
+      final generator = DiffGenerator(
+        '''hello
+world''',
+        '''hello
 new
-world''');
+world''',
+      );
       generator.execute();
       const expected = '''This memo has conflicts.
 

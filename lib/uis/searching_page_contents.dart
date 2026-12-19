@@ -66,8 +66,9 @@ class _SearchingPageContentsState extends State<SearchingPageContents> {
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
     final memoStore = Provider.of<MemoStore>(context, listen: false);
-    final lastMerged =
-        DateTime.fromMillisecondsSinceEpoch(memoStore.lastMerged);
+    final lastMerged = DateTime.fromMillisecondsSinceEpoch(
+      memoStore.lastMerged,
+    );
     final appState = Provider.of<AppState>(context, listen: false);
     final settings = Provider.of<Settings>(context, listen: false);
     late Widget contents;
@@ -76,8 +77,9 @@ class _SearchingPageContentsState extends State<SearchingPageContents> {
         itemCount: _memos.length,
         itemBuilder: (context, i) {
           final memo = _memos[i];
-          final lastModified =
-              DateTime.fromMillisecondsSinceEpoch(memo.lastModified);
+          final lastModified = DateTime.fromMillisecondsSinceEpoch(
+            memo.lastModified,
+          );
           late final bool unsynchronized;
           if (!settings.getSynchronizationHidden() &&
               lastModified.isAfter(lastMerged)) {
@@ -101,13 +103,14 @@ class _SearchingPageContentsState extends State<SearchingPageContents> {
       );
     } else {
       contents = common_uis.noMemosIndicator(
-          context, Icons.question_mark, localizations.noMemosFound);
+        context,
+        Icons.question_mark,
+        localizations.noMemosFound,
+      );
     }
     final platform = NativePlatform.current!;
     if (platform.isMobile) {
-      contents = Scrollbar(
-        child: contents,
-      );
+      contents = Scrollbar(child: contents);
     }
     return Column(
       children: [
@@ -131,9 +134,7 @@ class _SearchingPageContentsState extends State<SearchingPageContents> {
             onSubmitted: _search,
           ),
         ),
-        Expanded(
-          child: contents,
-        ),
+        Expanded(child: contents),
       ],
     );
   }

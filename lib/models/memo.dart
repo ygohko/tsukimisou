@@ -93,7 +93,7 @@ class Memo {
       'viewingMode': _viewingMode,
       'revision': revision,
       'lastMergedRevision': lastMergedRevision,
-      'beforeModifiedHash': beforeModifiedHash
+      'beforeModifiedHash': beforeModifiedHash,
     };
   }
 

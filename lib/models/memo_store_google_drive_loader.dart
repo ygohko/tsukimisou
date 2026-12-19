@@ -24,8 +24,8 @@ import 'google_drive_file.dart';
 import 'memo_store.dart';
 import 'memo_store_loader.dart';
 
-typedef MemoStoreGoogleDriveLoaderConstructorHook = MemoStoreGoogleDriveLoader
-    Function(MemoStore memoStore, String fileName);
+typedef MemoStoreGoogleDriveLoaderConstructorHook =
+    MemoStoreGoogleDriveLoader Function(MemoStore memoStore, String fileName);
 
 class MemoStoreGoogleDriveLoader extends MemoStoreLoader {
   final String _fileName;

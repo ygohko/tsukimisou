@@ -90,10 +90,7 @@ class _SettingsPageState extends State<SettingsPage> {
               );
             },
           ),
-          ListTile(
-            title: Text(localizations.about),
-            onTap: _showAbout,
-          ),
+          ListTile(title: Text(localizations.about), onTap: _showAbout),
           ListTile(
             title: Text(localizations.privacyPolicy),
             onTap: _showPrivacyPolicy,
@@ -105,14 +102,8 @@ class _SettingsPageState extends State<SettingsPage> {
     if (fullScreen) {
       return dialog;
     }
-      
-    return Center(
-      child: SizedBox(
-        width: 450.0,
-        height: 215.0,
-        child: dialog,
-      ),
-    );
+
+    return Center(child: SizedBox(width: 450.0, height: 215.0, child: dialog));
   }
 
   Future<void> _setSynchronizationHidden(bool hidden) async {
@@ -147,21 +138,16 @@ class _SettingsPageState extends State<SettingsPage> {
 
   Future<void> _showPrivacyPolicy() async {
     await launchUrl(
-        Uri.parse('https://sites.gonypage.jp/home/tsukimisou/privacy-policy'));
+      Uri.parse('https://sites.gonypage.jp/home/tsukimisou/privacy-policy'),
+    );
   }
 
   Future<void> _addLicenses() async {
     LicenseRegistry.addLicense(() async* {
       var text = await rootBundle.loadString('assets/licenses/noto_fonts.txt');
-      yield LicenseEntryWithLineBreaks(
-        ['Noto Fonts'],
-        text,
-      );
+      yield LicenseEntryWithLineBreaks(['Noto Fonts'], text);
       text = await rootBundle.loadString('assets/licenses/tsukimisou.txt');
-      yield LicenseEntryWithLineBreaks(
-        ['Tsukimisou'],
-        text,
-      );
+      yield LicenseEntryWithLineBreaks(['Tsukimisou'], text);
     });
   }
 }
