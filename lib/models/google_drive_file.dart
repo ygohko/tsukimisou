@@ -283,8 +283,8 @@ class _AuthenticatableDesktopClient extends _AuthenticatableClient {
     final savedData = await storage.read(key: 'accessTokenData');
     final savedExpiry = await storage.read(key: 'accessTokenExpiry');
     if (savedData != null && savedExpiry != null) {
-      final expiry = DateTime.fromMillisecondsSinceEpoch(int.parse(savedExpiry))
-          .toUtc();
+      final expiry =
+          DateTime.fromMillisecondsSinceEpoch(int.parse(savedExpiry)).toUtc();
       final now = DateTime.now().toUtc();
       if (now.isBefore(expiry)) {
         // Create access token from secure storage.
@@ -304,8 +304,8 @@ class _AuthenticatableDesktopClient extends _AuthenticatableClient {
     final scopes = [DriveApi.driveFileScope];
     final savedRefreshToken = await storage.read(key: 'refreshToken');
     if (savedRefreshToken != null && savedData != null && savedExpiry != null) {
-      final expiry = DateTime.fromMillisecondsSinceEpoch(int.parse(savedExpiry))
-          .toUtc();
+      final expiry =
+          DateTime.fromMillisecondsSinceEpoch(int.parse(savedExpiry)).toUtc();
       final accessToken = AccessToken('Bearer', savedData, expiry);
       final accessCredentials = AccessCredentials(
         accessToken,
@@ -387,8 +387,8 @@ class _AuthenticatableMobileClient extends _AuthenticatableClient {
       account ??= await signIn.authenticate();
 
       final scopes = [DriveApi.driveFileScope];
-      var authorization = await account.authorizationClient
-          .authorizationForScopes(scopes);
+      var authorization =
+          await account.authorizationClient.authorizationForScopes(scopes);
       authorization ??= await account.authorizationClient.authorizeScopes(
         scopes,
       );

@@ -555,36 +555,34 @@ Future<T?> showTransitioningDialog<T>({
   final ThemeData theme = Theme.of(context);
   return showGeneralDialog(
     context: context,
-    pageBuilder:
-        (
-          BuildContext buildContext,
-          Animation<double> animation,
-          Animation<double> secondaryAnimation,
-        ) {
-          final Widget pageChild = Builder(builder: builder);
-          return SafeArea(
-            top: false,
-            bottom: false,
-            child: Builder(
-              builder: (BuildContext context) {
-                return Theme(data: theme, child: pageChild);
-              },
-            ),
-          );
-        },
+    pageBuilder: (
+      BuildContext buildContext,
+      Animation<double> animation,
+      Animation<double> secondaryAnimation,
+    ) {
+      final Widget pageChild = Builder(builder: builder);
+      return SafeArea(
+        top: false,
+        bottom: false,
+        child: Builder(
+          builder: (BuildContext context) {
+            return Theme(data: theme, child: pageChild);
+          },
+        ),
+      );
+    },
     barrierDismissible: barrierDismissible,
     barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
     barrierColor: barrierColor ?? Colors.black54,
     transitionDuration: duration ?? const Duration(milliseconds: 400),
-    transitionBuilder:
-        (
-          BuildContext context,
-          Animation<double> animation,
-          Animation<double> secondaryAnimation,
-          Widget child,
-        ) {
-          return transitionBuilder(animation, curve, alignment, child);
-        },
+    transitionBuilder: (
+      BuildContext context,
+      Animation<double> animation,
+      Animation<double> secondaryAnimation,
+      Widget child,
+    ) {
+      return transitionBuilder(animation, curve, alignment, child);
+    },
   );
 }
 
@@ -603,41 +601,39 @@ Future<T?> showScalingDialog<T>({
   final ThemeData theme = Theme.of(context);
   return showGeneralDialog(
     context: context,
-    pageBuilder:
-        (
-          BuildContext buildContext,
-          Animation<double> animation,
-          Animation<double> secondaryAnimation,
-        ) {
-          final Widget pageChild = Builder(builder: builder);
-          return SafeArea(
-            top: false,
-            bottom: false,
-            child: Builder(
-              builder: (BuildContext context) {
-                return Theme(data: theme, child: pageChild);
-              },
-            ),
-          );
-        },
+    pageBuilder: (
+      BuildContext buildContext,
+      Animation<double> animation,
+      Animation<double> secondaryAnimation,
+    ) {
+      final Widget pageChild = Builder(builder: builder);
+      return SafeArea(
+        top: false,
+        bottom: false,
+        child: Builder(
+          builder: (BuildContext context) {
+            return Theme(data: theme, child: pageChild);
+          },
+        ),
+      );
+    },
     barrierDismissible: barrierDismissible,
     barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
     barrierColor: barrierColor ?? Colors.black54,
     transitionDuration: duration ?? const Duration(milliseconds: 400),
-    transitionBuilder:
-        (
-          BuildContext context,
-          Animation<double> animation,
-          Animation<double> secondaryAnimation,
-          Widget child,
-        ) {
-          return ScalingTransition(
-            phase: CurvedAnimation(parent: animation, curve: curve),
-            alignment: alignment,
-            startingOffset: startingOffset,
-            child: child,
-          );
-        },
+    transitionBuilder: (
+      BuildContext context,
+      Animation<double> animation,
+      Animation<double> secondaryAnimation,
+      Widget child,
+    ) {
+      return ScalingTransition(
+        phase: CurvedAnimation(parent: animation, curve: curve),
+        alignment: alignment,
+        startingOffset: startingOffset,
+        child: child,
+      );
+    },
   );
 }
 

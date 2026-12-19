@@ -25,8 +25,8 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-typedef SettingsSharedPreferencesCreatorHook =
-    Future<SharedPreferencesWithCache> Function();
+typedef SettingsSharedPreferencesCreatorHook
+    = Future<SharedPreferencesWithCache> Function();
 
 class Settings extends ChangeNotifier {
   SharedPreferencesWithCache? _preferences;

@@ -158,8 +158,7 @@ world''';
     });
 
     group('marker length', () {
-      test('should keep default length when texts contain shorter markers',
-          () {
+      test('should keep default length when texts contain shorter markers', () {
         final generator = DiffGenerator(
           '''hello
 <<<<<<

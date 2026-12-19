@@ -616,8 +616,8 @@ class _ViewingPageState extends State<ViewingPage>
     final viewSize = MediaQuery.of(context).size;
     var tappedPositionX = viewSize.width * 0.5;
     var tappedPositionY = viewSize.height * 0.5;
-    final renderBox = _modifyingNameListTileKey.currentContext
-        ?.findRenderObject();
+    final renderBox =
+        _modifyingNameListTileKey.currentContext?.findRenderObject();
     if (renderBox is RenderBox) {
       final position = renderBox.localToGlobal(Offset.zero);
       final size = renderBox.size;
@@ -709,8 +709,8 @@ class _ViewingPageState extends State<ViewingPage>
     final viewSize = MediaQuery.of(context).size;
     var tappedPositionX = viewSize.width * 0.5;
     var tappedPositionY = viewSize.height * 0.5;
-    final renderBox = _viewingModeListTileKey.currentContext
-        ?.findRenderObject();
+    final renderBox =
+        _viewingModeListTileKey.currentContext?.findRenderObject();
     if (renderBox is RenderBox) {
       final position = renderBox.localToGlobal(Offset.zero);
       final size = renderBox.size;

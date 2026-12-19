@@ -21,14 +21,18 @@ void main() {
       expect(Settings(), isNotNull);
     });
 
-    test('Settings.getSynchronizationHidden() should get whether synchronization is hidden', () async {
+    test(
+        'Settings.getSynchronizationHidden() should get whether synchronization is hidden',
+        () async {
       final settings = Settings();
       await settings.init();
       final hidden = settings.getSynchronizationHidden();
       expect(hidden, false);
     });
 
-    test('Settings.setSynchronizationHidden() should set whether synchronization is hidden', () async {
+    test(
+        'Settings.setSynchronizationHidden() should set whether synchronization is hidden',
+        () async {
       final settings = Settings();
       await settings.init();
       await settings.setSynchronizationHidden(true);

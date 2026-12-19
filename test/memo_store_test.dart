@@ -152,7 +152,9 @@ void main() {
       expect(identical(aMemo, memo), true);
     });
 
-    test('MemoStore.memos should return and accept memos that is stored by memo store.', () {
+    test(
+        'MemoStore.memos should return and accept memos that is stored by memo store.',
+        () {
       final memoStore = MemoStore();
       final memo = Memo();
       memo.text = 'This is a memo.';
