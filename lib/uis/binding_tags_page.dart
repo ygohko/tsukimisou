@@ -54,6 +54,7 @@ class _BindingTagsPageState extends State<BindingTagsPage> {
   List<String> _candidateTags = [];
   List<String> _boundTags = [];
   final _scaffoldMessengerKey = GlobalKey<ScaffoldMessengerState>();
+  final _controller = TextEditingController();
 
   @override
   void initState() {
@@ -67,6 +68,12 @@ class _BindingTagsPageState extends State<BindingTagsPage> {
       }
     }
     _boundTags = [...widget.memo.tags];
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
   }
 
   @override
@@ -130,53 +137,51 @@ class _BindingTagsPageState extends State<BindingTagsPage> {
 
   Future<void> _addTag() async {
     final localizations = AppLocalizations.of(context)!;
-    final controller = TextEditingController();
-    var accepted = false;
-    await showDialog(
+    _controller.text = '';
+    final tag = await showDialog(
       context: context,
       builder: (context) {
         return AlertDialog(
-            title: Text(localizations.addANewTagTitle),
-            content: TextField(
-              controller: controller,
-              decoration: InputDecoration(
-                hintText: localizations.enterATagName,
-                border: const OutlineInputBorder(),
-              ),
-              autofocus: true,
-              onSubmitted: (text) {
-                accepted = true;
-                Navigator.of(context).pop();
-              },
+          title: Text(localizations.addANewTagTitle),
+          content: TextField(
+            controller: _controller,
+            decoration: InputDecoration(
+              hintText: localizations.enterATagName,
+              border: const OutlineInputBorder(),
             ),
-            actions: [
-              TextButton(
-                  child: Text(localizations.cancel),
-                  onPressed: () {
-                    Navigator.of(context).pop();
-                  }),
-              TextButton(
-                  child: Text(localizations.ok),
-                  onPressed: () {
-                    accepted = true;
-                    Navigator.of(context).pop();
-                  }),
-            ]);
+            autofocus: true,
+            onSubmitted: (text) {
+              Navigator.of(context).pop(_controller.text);
+            },
+          ),
+          actions: [
+            TextButton(
+              child: Text(localizations.cancel),
+              onPressed: () {
+                Navigator.of(context).pop(null);
+            }),
+            TextButton(
+              child: Text(localizations.ok),
+              onPressed: () {
+                Navigator.of(context).pop(_controller.text);
+            }),
+        ]);
       },
     );
-    if (accepted) {
-      final tag = controller.text;
+    if (tag != null) {
       var added = false;
       late String snackBarText;
-      if (tag != "") {
+      if (tag != '') {
         snackBarText = localizations.thatTagAlreadyExists;
         setState(() {
-          if (!_candidateTags.contains(tag)) {
-            _candidateTags.add(tag);
-            added = true;
-          }
-          if (!_boundTags.contains(tag)) {
-            _boundTags.add(tag);
+          if (tag != null) {
+            if (!_candidateTags.contains(tag)) {
+              _candidateTags.add(tag);
+              added = true;
+            }
+            if (!_boundTags.contains(tag)) {
+              _boundTags.add(tag);
+            }
           }
         });
       } else {
@@ -195,7 +200,6 @@ class _BindingTagsPageState extends State<BindingTagsPage> {
         _scaffoldMessengerKey.currentState!.showSnackBar(snackBar);
       }
     }
-    controller.dispose();
   }
 
   Future<void> _apply(bool didPop, Object? result) async {
