@@ -29,6 +29,7 @@ class DiffGenerator {
   final String _aText;
   final String _bText;
   String? _result;
+  var _markerLength = 7;
   String _conflictWarningText = "This memo has conflicts.";
   String _localMarkerText = "Local";
   String _cloudMarkerText = "Cloud";
@@ -44,6 +45,7 @@ class DiffGenerator {
       return;
     }
 
+    _markerLength = _properMarkerLength();
     var text = _aText;
     var aLines = <String>[];
     if (text.endsWith('\n')) {
@@ -86,38 +88,38 @@ class DiffGenerator {
       switch (diff) {
         case _Insertion():
           if (deleted) {
-            lines += '>>>>>>>>>>\n';
+            lines += '>' * _markerLength + '\n';
             result += lines;
             deleted = false;
           }
           if (!inserted) {
             inserted = true;
-            lines = '<<< $_cloudMarkerText <<<\n';
+            lines = '<' * _markerLength + ' $_cloudMarkerText\n';
           }
           lines += '${_removeLastLf(diff.value)}\n';
           break;
 
         case _Deletion():
           if (inserted) {
-            lines += '<<<<<<<<<<\n';
+            lines += '<' * _markerLength + '\n';
             result += lines;
             inserted = false;
           }
           if (!deleted) {
             deleted = true;
-            lines = '>>> $_localMarkerText >>>\n';
+            lines = '>' * _markerLength + ' $_localMarkerText\n';
           }
           lines += '${_removeLastLf(diff.value)}\n';
           break;
 
         case _Unchanged():
           if (inserted) {
-            lines += '<<<<<<<<<<\n';
+            lines += '<' * _markerLength + '\n';
             result += lines;
             inserted = false;
           }
           if (deleted) {
-            lines += '>>>>>>>>>>\n';
+            lines += '>' * _markerLength + '\n';
             result += lines;
             deleted = false;
           }
@@ -126,12 +128,12 @@ class DiffGenerator {
       }
     }
     if (inserted) {
-      lines += '<<<<<<<<<<\n';
+      lines += '<' * _markerLength + '\n';
       result += lines;
       inserted = false;
     }
     if (deleted) {
-      lines += '>>>>>>>>>>\n';
+      lines += '>' * _markerLength + '\n';
       result += lines;
       deleted = false;
     }
@@ -158,6 +160,25 @@ class DiffGenerator {
   /// Sets a cloud marker text.
   set cloudMarkerText(String text) {
     _cloudMarkerText = text;
+  }
+
+  int _properMarkerLength() {
+    var length = 7;
+    var done = false;
+    while (!done) {
+      final aMarker = '<' * length;
+      final bMarker = '>' * length;
+      if (_aText.contains(aMarker) ||
+          _aText.contains(bMarker) ||
+          _bText.contains(aMarker) ||
+          _bText.contains(bMarker)) {
+        length += 4;
+      } else {
+        done = true;
+      }
+    }
+
+    return length;
   }
 
   static String _removeLastLf(String string) {
@@ -279,9 +300,9 @@ List<_DiffComponent> _patienceDiff(List<String> a, List<String> b) {
       return switch (c) {
         _LcsInsertion(value: var elemB) => _Insertion(b[elemB.index]),
         _LcsUnchanged(a: var elemA, b: var elemB) => _Unchanged(
-          a[elemA.index],
-          b[elemB.index],
-        ),
+            a[elemA.index],
+            b[elemB.index],
+          ),
         _LcsDeletion(value: var elemA) => _Deletion(a[elemA.index]),
       };
     }).toList();
@@ -505,9 +526,9 @@ class _LcsTable {
     var (toAdd, restDiff) = switch (diffType) {
       _DiffType.insertion => (_LcsInsertion(b[j - 1]), _computeDiff(i, j - 1)),
       _DiffType.unchanged => (
-        _LcsUnchanged(a[i - 1], b[j - 1]),
-        _computeDiff(i - 1, j - 1),
-      ),
+          _LcsUnchanged(a[i - 1], b[j - 1]),
+          _computeDiff(i - 1, j - 1),
+        ),
       _DiffType.deletion => (_LcsDeletion(a[i - 1]), _computeDiff(i - 1, j)),
     };
 
