@@ -14,9 +14,7 @@ void main() {
       expect(memoStoreMerger, isNotNull);
     });
 
-    test(
-        'MemoStoreMerger should keep memos in toMemoStore if it is modified after last merged.',
-        () async {
+    test('MemoStoreMerger should keep memos in toMemoStore if it is modified after last merged.', () async {
       final toMemoStore = MemoStore();
       final fromMemoStore = MemoStore();
       fromMemoStore.lastMerged = DateTime.now().millisecondsSinceEpoch;
@@ -30,9 +28,7 @@ void main() {
       expect(toMemoStore.memos.length, 1);
     });
 
-    test(
-        'MemoStoreMerger should not remove memos in toMemoStore if it is synchronized and modified before last merged.',
-        () async {
+    test('MemoStoreMerger should not remove memos in toMemoStore if it is synchronized and modified before last merged.', () async {
       final toMemoStore = MemoStore();
       final fromMemoStore = MemoStore();
       final memo = Memo();
@@ -48,9 +44,7 @@ void main() {
       expect(toMemoStore.memos.length, 1);
     });
 
-    test(
-        'MemoStoreMerger should not remove memos in toMemoStore if it is not synchronized.',
-        () async {
+    test('MemoStoreMerger should not remove memos in toMemoStore if it is not synchronized.', () async {
       final toMemoStore = MemoStore();
       final fromMemoStore = MemoStore();
       final memo = Memo();
@@ -64,21 +58,21 @@ void main() {
       expect(toMemoStore.memos.length, 1);
     });
 
-    test('MemoStoreMerger should move memos that are only in fromMemoStore.',
-        () async {
-      final toMemoStore = MemoStore();
-      final fromMemoStore = MemoStore();
-      final memo = Memo();
-      fromMemoStore.addMemo(memo);
-      expect(toMemoStore.memos.length, 0);
-      final memoStoreMerger = MemoStoreMerger(toMemoStore, fromMemoStore);
-      await memoStoreMerger.execute();
-      expect(toMemoStore.memos.length, 1);
-    });
-
     test(
-        'MemoStoreMerger should not move memos that its ID is in removed memo IDs.',
-        () async {
+      'MemoStoreMerger should move memos that are only in fromMemoStore.',
+      () async {
+        final toMemoStore = MemoStore();
+        final fromMemoStore = MemoStore();
+        final memo = Memo();
+        fromMemoStore.addMemo(memo);
+        expect(toMemoStore.memos.length, 0);
+        final memoStoreMerger = MemoStoreMerger(toMemoStore, fromMemoStore);
+        await memoStoreMerger.execute();
+        expect(toMemoStore.memos.length, 1);
+      },
+    );
+
+    test('MemoStoreMerger should not move memos that its ID is in removed memo IDs.', () async {
       final toMemoStore = MemoStore();
       final fromMemoStore = MemoStore();
       final memo = Memo();
@@ -90,44 +84,46 @@ void main() {
       expect(toMemoStore.memos.length, 0);
     });
 
-    test('MemoStoreMerger should update memos if from memos are modified.',
-        () async {
-      final toMemoStore = MemoStore();
-      final toMemo = Memo();
-      toMemo.text = "This is a to memo.";
-      toMemo.lastMergedRevision = toMemo.revision;
-      toMemoStore.addMemo(toMemo);
-      final fromMemoStore = toMemoStore.copy();
-      final fromMemo = fromMemoStore.memoFromId(toMemo.id)!;
-      fromMemo.beginModification();
-      fromMemo.text = "This is a from memo.";
-      expect(toMemoStore.memos.length, 1);
-      final memoStoreMerger = MemoStoreMerger(toMemoStore, fromMemoStore);
-      await memoStoreMerger.execute();
-      expect(toMemoStore.memos.length, 1);
-      expect(toMemo.text.contains('This is a from memo.'), true);
-    });
-
-    test('MemoStoreMerger should not update memos if toMemos are modified.',
-        () async {
-      final toMemoStore = MemoStore();
-      final toMemo = Memo();
-      toMemo.text = "This is a to memo.";
-      toMemo.lastMergedRevision = toMemo.revision;
-      toMemo.beginModification();
-      toMemo.text = "This is a to memo.";
-      toMemoStore.addMemo(toMemo);
-      final fromMemoStore = toMemoStore.copy();
-      expect(toMemoStore.memos.length, 1);
-      final memoStoreMerger = MemoStoreMerger(toMemoStore, fromMemoStore);
-      await memoStoreMerger.execute();
-      expect(toMemoStore.memos.length, 1);
-      expect(toMemo.text.contains('This is a to memo.'), true);
-    });
+    test(
+      'MemoStoreMerger should update memos if from memos are modified.',
+      () async {
+        final toMemoStore = MemoStore();
+        final toMemo = Memo();
+        toMemo.text = "This is a to memo.";
+        toMemo.lastMergedRevision = toMemo.revision;
+        toMemoStore.addMemo(toMemo);
+        final fromMemoStore = toMemoStore.copy();
+        final fromMemo = fromMemoStore.memoFromId(toMemo.id)!;
+        fromMemo.beginModification();
+        fromMemo.text = "This is a from memo.";
+        expect(toMemoStore.memos.length, 1);
+        final memoStoreMerger = MemoStoreMerger(toMemoStore, fromMemoStore);
+        await memoStoreMerger.execute();
+        expect(toMemoStore.memos.length, 1);
+        expect(toMemo.text.contains('This is a from memo.'), true);
+      },
+    );
 
     test(
-        'MemoStoreMerger should make conficted memos if both memos in fromMemoStore and toMemoStore are modified.',
-        () async {
+      'MemoStoreMerger should not update memos if toMemos are modified.',
+      () async {
+        final toMemoStore = MemoStore();
+        final toMemo = Memo();
+        toMemo.text = "This is a to memo.";
+        toMemo.lastMergedRevision = toMemo.revision;
+        toMemo.beginModification();
+        toMemo.text = "This is a to memo.";
+        toMemoStore.addMemo(toMemo);
+        final fromMemoStore = toMemoStore.copy();
+        expect(toMemoStore.memos.length, 1);
+        final memoStoreMerger = MemoStoreMerger(toMemoStore, fromMemoStore);
+        await memoStoreMerger.execute();
+        expect(toMemoStore.memos.length, 1);
+        expect(toMemo.text.contains('This is a to memo.'), true);
+      },
+    );
+
+    test('MemoStoreMerger should make conficted memos if both memos in fromMemoStore and toMemoStore are modified.', () async {
       final toMemoStore = MemoStore();
       final toMemo = Memo();
       toMemo.text = "This is a to memo.";
@@ -146,9 +142,7 @@ void main() {
       expect(toMemo.text.contains('Local'), true);
     });
 
-    test(
-        'MemoStoreMerger should not make conficted memos if both memos in fromMemoStore and toMemoStore are modified but these texts are same.',
-        () async {
+    test('MemoStoreMerger should not make conficted memos if both memos in fromMemoStore and toMemoStore are modified but these texts are same.', () async {
       final toMemoStore = MemoStore();
       final fromMemoStore = MemoStore();
       final toMemo = Memo();
@@ -166,30 +160,29 @@ void main() {
     });
 
     test(
-        'MemoStoreMerger should update memo\'s tags if from memos are modified.',
-        () async {
-      final toMemoStore = MemoStore();
-      final fromMemoStore = MemoStore();
-      final toMemo = Memo();
-      toMemo.text = "This is a to memo.";
-      toMemoStore.addMemo(toMemo);
-      final fromMemo = Memo();
-      fromMemo.text = "This is a from memo.";
-      fromMemo.text = "This is a from memo.";
-      fromMemo.setTags(['a', 'b', 'c']);
-      fromMemo.id = toMemo.id;
-      fromMemoStore.addMemo(fromMemo);
-      expect(toMemoStore.memos.length, 1);
-      final memoStoreMerger = MemoStoreMerger(toMemoStore, fromMemoStore);
-      await memoStoreMerger.execute();
-      expect(toMemoStore.memos.length, 1);
-      expect(toMemo.text.contains('This is a from memo.'), true);
-      expect(toMemo.tags.length, 3);
-    });
+      'MemoStoreMerger should update memo\'s tags if from memos are modified.',
+      () async {
+        final toMemoStore = MemoStore();
+        final fromMemoStore = MemoStore();
+        final toMemo = Memo();
+        toMemo.text = "This is a to memo.";
+        toMemoStore.addMemo(toMemo);
+        final fromMemo = Memo();
+        fromMemo.text = "This is a from memo.";
+        fromMemo.text = "This is a from memo.";
+        fromMemo.setTags(['a', 'b', 'c']);
+        fromMemo.id = toMemo.id;
+        fromMemoStore.addMemo(fromMemo);
+        expect(toMemoStore.memos.length, 1);
+        final memoStoreMerger = MemoStoreMerger(toMemoStore, fromMemoStore);
+        await memoStoreMerger.execute();
+        expect(toMemoStore.memos.length, 1);
+        expect(toMemo.text.contains('This is a from memo.'), true);
+        expect(toMemo.tags.length, 3);
+      },
+    );
 
-    test(
-        'MemoStoreMerger should merge memo\'s tags if both memos in fromMemoStore and toMemoStore are modified.',
-        () async {
+    test('MemoStoreMerger should merge memo\'s tags if both memos in fromMemoStore and toMemoStore are modified.', () async {
       final toMemoStore = MemoStore();
       final fromMemoStore = MemoStore();
       final toMemo = Memo();

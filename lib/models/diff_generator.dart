@@ -278,8 +278,10 @@ List<_DiffComponent> _patienceDiff(List<String> a, List<String> b) {
     return fallbackTable.diff().map((c) {
       return switch (c) {
         _LcsInsertion(value: var elemB) => _Insertion(b[elemB.index]),
-        _LcsUnchanged(a: var elemA, b: var elemB) =>
-          _Unchanged(a[elemA.index], b[elemB.index]),
+        _LcsUnchanged(a: var elemA, b: var elemB) => _Unchanged(
+          a[elemA.index],
+          b[elemB.index],
+        ),
         _LcsDeletion(value: var elemA) => _Deletion(a[elemA.index]),
       };
     }).toList();
@@ -413,8 +415,10 @@ class _LcsTable {
         if (a[i] == b[j]) {
           lengths[i + 1][j + 1] = 1 + lengths[i][j];
         } else {
-          lengths[i + 1][j + 1] =
-              math.max(lengths[i + 1][j], lengths[i][j + 1]);
+          lengths[i + 1][j + 1] = math.max(
+            lengths[i + 1][j],
+            lengths[i][j + 1],
+          );
         }
       }
     }
@@ -499,18 +503,12 @@ class _LcsTable {
     }
 
     var (toAdd, restDiff) = switch (diffType) {
-      _DiffType.insertion => (
-          _LcsInsertion(b[j - 1]),
-          _computeDiff(i, j - 1),
-        ),
+      _DiffType.insertion => (_LcsInsertion(b[j - 1]), _computeDiff(i, j - 1)),
       _DiffType.unchanged => (
-          _LcsUnchanged(a[i - 1], b[j - 1]),
-          _computeDiff(i - 1, j - 1),
-        ),
-      _DiffType.deletion => (
-          _LcsDeletion(a[i - 1]),
-          _computeDiff(i - 1, j),
-        ),
+        _LcsUnchanged(a[i - 1], b[j - 1]),
+        _computeDiff(i - 1, j - 1),
+      ),
+      _DiffType.deletion => (_LcsDeletion(a[i - 1]), _computeDiff(i - 1, j)),
     };
 
     restDiff.add(toAdd);

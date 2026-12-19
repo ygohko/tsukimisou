@@ -28,7 +28,9 @@ import 'memo_store.dart';
 import 'memo_store_loader.dart';
 
 typedef MemoStoreLocalLoaderConstructorHook = MemoStoreLocalLoader Function(
-    MemoStore memoStore, String path);
+  MemoStore memoStore,
+  String path,
+);
 
 class MemoStoreLocalLoader extends MemoStoreLoader {
   final String _path;
@@ -54,7 +56,9 @@ class MemoStoreLocalLoader extends MemoStoreLoader {
 
   /// Creates a memo store loader from file name.
   static Future<MemoStoreLocalLoader> fromFileName(
-      MemoStore memoStore, String fileName) async {
+    MemoStore memoStore,
+    String fileName,
+  ) async {
     final applicationDocumentsDirectory =
         await getApplicationDocumentsDirectory();
     var path = applicationDocumentsDirectory.path;
@@ -88,7 +92,9 @@ class MemoStoreMockLocalLoader extends MemoStoreLoader
 
   /// Creates a memo store loader from file name.
   static Future<MemoStoreMockLocalLoader> fromFileName(
-      MemoStore memoStore, String fileName) async {
+    MemoStore memoStore,
+    String fileName,
+  ) async {
     final applicationDocumentsDirectory =
         await getApplicationDocumentsDirectory();
     var path = applicationDocumentsDirectory.path;

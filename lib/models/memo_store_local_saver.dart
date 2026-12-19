@@ -28,7 +28,9 @@ import 'memo_store.dart';
 import 'memo_store_saver.dart';
 
 typedef MemoStoreLocalSaverConstructorHook = MemoStoreLocalSaver Function(
-    MemoStore memoStore, String path);
+  MemoStore memoStore,
+  String path,
+);
 
 class MemoStoreLocalSaver extends MemoStoreSaver {
   final String _path;
@@ -54,7 +56,9 @@ class MemoStoreLocalSaver extends MemoStoreSaver {
 
   /// Creates a memo store saver from file name.
   static Future<MemoStoreLocalSaver> fromFileName(
-      MemoStore memoStore, String fileName) async {
+    MemoStore memoStore,
+    String fileName,
+  ) async {
     final applicationDocumentsDirectory =
         await getApplicationDocumentsDirectory();
     var path = applicationDocumentsDirectory.path;
@@ -88,7 +92,9 @@ class MemoStoreMockLocalSaver extends MemoStoreSaver
 
   /// Creates a memo store saver from file name.
   static Future<MemoStoreMockLocalSaver> fromFileName(
-      MemoStore memoStore, String fileName) async {
+    MemoStore memoStore,
+    String fileName,
+  ) async {
     final applicationDocumentsDirectory =
         await getApplicationDocumentsDirectory();
     var path = applicationDocumentsDirectory.path;

@@ -29,7 +29,8 @@ import 'memo.dart';
 import '../annotations.dart';
 
 typedef ArchiveMemoStoreRequiredCallback = Future<MemoStore> Function(
-    String name);
+  String name,
+);
 
 class ArchiveNotFoundException implements Exception {
   /// Message of this exception.
@@ -45,8 +46,12 @@ class ArchiveNotFoundException implements Exception {
   final StackTrace? causeStackTrace;
 
   /// Creates a archive not found exception.
-  ArchiveNotFoundException(this.message,
-      {this.name, this.causeException, this.causeStackTrace});
+  ArchiveNotFoundException(
+    this.message, {
+    this.name,
+    this.causeException,
+    this.causeStackTrace,
+  });
 
   @override
   String toString() {
@@ -65,8 +70,11 @@ class NotArchivedException implements Exception {
   final StackTrace? causeStackTrace;
 
   /// Creates a not archived exception.
-  NotArchivedException(this.message,
-      {this.causeException, this.causeStackTrace});
+  NotArchivedException(
+    this.message, {
+    this.causeException,
+    this.causeStackTrace,
+  });
 
   @override
   String toString() {
@@ -139,10 +147,12 @@ class MemoStore extends ChangeNotifier {
         try {
           archiveMemoStore = await callback(archiveName);
         } on Exception catch (exception, stackTrace) {
-          throw ArchiveNotFoundException('Could not find archive memo store.',
-              name: archiveName,
-              causeException: exception,
-              causeStackTrace: stackTrace);
+          throw ArchiveNotFoundException(
+            'Could not find archive memo store.',
+            name: archiveName,
+            causeException: exception,
+            causeStackTrace: stackTrace,
+          );
         }
         archiveMemoStores[archiveName] = archiveMemoStore;
       }

@@ -24,11 +24,7 @@ import 'diff_generator.dart';
 import 'memo.dart';
 import 'memo_store.dart';
 
-enum _Operation {
-  keep,
-  overwrite,
-  merge,
-}
+enum _Operation { keep, overwrite, merge }
 
 class MemoStoreMerger {
   /// Memo store that memos are merged to.
@@ -44,8 +40,11 @@ class MemoStoreMerger {
   var _missingArchivesIgnored = false;
 
   /// Creates a memo store manager.
-  MemoStoreMerger(this.toMemoStore, this.fromMemoStore,
-      {bool? missingArchivesIgnored}) {
+  MemoStoreMerger(
+    this.toMemoStore,
+    this.fromMemoStore, {
+    bool? missingArchivesIgnored,
+  }) {
     if (missingArchivesIgnored != null) {
       _missingArchivesIgnored = missingArchivesIgnored;
     }
@@ -194,8 +193,11 @@ class MemoStoreMerger {
         fromMemoStore.archiveMemoStores[name] = fromArchive;
       }
 
-      final merger =
-          MemoStoreMerger(toArchive, fromArchive, missingArchivesIgnored: true);
+      final merger = MemoStoreMerger(
+        toArchive,
+        fromArchive,
+        missingArchivesIgnored: true,
+      );
       merger.conflictWarningText = _conflictWarningText;
       merger.localMarkerText = _localMarkerText;
       merger.cloudMarkerText = _cloudMarkerText;

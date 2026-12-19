@@ -88,8 +88,10 @@ class GoogleDriveFile {
       throw const HttpException('File not found.');
     }
 
-    final media = await driveApi.files
-        .get(fileIds[0], downloadOptions: DownloadOptions.fullMedia) as Media;
+    final media = await driveApi.files.get(
+      fileIds[0],
+      downloadOptions: DownloadOptions.fullMedia,
+    ) as Media;
     var values = <int>[];
     await media.stream.forEach((element) {
       values += element;
@@ -129,8 +131,10 @@ class GoogleDriveFile {
     // Rename a file to lock
     final file = File(name: lockedFileName);
     await driveApi.files.update(file, fileIds[0]);
-    final media = await driveApi.files
-        .get(fileIds[0], downloadOptions: DownloadOptions.fullMedia) as Media;
+    final media = await driveApi.files.get(
+      fileIds[0],
+      downloadOptions: DownloadOptions.fullMedia,
+    ) as Media;
     var values = <int>[];
     await media.stream.forEach((element) {
       values += element;
@@ -180,7 +184,8 @@ class GoogleDriveFile {
 
   static Future<String?> _directoryId(DriveApi driveApi) async {
     var result = await driveApi.files.list(
-        q: 'name = "Tsukimisou" and "root" in parents and trashed = false');
+      q: 'name = "Tsukimisou" and "root" in parents and trashed = false',
+    );
     var files = result.files;
     if (files == null) {
       throw const HttpException('API does not return directories.');
@@ -197,13 +202,16 @@ class GoogleDriveFile {
   }
 
   static Future<List<String>> _fileIds(
-      DriveApi driveApi, String fileName) async {
+    DriveApi driveApi,
+    String fileName,
+  ) async {
     final directoryId = await _directoryId(driveApi);
     if (directoryId == null) {
       return <String>[];
     }
     final result = await driveApi.files.list(
-        q: 'name = "$fileName" and "$directoryId" in parents and trashed = false');
+      q: 'name = "$fileName" and "$directoryId" in parents and trashed = false',
+    );
     final files = result.files;
     if (files == null) {
       throw const HttpException('API does not return files.');
@@ -244,7 +252,7 @@ class _AuthenticatableClient extends BaseClient {
   void updateHeaders(String accessTokenData) {
     _headers = {
       'Authorization': 'Bearer $accessTokenData',
-      'X-Goog-AuthUser': '0'
+      'X-Goog-AuthUser': '0',
     };
   }
 
@@ -275,8 +283,8 @@ class _AuthenticatableDesktopClient extends _AuthenticatableClient {
     final savedData = await storage.read(key: 'accessTokenData');
     final savedExpiry = await storage.read(key: 'accessTokenExpiry');
     if (savedData != null && savedExpiry != null) {
-      final expiry =
-          DateTime.fromMillisecondsSinceEpoch(int.parse(savedExpiry)).toUtc();
+      final expiry = DateTime.fromMillisecondsSinceEpoch(int.parse(savedExpiry))
+          .toUtc();
       final now = DateTime.now().toUtc();
       if (now.isBefore(expiry)) {
         // Create access token from secure storage.
@@ -296,14 +304,20 @@ class _AuthenticatableDesktopClient extends _AuthenticatableClient {
     final scopes = [DriveApi.driveFileScope];
     final savedRefreshToken = await storage.read(key: 'refreshToken');
     if (savedRefreshToken != null && savedData != null && savedExpiry != null) {
-      final expiry =
-          DateTime.fromMillisecondsSinceEpoch(int.parse(savedExpiry)).toUtc();
+      final expiry = DateTime.fromMillisecondsSinceEpoch(int.parse(savedExpiry))
+          .toUtc();
       final accessToken = AccessToken('Bearer', savedData, expiry);
-      final accessCredentials =
-          AccessCredentials(accessToken, savedRefreshToken, scopes);
+      final accessCredentials = AccessCredentials(
+        accessToken,
+        savedRefreshToken,
+        scopes,
+      );
       try {
-        final newCredentials =
-            await refreshCredentials(id, accessCredentials, this);
+        final newCredentials = await refreshCredentials(
+          id,
+          accessCredentials,
+          this,
+        );
         _accessToken = newCredentials.accessToken;
         updateHeaders(newCredentials.accessToken.data);
         _storeCredentials(storage, newCredentials);
@@ -317,9 +331,13 @@ class _AuthenticatableDesktopClient extends _AuthenticatableClient {
     // Obtain access credentials.
     try {
       final credentials = await obtainAccessCredentialsViaUserConsent(
-          id, scopes, this, (url) async {
-        await launchUrl(Uri.parse(url));
-      });
+        id,
+        scopes,
+        this,
+        (url) async {
+          await launchUrl(Uri.parse(url));
+        },
+      );
       _accessToken = credentials.accessToken;
       updateHeaders(credentials.accessToken.data);
       _storeCredentials(storage, credentials);
@@ -329,13 +347,17 @@ class _AuthenticatableDesktopClient extends _AuthenticatableClient {
   }
 
   void _storeCredentials(
-      FlutterSecureStorage storage, AccessCredentials credentials) async {
+    FlutterSecureStorage storage,
+    AccessCredentials credentials,
+  ) async {
     await storage.write(
-        key: 'accessTokenData', value: credentials.accessToken.data);
+      key: 'accessTokenData',
+      value: credentials.accessToken.data,
+    );
     await storage.write(
-        key: 'accessTokenExpiry',
-        value:
-            credentials.accessToken.expiry.millisecondsSinceEpoch.toString());
+      key: 'accessTokenExpiry',
+      value: credentials.accessToken.expiry.millisecondsSinceEpoch.toString(),
+    );
     await storage.write(key: 'refreshToken', value: credentials.refreshToken);
   }
 }
@@ -365,16 +387,18 @@ class _AuthenticatableMobileClient extends _AuthenticatableClient {
       account ??= await signIn.authenticate();
 
       final scopes = [DriveApi.driveFileScope];
-      var authorization =
-          await account.authorizationClient.authorizationForScopes(scopes);
-      authorization ??=
-          await account.authorizationClient.authorizeScopes(scopes);
+      var authorization = await account.authorizationClient
+          .authorizationForScopes(scopes);
+      authorization ??= await account.authorizationClient.authorizeScopes(
+        scopes,
+      );
       final token = authorization.accessToken;
       _accessToken = token;
       updateHeaders(token);
     } on Exception catch (exception, stackTrace) {
       throw AuthenticationException(
-          'An exception thrown when signing in to Google. exception: $exception, stackTrace: $stackTrace');
+        'An exception thrown when signing in to Google. exception: $exception, stackTrace: $stackTrace',
+      );
     }
   }
 }

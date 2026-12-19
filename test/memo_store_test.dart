@@ -78,20 +78,27 @@ void main() {
       expect(newMemoStore.archiveMemoStores.length, 1);
       expect(newMemoStore.archiveMemoStores['test_archive'], isNotNull);
       expect(newMemoStore.archiveMemoStores['test_archive']!.memos.length, 1);
-      expect(newMemoStore.archiveMemoStores['test_archive']!.memos[0].text,
-          'archived');
       expect(
-          identical(newMemoStore.archiveMemoStores['test_archive'],
-              archivedMemoStore),
-          isFalse);
+        newMemoStore.archiveMemoStores['test_archive']!.memos[0].text,
+        'archived',
+      );
+      expect(
+        identical(
+          newMemoStore.archiveMemoStores['test_archive'],
+          archivedMemoStore,
+        ),
+        isFalse,
+      );
 
       // Modify original and check if copy is unaffected
       memoStore.memos[0].text = 'Modified memo';
       memoStore.archiveMemoStores['test_archive']!.memos[0].text =
           'modified archived';
       expect(newMemoStore.memos[0].text, 'Original memo');
-      expect(newMemoStore.archiveMemoStores['test_archive']!.memos[0].text,
-          'archived');
+      expect(
+        newMemoStore.archiveMemoStores['test_archive']!.memos[0].text,
+        'archived',
+      );
     });
 
     test('toSerializable should include archiveHashes and version 4', () {
@@ -145,9 +152,7 @@ void main() {
       expect(identical(aMemo, memo), true);
     });
 
-    test(
-        'MemoStore.memos should return and accept memos that is stored by memo store.',
-        () {
+    test('MemoStore.memos should return and accept memos that is stored by memo store.', () {
       final memoStore = MemoStore();
       final memo = Memo();
       memo.text = 'This is a memo.';
@@ -161,19 +166,20 @@ void main() {
     });
 
     test(
-        'MemoStore.memos should return tags that bound for memos in memo store.',
-        () {
-      final memoStore = MemoStore();
-      final memo = Memo();
-      memo.text = 'This is a memo.';
-      memoStore.addMemo(memo);
-      var tags = memoStore.tags;
-      expect(tags.length, 0);
-      memo.tags.add('test');
-      tags = memoStore.tags;
-      expect(tags.length, 1);
-      expect(tags[0], 'test');
-    });
+      'MemoStore.memos should return tags that bound for memos in memo store.',
+      () {
+        final memoStore = MemoStore();
+        final memo = Memo();
+        memo.text = 'This is a memo.';
+        memoStore.addMemo(memo);
+        var tags = memoStore.tags;
+        expect(tags.length, 0);
+        memo.tags.add('test');
+        tags = memoStore.tags;
+        expect(tags.length, 1);
+        expect(tags[0], 'test');
+      },
+    );
 
     test('archiveMemo should move a memo to a new archive', () async {
       final memoStore = MemoStore();
@@ -221,8 +227,10 @@ void main() {
       memo.lastModified = 1672531200000; // 2023-01-01
       memoStore.addMemo(memo);
       memoStore.archiveHashes['2023'] = '012345678';
-      expect(() => memoStore.archiveMemo(memo),
-          throwsA(isA<CallbackNotSetError>()));
+      expect(
+        () => memoStore.archiveMemo(memo),
+        throwsA(isA<CallbackNotSetError>()),
+      );
     });
 
     test('unarchiveMemo should move a memo to a new archive', () async {

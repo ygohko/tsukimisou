@@ -20,9 +20,7 @@ Future<void> init(WidgetTester tester, Memo memo) async {
         ChangeNotifierProvider<Settings>(create: (context) => Settings()),
       ],
       child: MaterialApp(
-        localizationsDelegates: const [
-          AppLocalizations.delegate,
-        ],
+        localizationsDelegates: const [AppLocalizations.delegate],
         home: ViewingPage(memo: memo),
       ),
     ),
@@ -46,8 +44,9 @@ void main() {
     });
 
     // TODO: Add tests fo TinyMarkdown viewing mode.
-    testWidgets('ViewingPage should have specified widgets.',
-        (WidgetTester tester) async {
+    testWidgets('ViewingPage should have specified widgets.', (
+      WidgetTester tester,
+    ) async {
       final memo = Memo();
       await init(tester, memo);
       expect(find.byIcon(Icons.close), findsOneWidget);
@@ -61,33 +60,36 @@ void main() {
     });
 
     testWidgets(
-        'ViewingPage should show confirmation dialog when user taps delete button.',
-        (WidgetTester tester) async {
-      final memo = Memo();
-      await init(tester, memo);
-      await tester.tap(find.byIcon(Icons.delete_outlined));
-      await tester.pump();
-      expect(find.text('Delete this memo?'), findsOneWidget);
-    });
+      'ViewingPage should show confirmation dialog when user taps delete button.',
+      (WidgetTester tester) async {
+        final memo = Memo();
+        await init(tester, memo);
+        await tester.tap(find.byIcon(Icons.delete_outlined));
+        await tester.pump();
+        expect(find.text('Delete this memo?'), findsOneWidget);
+      },
+    );
 
     testWidgets(
-        'ViewingPage should show EditingPage when user taps edit button.',
-        (WidgetTester tester) async {
-      final memo = Memo();
-      await init(tester, memo);
-      await tester.tap(find.byIcon(Icons.edit));
-      await tester.pump();
-      expect(find.text('Edit a memo'), findsOneWidget);
-    });
+      'ViewingPage should show EditingPage when user taps edit button.',
+      (WidgetTester tester) async {
+        final memo = Memo();
+        await init(tester, memo);
+        await tester.tap(find.byIcon(Icons.edit));
+        await tester.pump();
+        expect(find.text('Edit a memo'), findsOneWidget);
+      },
+    );
 
     testWidgets(
-        'ViewingPage should show EditingPage when user taps edit button.',
-        (WidgetTester tester) async {
-      final memo = Memo();
-      await init(tester, memo);
-      await tester.tap(find.textContaining('Tags:'));
-      await tester.pump();
-      expect(find.text('Bind tags'), findsOneWidget);
-    });
+      'ViewingPage should show EditingPage when user taps edit button.',
+      (WidgetTester tester) async {
+        final memo = Memo();
+        await init(tester, memo);
+        await tester.tap(find.textContaining('Tags:'));
+        await tester.pump();
+        expect(find.text('Bind tags'), findsOneWidget);
+      },
+    );
   });
 }

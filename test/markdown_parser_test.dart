@@ -660,36 +660,35 @@ List<String> _markdownTests = [
   'foo \n baz',
   'hello \$.;\'there',
   'Foo χρῆν',
-  'Multiple     spaces'
+  'Multiple     spaces',
 ];
 
 Future<void> init(WidgetTester tester) async {
-  await tester.pumpWidget(
-    const MaterialApp(
-      home: Text('This is a test.'),
-    ),
-  );
+  await tester.pumpWidget(const MaterialApp(home: Text('This is a test.')));
 }
 
 void main() {
   group('MarkdownParser', () {
-    testWidgets('MarkdownParser should be created.',
-        (WidgetTester tester) async {
+    testWidgets('MarkdownParser should be created.', (
+      WidgetTester tester,
+    ) async {
       await init(tester);
       final context = tester.element(find.text('This is a test.'));
       final _ = MarkdownParser(context, '# Hello, World!');
     });
 
-    testWidgets('MarkdownParser should be executable.',
-        (WidgetTester tester) async {
+    testWidgets('MarkdownParser should be executable.', (
+      WidgetTester tester,
+    ) async {
       await init(tester);
       final context = tester.element(find.text('This is a test.'));
       final parser = MarkdownParser(context, '# Hello, World!');
       parser.execute();
     });
 
-    testWidgets('MarkdownParser should create widgets for body texts.',
-        (WidgetTester tester) async {
+    testWidgets('MarkdownParser should create widgets for body texts.', (
+      WidgetTester tester,
+    ) async {
       await init(tester);
       final context = tester.element(find.text('This is a test.'));
       final parser = MarkdownParser(context, 'Hello, World!');
@@ -704,8 +703,9 @@ void main() {
       expect(span.toPlainText(), 'Hello, World!');
     });
 
-    testWidgets('MarkdownParser should create widgets for code block texts.',
-        (WidgetTester tester) async {
+    testWidgets('MarkdownParser should create widgets for code block texts.', (
+      WidgetTester tester,
+    ) async {
       await init(tester);
       final context = tester.element(find.text('This is a test.'));
       final parser = MarkdownParser(context, '```\nHello, World!\n```');
@@ -721,8 +721,9 @@ void main() {
       expect(span.toPlainText(), 'Hello, World!');
     });
 
-    testWidgets('MarkdownParser should create widgets for block quote texts.',
-        (WidgetTester tester) async {
+    testWidgets('MarkdownParser should create widgets for block quote texts.', (
+      WidgetTester tester,
+    ) async {
       await init(tester);
       final context = tester.element(find.text('This is a test.'));
       final parser = MarkdownParser(context, '> Hello, World!');
@@ -736,24 +737,27 @@ void main() {
       expect(row.children[2] is Flexible, true);
     });
 
-    testWidgets('MarkdownParser should create widgets for strikethrough texts.',
-        (WidgetTester tester) async {
-      await init(tester);
-      final context = tester.element(find.text('This is a test.'));
-      final parser = MarkdownParser(context, '~~Hello, World!~~');
-      parser.execute();
-      final contents = parser.contents;
-      final column = contents as Column;
-      final widget = column.children[0];
-      final text = widget as Text;
-      final span = text.textSpan as TextSpan;
-      final aSpan = span.children![0] as TextSpan;
-      expect(aSpan.style!.decoration, TextDecoration.lineThrough);
-      expect(aSpan.toPlainText(), 'Hello, World!');
-    });
+    testWidgets(
+      'MarkdownParser should create widgets for strikethrough texts.',
+      (WidgetTester tester) async {
+        await init(tester);
+        final context = tester.element(find.text('This is a test.'));
+        final parser = MarkdownParser(context, '~~Hello, World!~~');
+        parser.execute();
+        final contents = parser.contents;
+        final column = contents as Column;
+        final widget = column.children[0];
+        final text = widget as Text;
+        final span = text.textSpan as TextSpan;
+        final aSpan = span.children![0] as TextSpan;
+        expect(aSpan.style!.decoration, TextDecoration.lineThrough);
+        expect(aSpan.toPlainText(), 'Hello, World!');
+      },
+    );
 
-    testWidgets('MarkdownParser should create widgets for code span texts.',
-        (WidgetTester tester) async {
+    testWidgets('MarkdownParser should create widgets for code span texts.', (
+      WidgetTester tester,
+    ) async {
       await init(tester);
       final context = tester.element(find.text('This is a test.'));
       final parser = MarkdownParser(context, '`Hello, World!`');
@@ -768,8 +772,9 @@ void main() {
       expect(aSpan.toPlainText(), 'Hello, World!');
     });
 
-    testWidgets('MarkdownParser should create widgets for large healines.',
-        (WidgetTester tester) async {
+    testWidgets('MarkdownParser should create widgets for large healines.', (
+      WidgetTester tester,
+    ) async {
       await init(tester);
       final context = tester.element(find.text('This is a test.'));
       final parser = MarkdownParser(context, '# Hello, World!');
@@ -785,8 +790,9 @@ void main() {
       expect(span.toPlainText(), 'Hello, World!');
     });
 
-    testWidgets('MarkdownParser should create widgets for medium headlines.',
-        (WidgetTester tester) async {
+    testWidgets('MarkdownParser should create widgets for medium headlines.', (
+      WidgetTester tester,
+    ) async {
       await init(tester);
       final context = tester.element(find.text('This is a test.'));
       final parser = MarkdownParser(context, '## Hello, World!');
@@ -802,8 +808,9 @@ void main() {
       expect(span.toPlainText(), 'Hello, World!');
     });
 
-    testWidgets('MarkdownParser should create widgets for small headlines.',
-        (WidgetTester tester) async {
+    testWidgets('MarkdownParser should create widgets for small headlines.', (
+      WidgetTester tester,
+    ) async {
       await init(tester);
       final context = tester.element(find.text('This is a test.'));
       final parser = MarkdownParser(context, '### Hello, World!');
@@ -819,8 +826,9 @@ void main() {
       expect(span.toPlainText(), 'Hello, World!');
     });
 
-    testWidgets('MarkdownParser should create widgets for unordered lists 1.',
-        (WidgetTester tester) async {
+    testWidgets('MarkdownParser should create widgets for unordered lists 1.', (
+      WidgetTester tester,
+    ) async {
       await init(tester);
       final context = tester.element(find.text('This is a test.'));
       final parser = MarkdownParser(context, '* Hello, World!');
@@ -833,8 +841,9 @@ void main() {
       expect(row.children[1] is Flexible, true);
     });
 
-    testWidgets('MarkdownParser should create widgets for unordered lists 2.',
-        (WidgetTester tester) async {
+    testWidgets('MarkdownParser should create widgets for unordered lists 2.', (
+      WidgetTester tester,
+    ) async {
       await init(tester);
       final context = tester.element(find.text('This is a test.'));
       final parser = MarkdownParser(context, '    * Hello, World!');
@@ -847,8 +856,9 @@ void main() {
       expect(row.children[1] is Flexible, true);
     });
 
-    testWidgets('MarkdownParser should create widgets for unordered lists 3.',
-        (WidgetTester tester) async {
+    testWidgets('MarkdownParser should create widgets for unordered lists 3.', (
+      WidgetTester tester,
+    ) async {
       await init(tester);
       final context = tester.element(find.text('This is a test.'));
       final parser = MarkdownParser(context, '        * Hello, World!');
@@ -861,8 +871,9 @@ void main() {
       expect(row.children[1] is Flexible, true);
     });
 
-    testWidgets('MarkdownParser should create widgets for ordered lists.',
-        (WidgetTester tester) async {
+    testWidgets('MarkdownParser should create widgets for ordered lists.', (
+      WidgetTester tester,
+    ) async {
       await init(tester);
       final context = tester.element(find.text('This is a test.'));
       final parser = MarkdownParser(context, '1. Hello, World!');
@@ -875,13 +886,16 @@ void main() {
       expect(row.children[1] is Flexible, true);
     });
 
-    testWidgets('MarkdownParser should create widgets for link texts.',
-        (WidgetTester tester) async {
+    testWidgets('MarkdownParser should create widgets for link texts.', (
+      WidgetTester tester,
+    ) async {
       await init(tester);
       final context = tester.element(find.text('This is a test.'));
       final textTheme = Theme.of(context).textTheme;
-      final parser =
-          MarkdownParser(context, '[Hello, World!](https://www.google.com)');
+      final parser = MarkdownParser(
+        context,
+        '[Hello, World!](https://www.google.com)',
+      );
       parser.execute();
       final contents = parser.contents;
       final column = contents as Column;
@@ -892,8 +906,9 @@ void main() {
       expect(span.toPlainText(), 'Hello, World!');
     });
 
-    testWidgets('MarkdownParser should create widgets for autolinks.',
-        (WidgetTester tester) async {
+    testWidgets('MarkdownParser should create widgets for autolinks.', (
+      WidgetTester tester,
+    ) async {
       await init(tester);
       final context = tester.element(find.text('This is a test.'));
       final textTheme = Theme.of(context).textTheme;
@@ -908,8 +923,9 @@ void main() {
       expect(span.toPlainText(), 'https://www.google.com');
     });
 
-    testWidgets('MarkdownParser should create widgets for thematic breaks.',
-        (WidgetTester tester) async {
+    testWidgets('MarkdownParser should create widgets for thematic breaks.', (
+      WidgetTester tester,
+    ) async {
       await init(tester);
       final context = tester.element(find.text('This is a test.'));
       final parser = MarkdownParser(context, '---');
@@ -927,8 +943,9 @@ void main() {
       expect(row.children[2] is SizedBox, true);
     });
 
-    testWidgets('MarkdownParser should create widgets for paragraphs.',
-        (WidgetTester tester) async {
+    testWidgets('MarkdownParser should create widgets for paragraphs.', (
+      WidgetTester tester,
+    ) async {
       await init(tester);
       final context = tester.element(find.text('This is a test.'));
       final parser = MarkdownParser(context, 'Hello, World!\n\nHello, World!');
@@ -940,14 +957,15 @@ void main() {
     });
 
     testWidgets(
-        'MarkdownParser should parse Markdown texts that extracted from spec.txt.',
-        (WidgetTester tester) async {
-      await init(tester);
-      final context = tester.element(find.text('This is a test.'));
-      for (final line in _markdownTests) {
-        final parser = MarkdownParser(context, line);
-        parser.execute();
-      }
-    });
+      'MarkdownParser should parse Markdown texts that extracted from spec.txt.',
+      (WidgetTester tester) async {
+        await init(tester);
+        final context = tester.element(find.text('This is a test.'));
+        for (final line in _markdownTests) {
+          final parser = MarkdownParser(context, line);
+          parser.execute();
+        }
+      },
+    );
   });
 }

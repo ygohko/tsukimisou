@@ -113,12 +113,16 @@ class _HomePageState extends State<HomePage> {
 
   Future<void> _load() async {
     final memoStore = Provider.of<MemoStore>(context, listen: false);
-    final memoStoreLoader =
-        await MemoStoreLocalLoader.fromFileName(memoStore, 'MemoStore.json');
+    final memoStoreLoader = await MemoStoreLocalLoader.fromFileName(
+      memoStore,
+      'MemoStore.json',
+    );
     memoStore.onArchiveMemoStoreRequired = (name) async {
       final memoStore = MemoStore();
       final loader = await MemoStoreLocalLoader.fromFileName(
-          memoStore, 'Archive-$name.json');
+        memoStore,
+        'Archive-$name.json',
+      );
       await loader.execute();
       for (final memo in memoStore.memos) {
         memo.archiveName = name;
@@ -133,12 +137,13 @@ class _HomePageState extends State<HomePage> {
         // TODO: Showing error at here may cause problem. Check this later.
         final localizations = AppLocalizations.of(context)!;
         await common_uis.showErrorDialog(
-            context,
-            localizations.memoStoreIsNotCompatible,
-            localizations.memoStoreInTheLocalStorageIsNotCompatible,
-            localizations.ok,
-            exception: exception,
-            stackTrace: stackTrace);
+          context,
+          localizations.memoStoreIsNotCompatible,
+          localizations.memoStoreInTheLocalStorageIsNotCompatible,
+          localizations.ok,
+          exception: exception,
+          stackTrace: stackTrace,
+        );
       }
     } on IOException {
       // Load error
@@ -162,7 +167,7 @@ class _HomePageState extends State<HomePage> {
     }
 
     setState(() {
-        _snackBarShown = true;
+      _snackBarShown = true;
     });
     if (result == ViewingPageResult.archived) {
       final localizations = AppLocalizations.of(context)!;
@@ -199,17 +204,24 @@ class _HomePageState extends State<HomePage> {
 
   Future<void> _addMemo({String? initialText}) async {
     if (!common_uis.hasLargeScreen(context)) {
-      await Navigator.of(context).push(PageRouteBuilder(
-        pageBuilder: (context, animation, secondaryAnimation) {
-          return EditingPage(initialText: initialText);
-        },
-        transitionsBuilder: (context, animation, secondaryAnimation, child) {
-          return const OpenUpwardsPageTransitionsBuilder().buildTransitions(
-              null, context, animation, secondaryAnimation, child);
-        },
-        transitionDuration: common_uis.Durations.editing,
-        reverseTransitionDuration: common_uis.Durations.editing,
-      ));
+      await Navigator.of(context).push(
+        PageRouteBuilder(
+          pageBuilder: (context, animation, secondaryAnimation) {
+            return EditingPage(initialText: initialText);
+          },
+          transitionsBuilder: (context, animation, secondaryAnimation, child) {
+            return const OpenUpwardsPageTransitionsBuilder().buildTransitions(
+              null,
+              context,
+              animation,
+              secondaryAnimation,
+              child,
+            );
+          },
+          transitionDuration: common_uis.Durations.editing,
+          reverseTransitionDuration: common_uis.Durations.editing,
+        ),
+      );
     } else {
       await common_uis.showTransitioningDialog(
         context: context,
@@ -244,8 +256,11 @@ class _HomePageState extends State<HomePage> {
     _showSynchronizingBanner();
 
     try {
-      final fromMemoStore =
-          await _loadFromMemoStore(localizations, messenger, appState);
+      final fromMemoStore = await _loadFromMemoStore(
+        localizations,
+        messenger,
+        appState,
+      );
       if (fromMemoStore == null) {
         return;
       }
@@ -253,7 +268,11 @@ class _HomePageState extends State<HomePage> {
 
       try {
         merger = await _mergeMemoStores(
-            toMemoStore, fromMemoStore, localizations, false);
+          toMemoStore,
+          fromMemoStore,
+          localizations,
+          false,
+        );
       } on Exception catch (exception, stackTrace) {
         if (mounted) {
           final accepted = await common_uis.showConfirmationDialog(
@@ -274,7 +293,11 @@ class _HomePageState extends State<HomePage> {
       if (merger == null) {
         try {
           merger = await _mergeMemoStores(
-              toMemoStore, fromMemoStore, localizations, true);
+            toMemoStore,
+            fromMemoStore,
+            localizations,
+            true,
+          );
         } on Exception catch (exception, stackTrace) {
           if (mounted) {
             await common_uis.showErrorDialog(
@@ -294,7 +317,12 @@ class _HomePageState extends State<HomePage> {
       }
 
       final result = await _saveMergedMemoStoresLocal(
-          toMemoStore, merger, localizations, messenger, appState);
+        toMemoStore,
+        merger,
+        localizations,
+        messenger,
+        appState,
+      );
       if (!result) {
         return;
       }
@@ -307,14 +335,22 @@ class _HomePageState extends State<HomePage> {
       _savingToGoogleDrive = true;
     });
     await _saveMergedMemoStoresGoogleDrive(
-        toMemoStore, merger, localizations, messenger, appState);
+      toMemoStore,
+      merger,
+      localizations,
+      messenger,
+      appState,
+    );
     setState(() {
       _savingToGoogleDrive = false;
     });
   }
 
-  Future<MemoStore?> _loadFromMemoStore(AppLocalizations localizations,
-      ScaffoldMessengerState messenger, AppState appState) async {
+  Future<MemoStore?> _loadFromMemoStore(
+    AppLocalizations localizations,
+    ScaffoldMessengerState messenger,
+    AppState appState,
+  ) async {
     final fromMemoStore = MemoStore();
     final loader = MemoStoreGoogleDriveLoader(fromMemoStore, 'MemoStore.json');
     try {
@@ -396,8 +432,10 @@ class _HomePageState extends State<HomePage> {
     }
     fromMemoStore.onArchiveMemoStoreRequired = (name) async {
       final memoStore = MemoStore();
-      final loader =
-          MemoStoreGoogleDriveLoader(memoStore, 'Archive-$name.json');
+      final loader = MemoStoreGoogleDriveLoader(
+        memoStore,
+        'Archive-$name.json',
+      );
       await loader.execute();
       return memoStore;
     };
@@ -406,12 +444,16 @@ class _HomePageState extends State<HomePage> {
   }
 
   Future<MemoStoreMerger?> _mergeMemoStores(
-      MemoStore toMemoStore,
-      MemoStore fromMemoStore,
-      AppLocalizations localizations,
-      bool missingArchivesIgnored) async {
-    final merger = MemoStoreMerger(toMemoStore, fromMemoStore,
-        missingArchivesIgnored: missingArchivesIgnored);
+    MemoStore toMemoStore,
+    MemoStore fromMemoStore,
+    AppLocalizations localizations,
+    bool missingArchivesIgnored,
+  ) async {
+    final merger = MemoStoreMerger(
+      toMemoStore,
+      fromMemoStore,
+      missingArchivesIgnored: missingArchivesIgnored,
+    );
     merger.conflictWarningText = localizations.thisMemoHasConflicts;
     merger.localMarkerText = localizations.local;
     merger.cloudMarkerText = localizations.cloud;
@@ -421,13 +463,16 @@ class _HomePageState extends State<HomePage> {
   }
 
   Future<bool> _saveMergedMemoStoresLocal(
-      MemoStore toMemoStore,
-      MemoStoreMerger merger,
-      AppLocalizations localizations,
-      ScaffoldMessengerState messenger,
-      AppState appState) async {
-    final localSaver =
-        await MemoStoreLocalSaver.fromFileName(toMemoStore, 'MemoStore.json');
+    MemoStore toMemoStore,
+    MemoStoreMerger merger,
+    AppLocalizations localizations,
+    ScaffoldMessengerState messenger,
+    AppState appState,
+  ) async {
+    final localSaver = await MemoStoreLocalSaver.fromFileName(
+      toMemoStore,
+      'MemoStore.json',
+    );
     try {
       localSaver.execute();
     } on Exception catch (exception, stackTrace) {
@@ -451,7 +496,9 @@ class _HomePageState extends State<HomePage> {
     for (final name in updatedArchiveNames) {
       final memoStore = await toMemoStore.archiveMemoStore(name);
       final saver = await MemoStoreLocalSaver.fromFileName(
-          memoStore, 'Archive-$name.json');
+        memoStore,
+        'Archive-$name.json',
+      );
       try {
         await saver.execute();
       } on Exception catch (exception, stackTrace) {
@@ -473,11 +520,12 @@ class _HomePageState extends State<HomePage> {
   }
 
   Future<bool> _saveMergedMemoStoresGoogleDrive(
-      MemoStore toMemoStore,
-      MemoStoreMerger merger,
-      AppLocalizations localizations,
-      ScaffoldMessengerState messenger,
-      AppState appState) async {
+    MemoStore toMemoStore,
+    MemoStoreMerger merger,
+    AppLocalizations localizations,
+    ScaffoldMessengerState messenger,
+    AppState appState,
+  ) async {
     final saver = MemoStoreGoogleDriveSaver(toMemoStore, 'MemoStore.json');
     try {
       await saver.execute();
@@ -581,13 +629,13 @@ class _HomePageState extends State<HomePage> {
                 color: common_uis.TsukimisouColors.scheme.primaryContainer,
               ),
             ),
-            const SizedBox(
-              width: 10.0,
+            const SizedBox(width: 10.0),
+            Text(
+              localizations.synchronizing,
+              style: TextStyle(
+                color: common_uis.TsukimisouColors.scheme.onSecondary,
+              ),
             ),
-            Text(localizations.synchronizing,
-                style: TextStyle(
-                  color: common_uis.TsukimisouColors.scheme.onSecondary,
-                )),
             const Spacer(),
           ],
         ),
@@ -598,10 +646,12 @@ class _HomePageState extends State<HomePage> {
             onPressed: () {
               ScaffoldMessenger.of(context).hideCurrentMaterialBanner();
             },
-            child: Text(localizations.dismiss,
-                style: TextStyle(
-                  color: common_uis.TsukimisouColors.scheme.primaryContainer,
-                )),
+            child: Text(
+              localizations.dismiss,
+              style: TextStyle(
+                color: common_uis.TsukimisouColors.scheme.primaryContainer,
+              ),
+            ),
           ),
         ],
       ),
@@ -617,7 +667,9 @@ class _HomePageState extends State<HomePage> {
           IconButton(
             icon: Icon(_searching ? Icons.search_off : Icons.search),
             onPressed: _searching ? _leaveSearching : _search,
-            tooltip: _searching ? localizations.leaveSearching : localizations.search,
+            tooltip: _searching
+                ? localizations.leaveSearching
+                : localizations.search,
           ),
         ],
       ),
@@ -630,29 +682,29 @@ class _HomePageState extends State<HomePage> {
               content = _memoListView();
             } else {
               content = common_uis.noMemosIndicator(
-                context, Icons.add, localizations.toCreateANewMemo);
+                context,
+                Icons.add,
+                localizations.toCreateANewMemo,
+              );
             }
 
-            return Scrollbar(
-              child: content,
-            );
+            return Scrollbar(child: content);
           } else {
-            return SearchingPageContents(
-              shownArchiveNames: _shownArchiveNames);
+            return SearchingPageContents(shownArchiveNames: _shownArchiveNames);
           }
         },
       ),
       floatingActionButton: !_viewingMemo && !_snackBarShown && !_searching
-      ? Consumer<AppState>(
-        builder: (context, appState, child) {
-          return FloatingActionButton(
-            onPressed: appState.mergingWithGoogleDrive ? null : _addMemo,
-            tooltip: localizations.addAMemo,
-            child: const Icon(Icons.add),
-          );
-        },
-      )
-      : null,
+          ? Consumer<AppState>(
+              builder: (context, appState, child) {
+                return FloatingActionButton(
+                  onPressed: appState.mergingWithGoogleDrive ? null : _addMemo,
+                  tooltip: localizations.addAMemo,
+                  child: const Icon(Icons.add),
+                );
+              },
+            )
+          : null,
       drawer: SafeArea(
         bottom: false,
         child: Drawer(
@@ -684,17 +736,16 @@ class _HomePageState extends State<HomePage> {
           IconButton(
             icon: Icon(_searching ? Icons.search_off : Icons.search),
             onPressed: _searching ? _leaveSearching : _search,
-            tooltip: _searching ? localizations.leaveSearching : localizations.search,
+            tooltip: _searching
+                ? localizations.leaveSearching
+                : localizations.search,
           ),
         ],
       ),
       body: Row(
         children: [
           ConstrainedBox(
-            constraints: BoxConstraints(
-              minWidth: 0.0,
-              maxWidth: drawerWidth,
-            ),
+            constraints: BoxConstraints(minWidth: 0.0, maxWidth: drawerWidth),
             child: Consumer2<MemoStore, AppState>(
               builder: (context, memoStore, appStore, child) {
                 _updateShownMemos();
@@ -715,13 +766,12 @@ class _HomePageState extends State<HomePage> {
                   );
                 } else {
                   rightPaneWidget = SearchingPageContents(
-                      shownArchiveNames: _shownArchiveNames);
+                    shownArchiveNames: _shownArchiveNames,
+                  );
                 }
                 final platform = NativePlatform.current!;
                 if (platform.isMobile) {
-                  rightPaneWidget = Scrollbar(
-                    child: rightPaneWidget,
-                  );
+                  rightPaneWidget = Scrollbar(child: rightPaneWidget);
                 }
                 return rightPaneWidget;
               },
@@ -750,10 +800,12 @@ class _HomePageState extends State<HomePage> {
         final appState = Provider.of<AppState>(context, listen: false);
         final settings = Provider.of<Settings>(context, listen: false);
         final memo = _shownMemos[i];
-        final lastModified =
-            DateTime.fromMillisecondsSinceEpoch(memo.lastModified);
+        final lastModified = DateTime.fromMillisecondsSinceEpoch(
+          memo.lastModified,
+        );
         final lastMerged = DateTime.fromMillisecondsSinceEpoch(
-            Provider.of<MemoStore>(context, listen: false).lastMerged);
+          Provider.of<MemoStore>(context, listen: false).lastMerged,
+        );
         late final bool unsynchronized;
         if (!settings.getSynchronizationHidden() &&
             lastModified.isAfter(lastMerged)) {
@@ -787,9 +839,7 @@ class _HomePageState extends State<HomePage> {
     final hidden = settings.getSynchronizationHidden();
     final localizations = AppLocalizations.of(context)!;
     const border = RoundedRectangleBorder(
-      borderRadius: BorderRadius.all(
-        Radius.circular(40.0),
-      ),
+      borderRadius: BorderRadius.all(Radius.circular(40.0)),
     );
 
     final children = [
@@ -804,16 +854,19 @@ class _HomePageState extends State<HomePage> {
       common_uis.subtitle(context, localizations.tags),
     ];
     for (final tag in tags) {
-      children.add(ListTile(
-        title: Text(tag),
-        onTap: () async {
-          await _filter(tag);
-        },
-        selected: _filteringEnabled && _filteringTag == tag && !_searching,
-        selectedColor: common_uis.TsukimisouColors.scheme.onPrimaryContainer,
-        selectedTileColor: common_uis.TsukimisouColors.scheme.primaryContainer,
-        shape: border,
-      ));
+      children.add(
+        ListTile(
+          title: Text(tag),
+          onTap: () async {
+            await _filter(tag);
+          },
+          selected: _filteringEnabled && _filteringTag == tag && !_searching,
+          selectedColor: common_uis.TsukimisouColors.scheme.onPrimaryContainer,
+          selectedTileColor:
+              common_uis.TsukimisouColors.scheme.primaryContainer,
+          shape: border,
+        ),
+      );
     }
     if (memoStore.archiveHashes.isNotEmpty) {
       children.addAll([
@@ -826,31 +879,35 @@ class _HomePageState extends State<HomePage> {
       });
       for (final name in names) {
         final shown = _shownArchiveNames.contains(name);
-        children.add(ListTile(
-          title: Text(name),
-          trailing: Icon(
-            shown ? Icons.check_circle : Icons.check_circle_outline,
-            color: shown ? common_uis.TsukimisouColors.scheme.primary : null,
+        children.add(
+          ListTile(
+            title: Text(name),
+            trailing: Icon(
+              shown ? Icons.check_circle : Icons.check_circle_outline,
+              color: shown ? common_uis.TsukimisouColors.scheme.primary : null,
+            ),
+            onTap: () {
+              _toggleShownArchives(name);
+            },
+            enabled: true,
+            shape: border,
           ),
-          onTap: () {
-            _toggleShownArchives(name);
-          },
-          enabled: true,
-          shape: border,
-        ));
+        );
       }
-      children.add(ListTile(
-        title: Text(localizations.includeMain),
-        onTap: () {
-          _setIncludesMain(!_includesMain);
-        },
-        trailing: Switch(
-          value: _includesMain,
-          onChanged: _shownArchiveNames.isNotEmpty ? _setIncludesMain : null,
+      children.add(
+        ListTile(
+          title: Text(localizations.includeMain),
+          onTap: () {
+            _setIncludesMain(!_includesMain);
+          },
+          trailing: Switch(
+            value: _includesMain,
+            onChanged: _shownArchiveNames.isNotEmpty ? _setIncludesMain : null,
+          ),
+          enabled: _shownArchiveNames.isNotEmpty,
+          shape: border,
         ),
-        enabled: _shownArchiveNames.isNotEmpty,
-        shape: border,
-      ));
+      );
     }
     if (!hidden) {
       children.addAll([
@@ -878,9 +935,13 @@ class _HomePageState extends State<HomePage> {
           alignment: Alignment.centerLeft,
           child: Text(
             localizations.showingMemos(
-                _shownMemos.length, _availableMemoCount, _availableTags.length),
-            style:
-                common_uis.TsukimisouTextStyles.homePageDrawerFooter(context),
+              _shownMemos.length,
+              _availableMemoCount,
+              _availableTags.length,
+            ),
+            style: common_uis.TsukimisouTextStyles.homePageDrawerFooter(
+              context,
+            ),
           ),
         ),
       ),
