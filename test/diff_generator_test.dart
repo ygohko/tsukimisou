@@ -33,9 +33,9 @@ world
       const expected = '''This memo has conflicts.
 
 hello
-<<< Cloud <<<
+<<<<<<< Cloud
 new
-<<<<<<<<<<
+<<<<<<<
 world
 ''';
       expect(generator.result, equals(expected));
@@ -53,9 +53,9 @@ world''',
       const expected = '''This memo has conflicts.
 
 hello
-<<< Cloud <<<
+<<<<<<< Cloud
 new
-<<<<<<<<<<
+<<<<<<<
 world''';
       expect(generator.result, equals(expected));
     });
@@ -74,9 +74,9 @@ world
       const expected = '''This memo has conflicts.
 
 hello
->>> Local >>>
+>>>>>>> Local
 new
->>>>>>>>>>
+>>>>>>>
 world
 ''';
       expect(generator.result, equals(expected));
@@ -97,12 +97,12 @@ world
       const expected = '''This memo has conflicts.
 
 hello
-<<< Cloud <<<
+<<<<<<< Cloud
 new
-<<<<<<<<<<
->>> Local >>>
+<<<<<<<
+>>>>>>> Local
 old
->>>>>>>>>>
+>>>>>>>
 world
 ''';
       expect(generator.result, equals(expected));
@@ -124,16 +124,16 @@ fourth
       const expected = '''This memo has conflicts.
 
 first
-<<< Cloud <<<
+<<<<<<< Cloud
 -second-
-<<<<<<<<<<
->>> Local >>>
+<<<<<<<
+>>>>>>> Local
 second
->>>>>>>>>>
+>>>>>>>
 third
-<<< Cloud <<<
+<<<<<<< Cloud
 fourth
-<<<<<<<<<<
+<<<<<<<
 ''';
       expect(generator.result, equals(expected));
     });
@@ -150,9 +150,9 @@ world''',
       const expected = '''This memo has conflicts.
 
 hello
-<<< Cloud <<<
+<<<<<<< Cloud
 new
-<<<<<<<<<<
+<<<<<<<
 world''';
       expect(generator.result, equals(expected));
     });

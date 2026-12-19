@@ -29,6 +29,7 @@ class DiffGenerator {
   final String _aText;
   final String _bText;
   String? _result;
+  final _markerLength = 7;
   String _conflictWarningText = "This memo has conflicts.";
   String _localMarkerText = "Local";
   String _cloudMarkerText = "Cloud";
@@ -86,38 +87,38 @@ class DiffGenerator {
       switch (diff) {
         case _Insertion():
           if (deleted) {
-            lines += '>>>>>>>>>>\n';
+            lines += '>' * _markerLength + '\n';
             result += lines;
             deleted = false;
           }
           if (!inserted) {
             inserted = true;
-            lines = '<<< $_cloudMarkerText <<<\n';
+            lines = '<' * _markerLength + ' $_cloudMarkerText\n';
           }
           lines += '${_removeLastLf(diff.value)}\n';
           break;
 
         case _Deletion():
           if (inserted) {
-            lines += '<<<<<<<<<<\n';
+            lines += '<' * _markerLength + '\n';
             result += lines;
             inserted = false;
           }
           if (!deleted) {
             deleted = true;
-            lines = '>>> $_localMarkerText >>>\n';
+            lines = '>' * _markerLength + ' $_localMarkerText\n';
           }
           lines += '${_removeLastLf(diff.value)}\n';
           break;
 
         case _Unchanged():
           if (inserted) {
-            lines += '<<<<<<<<<<\n';
+            lines += '<' * _markerLength + '\n';
             result += lines;
             inserted = false;
           }
           if (deleted) {
-            lines += '>>>>>>>>>>\n';
+            lines += '>' * _markerLength + '\n';
             result += lines;
             deleted = false;
           }
@@ -126,12 +127,12 @@ class DiffGenerator {
       }
     }
     if (inserted) {
-      lines += '<<<<<<<<<<\n';
+      lines += '<' * _markerLength + '\n';
       result += lines;
       inserted = false;
     }
     if (deleted) {
-      lines += '>>>>>>>>>>\n';
+      lines += '>' * _markerLength + '\n';
       result += lines;
       deleted = false;
     }
