@@ -723,14 +723,6 @@ Widget memoCardContents(BuildContext context, Memo memo, bool unsynchronized, bo
       child: Text(localizations.updated(updated), style: attributeStyle),
     ),
   ];
-  if (unsynchronized) {
-    contents.add(
-      Align(
-        alignment: Alignment.centerRight,
-        child: Text(localizations.unsynchronized, style: attributeStyle),
-      ),
-    );
-  }
   if (conflicting) {
     contents.add(
       Align(
@@ -738,6 +730,15 @@ Widget memoCardContents(BuildContext context, Memo memo, bool unsynchronized, bo
         child: Text(localizations.conflicting, style: attributeStyle),
       ),
     );
+  } else {
+    if (unsynchronized) {
+      contents.add(
+        Align(
+          alignment: Alignment.centerRight,
+          child: Text(localizations.unsynchronized, style: attributeStyle),
+        ),
+      );
+    }
   }
   final archiveName = memo.archiveName;
   if (archiveName != null) {

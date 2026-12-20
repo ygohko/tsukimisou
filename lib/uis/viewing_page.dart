@@ -107,18 +107,13 @@ class _ViewingPageState extends State<ViewingPage>
       Provider.of<MemoStore>(context, listen: false).lastMerged,
     );
     final settings = Provider.of<Settings>(context, listen: false);
-    late final bool unsynchronized;
-    if (!settings.getSynchronizationHidden() &&
-        lastModified.isAfter(lastMerged)) {
-      unsynchronized = true;
-    } else {
-      unsynchronized = false;
-    }
-    late final bool conflicting;
-    if (_memo.conflicting != 0) {
-      conflicting = true;
-    } else {
-      conflicting = false;
+    String? indication;
+    if (!settings.getSynchronizationHidden()) {
+      if (_memo.conflicting != 0) {
+        indication = localizations.conflicting;
+      } else if (lastModified.isAfter(lastMerged)) {
+        indication = localizations.unsynchronized;
+      }
     }
     var tagsString = '';
     for (final tag in _memo.tags) {
@@ -321,19 +316,10 @@ class _ViewingPageState extends State<ViewingPage>
                 onTap: archiveName == null ? _chooseViewingMode : null,
               ),
               const Divider(),
-              if (!settings.getSynchronizationHidden() && unsynchronized) ...[
+              if (indication != null) ...[
                 ListTile(
                   title: Text(
-                    localizations.unsynchronized,
-                    style: attributeStyle,
-                  ),
-                ),
-                const Divider(),
-              ],
-              if (!settings.getSynchronizationHidden() && conflicting) ...[
-                ListTile(
-                  title: Text(
-                    localizations.conflicting,
+                    indication,
                     style: attributeStyle,
                   ),
                 ),

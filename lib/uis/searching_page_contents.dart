@@ -80,18 +80,14 @@ class _SearchingPageContentsState extends State<SearchingPageContents> {
           final lastModified = DateTime.fromMillisecondsSinceEpoch(
             memo.lastModified,
           );
-          late final bool unsynchronized;
-          if (!settings.getSynchronizationHidden() &&
-              lastModified.isAfter(lastMerged)) {
-            unsynchronized = true;
-          } else {
-            unsynchronized = false;
-          }
-          late final bool conflicting;
-          if (memo.conflicting != 0) {
-            conflicting = true;
-          } else {
-            conflicting = false;
+          var unsynchronized = false;
+          var conflicting = false;
+          if (!settings.getSynchronizationHidden()) {
+            if (memo.conflicting != 0) {
+              conflicting = true;
+            } else {
+              unsynchronized = true;
+            }
           }
           return Card(
             color: common_uis.TsukimisouColors.memoCard,
