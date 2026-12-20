@@ -811,7 +811,7 @@ class _HomePageState extends State<HomePage> {
         if (!settings.getSynchronizationHidden()) {
           if (memo.conflicting != 0) {
             conflicting = true;
-          } else {
+          } else if (lastModified.isAfter(lastMerged)) {
             unsynchronized = true;
           }
         }
