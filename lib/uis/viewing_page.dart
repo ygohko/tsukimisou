@@ -333,7 +333,7 @@ class _ViewingPageState extends State<ViewingPage>
               if (!settings.getSynchronizationHidden() && conflicting) ...[
                 ListTile(
                   title: Text(
-                    'Conflicting',
+                    localizations.conflicting,
                     style: attributeStyle,
                   ),
                 ),

@@ -735,7 +735,7 @@ Widget memoCardContents(BuildContext context, Memo memo, bool unsynchronized, bo
     contents.add(
       Align(
         alignment: Alignment.centerRight,
-        child: Text('Conflicting', style: attributeStyle),
+        child: Text(localizations.conflicting, style: attributeStyle),
       ),
     );
   }

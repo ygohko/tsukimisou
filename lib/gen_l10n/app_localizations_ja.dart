@@ -35,6 +35,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get unsynchronized => '未同期';
 
   @override
+  String get conflicting => '衝突中';
+
+  @override
   String inArchive(Object name) {
     return 'アーカイブ $name内';
   }
