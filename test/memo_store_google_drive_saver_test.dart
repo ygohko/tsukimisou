@@ -23,7 +23,7 @@ void main() {
       final jsonString = saver.serialize();
       final deserialized = jsonDecode(jsonString);
 
-      expect(deserialized['version'], 4);
+      expect(deserialized['version'], 5);
       expect(deserialized['memos'][0]['text'], 'This is a test.');
       expect(deserialized['archiveHashes']['test_archive'], 'testhash');
     });

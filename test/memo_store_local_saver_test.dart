@@ -27,7 +27,7 @@ void main() {
       expect(exists, true);
       final string = await file.readAsString();
       final deserialized = jsonDecode(string);
-      expect(deserialized['version'], 4);
+      expect(deserialized['version'], 5);
       expect(deserialized['memos'][0]['text'], 'This is a test.');
       expect(deserialized['archiveHashes']['test_archive'], 'testhash');
       await file.delete();
