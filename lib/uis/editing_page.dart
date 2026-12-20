@@ -150,6 +150,11 @@ class _EditingPageState extends State<EditingPage> {
       // Update a memo
       memo.beginModification();
       memo.text = _controller.text;
+      if (memo.conflicting != 0) {
+        if (_conflictSolved(memo)) {
+          memo.conflicting = 0;
+        }
+      }
       memoStore.markAsChanged();
     }
     final memoStoreSaver = await MemoStoreLocalSaver.fromFileName(
@@ -208,5 +213,15 @@ class _EditingPageState extends State<EditingPage> {
     if (accepted) {
       Navigator.of(context).pop();
     }
+  }
+
+  static bool _conflictSolved(Memo memo) {
+    final aMarker = '<' * memo.conflicting;
+    final bMarker = '>' * memo.conflicting;
+    if (memo.text.contains(aMarker) || memo.text.contains(bMarker)) {
+      return false;
+    }
+
+    return true;
   }
 }
