@@ -47,11 +47,13 @@ class Memo {
   /// Hash before modified.
   var beforeModifiedHash = '';
 
+  /// If conflictiong this means conflict marker length, otherwise zero.
+  var conflicting = 0;
+
   var _text = '';
   var _tags = <String>[];
   var _name = '';
   var _viewingMode = 'Plain';
-  var _conflicting = 0;
 
   /// Creates a memo.
   Memo() {
@@ -74,11 +76,11 @@ class Memo {
     result.revision = revision;
     result.lastMergedRevision = lastMergedRevision;
     result.beforeModifiedHash = beforeModifiedHash;
+    result.conflicting = conflicting;
     result._text = _text;
     result._tags = [..._tags];
     result._name = _name;
     result._viewingMode = _viewingMode;
-    result._conflicting = _conflicting;
     result.archiveName = archiveName;
 
     return result;
@@ -93,10 +95,10 @@ class Memo {
       'tags': _tags,
       'name': _name,
       'viewingMode': _viewingMode,
-      'conflicting': _conflicting,
       'revision': revision,
       'lastMergedRevision': lastMergedRevision,
       'beforeModifiedHash': beforeModifiedHash,
+      'conflicting': conflicting,
     };
   }
 
