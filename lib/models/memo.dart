@@ -47,7 +47,7 @@ class Memo {
   /// Hash before modified.
   var beforeModifiedHash = '';
 
-  /// If conflictiong this means conflict marker length, otherwise zero.
+  /// If conflicting this means conflict marker length, otherwise zero.
   var conflicting = 0;
 
   var _text = '';
