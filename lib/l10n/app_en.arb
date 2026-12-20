@@ -35,6 +35,10 @@
     "@unsynchronized": {
         "description": "Indicattion for memos that is not synchronized"
     },
+    "conflicting": "Conflicting",
+    "@conflicting": {
+        "description": "Indicattion for memos that is conflicting"
+    },
     "inArchive": "In archive {name}",
     "@inArchive": {
         "description": "Indicattion for memos that is archived",

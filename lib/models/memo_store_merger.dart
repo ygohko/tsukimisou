@@ -83,6 +83,7 @@ class MemoStoreMerger {
               final result = generator.result;
               if (result != null) {
                 memo.text = result;
+                memo.conflicting = generator.markerLength;
               }
             }
             var tags = [...memo.tags];

@@ -138,6 +138,12 @@ abstract class AppLocalizations {
   /// **'Unsynchronized'**
   String get unsynchronized;
 
+  /// Indicattion for memos that is conflicting
+  ///
+  /// In en, this message translates to:
+  /// **'Conflicting'**
+  String get conflicting;
+
   /// Indicattion for memos that is archived
   ///
   /// In en, this message translates to:
