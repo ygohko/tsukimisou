@@ -147,6 +147,9 @@ class DiffGenerator {
   /// Result of the diff generation.
   String? get result => _result;
 
+  /// Length of the conflict marker.
+  int get markerLength => _markerLength;
+
   /// Sets a conflict warning text.
   set conflictWarningText(String text) {
     _conflictWarningText = text;
