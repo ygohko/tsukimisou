@@ -101,7 +101,7 @@ void main() {
       );
     });
 
-    test('toSerializable should include archiveHashes and version 4', () {
+    test('toSerializable should include archiveHashes and version 5', () {
       final memoStore = MemoStore();
       memoStore.archiveHashes['test_archive'] = 'testhash';
       final serializable = memoStore.toSerializable();

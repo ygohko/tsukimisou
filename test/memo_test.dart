@@ -102,5 +102,37 @@ void main() {
       final copied = memo.copy();
       expect(copied.archiveName, '2023');
     });
+
+    test('Memo.conflicting should be zero when created.', () {
+      final memo = Memo();
+      expect(memo.conflicting, 0);
+    });
+
+    test('Memo.conflicting should be get and set.', () {
+      final memo = Memo();
+      memo.conflicting = 7;
+      expect(memo.conflicting, 7);
+    });
+
+    test('Memo.conflicting should not affect revision or lastModified.', () {
+      final memo = Memo();
+      memo.conflicting = 7;
+      expect(memo.revision, 0);
+      expect(memo.lastModified, 0);
+    });
+
+    test('copy should copy conflicting properly.', () {
+      final memo = Memo();
+      memo.conflicting = 11;
+      final copied = memo.copy();
+      expect(copied.conflicting, 11);
+    });
+
+    test('toSerializable should include conflicting.', () {
+      final memo = Memo();
+      expect(memo.toSerializable()['conflicting'], 0);
+      memo.conflicting = 11;
+      expect(memo.toSerializable()['conflicting'], 11);
+    });
   });
 }
