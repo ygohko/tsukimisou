@@ -705,7 +705,7 @@ bool isDevelopmentFlavor() {
 }
 
 /// Returns contents of memo cards.
-Widget memoCardContents(BuildContext context, Memo memo, bool unsynchronized) {
+Widget memoCardContents(BuildContext context, Memo memo, bool unsynchronized, bool conflicting) {
   final localizations = AppLocalizations.of(context)!;
   final attributeStyle = TsukimisouTextStyles.homePageMemoAttribute(context);
   final lastModified = DateTime.fromMillisecondsSinceEpoch(memo.lastModified);
@@ -728,6 +728,14 @@ Widget memoCardContents(BuildContext context, Memo memo, bool unsynchronized) {
       Align(
         alignment: Alignment.centerRight,
         child: Text(localizations.unsynchronized, style: attributeStyle),
+      ),
+    );
+  }
+  if (conflicting) {
+    contents.add(
+      Align(
+        alignment: Alignment.centerRight,
+        child: Text('Conflicting', style: attributeStyle),
       ),
     );
   }

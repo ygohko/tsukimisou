@@ -813,6 +813,12 @@ class _HomePageState extends State<HomePage> {
         } else {
           unsynchronized = false;
         }
+        late final bool conflicting;
+        if (memo.conflicting != 0) {
+          conflicting = true;
+        } else {
+          conflicting = false;
+        }
         return Card(
           color: common_uis.TsukimisouColors.memoCard,
           elevation: 2.0,
@@ -822,7 +828,7 @@ class _HomePageState extends State<HomePage> {
                 : () {
                     _viewMemo(memo);
                   },
-            child: common_uis.memoCardContents(context, memo, unsynchronized),
+            child: common_uis.memoCardContents(context, memo, unsynchronized, conflicting),
           ),
         );
       },

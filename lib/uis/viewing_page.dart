@@ -114,6 +114,12 @@ class _ViewingPageState extends State<ViewingPage>
     } else {
       unsynchronized = false;
     }
+    late final bool conflicting;
+    if (_memo.conflicting != 0) {
+      conflicting = true;
+    } else {
+      conflicting = false;
+    }
     var tagsString = '';
     for (final tag in _memo.tags) {
       tagsString += '$tag, ';
@@ -319,6 +325,15 @@ class _ViewingPageState extends State<ViewingPage>
                 ListTile(
                   title: Text(
                     localizations.unsynchronized,
+                    style: attributeStyle,
+                  ),
+                ),
+                const Divider(),
+              ],
+              if (!settings.getSynchronizationHidden() && conflicting) ...[
+                ListTile(
+                  title: Text(
+                    'Conflicting',
                     style: attributeStyle,
                   ),
                 ),
