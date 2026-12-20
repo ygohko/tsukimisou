@@ -251,6 +251,17 @@ class _HomePageState extends State<HomePage> {
     final messenger = ScaffoldMessenger.of(context);
     final appState = Provider.of<AppState>(context, listen: false);
     final toMemoStore = Provider.of<MemoStore>(context, listen: false);
+    if (toMemoStore.conflicting) {
+      await common_uis.showErrorDialog(
+        context,
+        localizations.synchronizationWasFailed,
+        'Could not start synchronization because memo store has conflicting memos',
+        localizations.ok,
+      );
+
+      return;
+    }
+
     MemoStoreMerger? merger;
     appState.mergingWithGoogleDrive = true;
     _showSynchronizingBanner();
@@ -308,6 +319,7 @@ class _HomePageState extends State<HomePage> {
               exception: exception,
               stackTrace: stackTrace,
             );
+
             return;
           }
         }
