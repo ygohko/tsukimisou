@@ -240,7 +240,7 @@ class MemoStore extends ChangeNotifier {
       serializableMemos.add(memos[i].toSerializable());
     }
     return {
-      'version': 4,
+      'version': 5,
       'memos': serializableMemos,
       'lastMerged': lastMerged,
       'removedMemoIds': removedMemoIds,

@@ -13,18 +13,20 @@ void main() {
       expect(MemoStoreGoogleDriveSaver(MemoStore(), 'test.json'), isNotNull);
     });
 
-    test('serialize should return a JSON string with version 4', () {
+    test('serialize should return a JSON string with version 5', () {
       final memoStore = MemoStore();
       final memo = Memo();
       memo.text = 'This is a test.';
+      memo.conflicting = 11;
       memoStore.addMemo(memo);
       memoStore.archiveHashes['test_archive'] = 'testhash';
       final saver = MemoStoreGoogleDriveSaver(memoStore, 'test.json');
       final jsonString = saver.serialize();
       final deserialized = jsonDecode(jsonString);
 
-      expect(deserialized['version'], 4);
+      expect(deserialized['version'], 5);
       expect(deserialized['memos'][0]['text'], 'This is a test.');
+      expect(deserialized['memos'][0]['conflicting'], 11);
       expect(deserialized['archiveHashes']['test_archive'], 'testhash');
     });
   });

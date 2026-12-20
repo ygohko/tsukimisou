@@ -101,11 +101,11 @@ void main() {
       );
     });
 
-    test('toSerializable should include archiveHashes and version 4', () {
+    test('toSerializable should include archiveHashes and version 5', () {
       final memoStore = MemoStore();
       memoStore.archiveHashes['test_archive'] = 'testhash';
       final serializable = memoStore.toSerializable();
-      expect(serializable['version'], 4);
+      expect(serializable['version'], 5);
       expect(serializable['archiveHashes'], isNotNull);
       expect(serializable['archiveHashes']['test_archive'], 'testhash');
     });
@@ -117,7 +117,7 @@ void main() {
       memoStore.addMemo(memo);
 
       final Map<String, dynamic> serializable = {
-        'version': 4,
+        'version': 5,
         'memos': [memo.toSerializable()],
         'lastMerged': 0,
         'removedMemoIds': [],

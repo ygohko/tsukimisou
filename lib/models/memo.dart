@@ -47,6 +47,9 @@ class Memo {
   /// Hash before modified.
   var beforeModifiedHash = '';
 
+  /// If conflicting this means conflict marker length, otherwise zero.
+  var conflicting = 0;
+
   var _text = '';
   var _tags = <String>[];
   var _name = '';
@@ -73,6 +76,7 @@ class Memo {
     result.revision = revision;
     result.lastMergedRevision = lastMergedRevision;
     result.beforeModifiedHash = beforeModifiedHash;
+    result.conflicting = conflicting;
     result._text = _text;
     result._tags = [..._tags];
     result._name = _name;
@@ -94,6 +98,7 @@ class Memo {
       'revision': revision,
       'lastMergedRevision': lastMergedRevision,
       'beforeModifiedHash': beforeModifiedHash,
+      'conflicting': conflicting,
     };
   }
 
