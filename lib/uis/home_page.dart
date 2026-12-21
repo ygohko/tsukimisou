@@ -255,7 +255,7 @@ class _HomePageState extends State<HomePage> {
       await common_uis.showErrorDialog(
         context,
         localizations.synchronizationWasFailed,
-        'Could not start synchronization because memo store has conflicting memos',
+        localizations.couldNotSynchronizeBecauseThereAreConflictingMemos,
         localizations.ok,
       );
 
