@@ -126,6 +126,10 @@
     "@couldNotSynchronizeWithGoogleDrive": {
         "description": "Text for synchronization error dialog."
     },
+    "couldNotSynchronizeBecauseThereAreConflictingMemos": "Could not synchronize because there are conflicting.",
+    "@couldNotSynchronizeBecauseThereAreConflictingMemos": {
+        "description": "Text for synchronization error dialog when memos are conflicting."
+    },
     "loadingArchiveMemoStoresFailed": "Loading archive memo stores failed",
     "@loadingArchiveMemoStoresFailed": {
         "description": "Title for loading archive memo store failed error dialog"

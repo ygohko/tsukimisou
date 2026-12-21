@@ -320,6 +320,17 @@ class MemoStore extends ChangeNotifier {
     return digest.toString();
   }
 
+  /// Whether this memo store is conflicting or not.
+  bool get conflicting {
+   for (final memo in memos) {
+     if (memo.conflicting > 0) {
+       return true;
+     }
+   }
+
+   return false;
+  }
+
   set onArchiveMemoStoreRequired(ArchiveMemoStoreRequiredCallback? callback) {
     _onArchiveMemoStoreRequired = callback;
   }

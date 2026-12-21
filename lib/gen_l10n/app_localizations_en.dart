@@ -107,6 +107,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not synchronize with Google Drive.';
 
   @override
+  String get couldNotSynchronizeBecauseThereAreConflictingMemos =>
+      'Could not synchronize because there are conflicting.';
+
+  @override
   String get loadingArchiveMemoStoresFailed =>
       'Loading archive memo stores failed';
 

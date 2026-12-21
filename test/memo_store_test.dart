@@ -252,5 +252,95 @@ void main() {
       expect(archiveMemoStore.memos.contains(memo), isFalse);
       expect(memoStore.archiveHashes['2023'], archiveMemoStore.hash);
     });
+
+    group('conflicting', () {
+      test('should be false when memo store is empty', () {
+        expect(MemoStore().conflicting, isFalse);
+      });
+
+      test('should be false when no memos are conflicting', () {
+        final memoStore = MemoStore();
+        memoStore.addMemo(Memo());
+        memoStore.addMemo(Memo());
+        expect(memoStore.conflicting, isFalse);
+      });
+
+      test('should be true when a memo is conflicting', () {
+        final memoStore = MemoStore();
+        final memo = Memo();
+        memo.conflicting = 7;
+        memoStore.addMemo(memo);
+        expect(memoStore.conflicting, isTrue);
+      });
+
+      test('should be true when one of memos is conflicting', () {
+        final memoStore = MemoStore();
+        memoStore.addMemo(Memo());
+        final memo = Memo();
+        memo.conflicting = 11;
+        memoStore.addMemo(memo);
+        memoStore.addMemo(Memo());
+        expect(memoStore.conflicting, isTrue);
+      });
+
+      test('should become false when conflict of memo is resolved', () {
+        final memoStore = MemoStore();
+        final memo = Memo();
+        memo.conflicting = 7;
+        memoStore.addMemo(memo);
+        expect(memoStore.conflicting, isTrue);
+        memo.conflicting = 0;
+        expect(memoStore.conflicting, isFalse);
+      });
+
+      test('should become false when conflicting memo is removed', () {
+        final memoStore = MemoStore();
+        memoStore.addMemo(Memo());
+        final memo = Memo();
+        memo.conflicting = 7;
+        memoStore.addMemo(memo);
+        memoStore.removeMemo(memo);
+        expect(memoStore.conflicting, isFalse);
+      });
+
+      test('should become false when memos are cleared', () {
+        final memoStore = MemoStore();
+        final memo = Memo();
+        memo.conflicting = 7;
+        memoStore.addMemo(memo);
+        memoStore.clearMemos();
+        expect(memoStore.conflicting, isFalse);
+      });
+
+      test('should not count conflicting memos in archives', () async {
+        final memoStore = MemoStore();
+        final memo = Memo();
+        memo.lastModified = 1672531200000; // 2023-01-01
+        memo.conflicting = 7;
+        memoStore.addMemo(memo);
+        memoStore.onArchiveMemoStoreRequired = (name) async {
+          return MemoStore();
+        };
+        final archiveMemoStore = await memoStore.archiveMemo(memo);
+        expect(memoStore.conflicting, isFalse);
+        expect(archiveMemoStore.conflicting, isTrue);
+
+        await memoStore.unarchiveMemo(memo);
+        expect(memoStore.conflicting, isTrue);
+        expect(archiveMemoStore.conflicting, isFalse);
+      });
+
+      test('should be kept in copied memo store', () {
+        final memoStore = MemoStore();
+        final memo = Memo();
+        memo.conflicting = 7;
+        memoStore.addMemo(memo);
+        final copied = memoStore.copy();
+        expect(copied.conflicting, isTrue);
+        memo.conflicting = 0;
+        expect(memoStore.conflicting, isFalse);
+        expect(copied.conflicting, isTrue);
+      });
+    });
   });
 }
