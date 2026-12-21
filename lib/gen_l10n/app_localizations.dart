@@ -270,6 +270,12 @@ abstract class AppLocalizations {
   /// **'Could not synchronize with Google Drive.'**
   String get couldNotSynchronizeWithGoogleDrive;
 
+  /// Text for synchronization error dialog when memos are conflicting.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not synchronize because there are conflicting.'**
+  String get couldNotSynchronizeBecauseThereAreConflictingMemos;
+
   /// Title for loading archive memo store failed error dialog
   ///
   /// In en, this message translates to:

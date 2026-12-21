@@ -106,6 +106,10 @@ class AppLocalizationsJa extends AppLocalizations {
       'メモストアのGoogle Driveとの同期ができませんでした。';
 
   @override
+  String get couldNotSynchronizeBecauseThereAreConflictingMemos =>
+      '衝突中のメモがあるため、Google Driveとの同期ができませんでした。';
+
+  @override
   String get loadingArchiveMemoStoresFailed => 'アーカイブ先のメモストアの読み込みが失敗しました';
 
   @override
