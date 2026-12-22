@@ -142,10 +142,6 @@
     "@retry": {
         "description": "text for retry button"
     },
-    "thisMemoHasConflicts": "This memo has conflicts.",
-    "@thisMemoHasConflicts": {
-        "description": "Text to indicate this memo has confilicts."
-    },
     "local": "Local",
     "@local": {
         "description": "Text for local markers"

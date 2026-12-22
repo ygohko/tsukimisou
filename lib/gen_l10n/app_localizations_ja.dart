@@ -120,9 +120,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get retry => 'リトライ';
 
   @override
-  String get thisMemoHasConflicts => 'このメモには衝突があります。';
-
-  @override
   String get local => 'ローカル';
 
   @override

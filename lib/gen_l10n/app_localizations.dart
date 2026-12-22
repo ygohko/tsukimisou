@@ -273,7 +273,7 @@ abstract class AppLocalizations {
   /// Text for synchronization error dialog when memos are conflicting.
   ///
   /// In en, this message translates to:
-  /// **'Could not synchronize because there are conflicting.'**
+  /// **'Could not synchronize because there are conflicting memos.'**
   String get couldNotSynchronizeBecauseThereAreConflictingMemos;
 
   /// Title for loading archive memo store failed error dialog
@@ -293,12 +293,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Retry'**
   String get retry;
-
-  /// Text to indicate this memo has confilicts.
-  ///
-  /// In en, this message translates to:
-  /// **'This memo has conflicts.'**
-  String get thisMemoHasConflicts;
 
   /// Text for local markers
   ///
