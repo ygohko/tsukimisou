@@ -30,7 +30,6 @@ class DiffGenerator {
   final String _bText;
   String? _result;
   var _markerLength = 7;
-  String _conflictWarningText = "This memo has conflicts.";
   String _localMarkerText = "Local";
   String _cloudMarkerText = "Cloud";
 
@@ -75,13 +74,13 @@ class DiffGenerator {
       }
     }
     final diffs = _patienceDiff(aLines, bLines);
-    var result = '$_conflictWarningText\n\n';
     var removesLastLf = false;
     if (!_endsWithLf(diffs.last)) {
       removesLastLf = true;
     }
 
     var lines = '';
+    var result = '';
     var inserted = false;
     var deleted = false;
     for (final diff in diffs) {
@@ -149,11 +148,6 @@ class DiffGenerator {
 
   /// Length of the conflict marker.
   int get markerLength => _markerLength;
-
-  /// Sets a conflict warning text.
-  set conflictWarningText(String text) {
-    _conflictWarningText = text;
-  }
 
   /// Sets a local marker text.
   set localMarkerText(String text) {
