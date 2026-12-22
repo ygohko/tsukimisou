@@ -126,7 +126,7 @@
     "@couldNotSynchronizeWithGoogleDrive": {
         "description": "Text for synchronization error dialog."
     },
-    "couldNotSynchronizeBecauseThereAreConflictingMemos": "Could not synchronize because there are conflicting.",
+    "couldNotSynchronizeBecauseThereAreConflictingMemos": "Could not synchronize because there are conflicting memos.",
     "@couldNotSynchronizeBecauseThereAreConflictingMemos": {
         "description": "Text for synchronization error dialog when memos are conflicting."
     },
