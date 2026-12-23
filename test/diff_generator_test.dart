@@ -30,9 +30,7 @@ world
 ''',
       );
       generator.execute();
-      const expected = '''This memo has conflicts.
-
-hello
+      const expected = '''hello
 <<<<<<< Cloud
 new
 <<<<<<<
@@ -50,9 +48,7 @@ new
 world''',
       );
       generator.execute();
-      const expected = '''This memo has conflicts.
-
-hello
+      const expected = '''hello
 <<<<<<< Cloud
 new
 <<<<<<<
@@ -71,9 +67,7 @@ world
 ''',
       );
       generator.execute();
-      const expected = '''This memo has conflicts.
-
-hello
+      const expected = '''hello
 >>>>>>> Local
 new
 >>>>>>>
@@ -94,9 +88,7 @@ world
 ''',
       );
       generator.execute();
-      const expected = '''This memo has conflicts.
-
-hello
+      const expected = '''hello
 <<<<<<< Cloud
 new
 <<<<<<<
@@ -121,9 +113,7 @@ fourth
 ''',
       );
       generator.execute();
-      const expected = '''This memo has conflicts.
-
-first
+      const expected = '''first
 <<<<<<< Cloud
 -second-
 <<<<<<<
@@ -147,9 +137,7 @@ new
 world''',
       );
       generator.execute();
-      const expected = '''This memo has conflicts.
-
-hello
+      const expected = '''hello
 <<<<<<< Cloud
 new
 <<<<<<<
@@ -173,9 +161,7 @@ world
 ''',
         );
         generator.execute();
-        const expected = '''This memo has conflicts.
-
-hello
+        const expected = '''hello
 <<<<<<
 >>>>>>
 <<<<<<< Cloud
@@ -197,9 +183,7 @@ world
 ''',
         );
         generator.execute();
-        const expected = '''This memo has conflicts.
-
-hello
+        const expected = '''hello
 >>>>>>>>>>> Local
 <<<<<<<
 >>>>>>>>>>>
@@ -219,9 +203,7 @@ world
 ''',
         );
         generator.execute();
-        const expected = '''This memo has conflicts.
-
-hello
+        const expected = '''hello
 <<<<<<<<<<< Cloud
 >>>>>>>
 <<<<<<<<<<<
@@ -243,9 +225,7 @@ world
 ''',
         );
         generator.execute();
-        const expected = '''This memo has conflicts.
-
-hello
+        const expected = '''hello
 <<<<<<<
 <<<<<<<<<<< Cloud
 new
@@ -269,9 +249,7 @@ world
 ''',
         );
         generator.execute();
-        const expected = '''This memo has conflicts.
-
-hello
+        const expected = '''hello
 foo<<<<<<<bar
 <<<<<<<<<<< Cloud
 new
@@ -294,9 +272,7 @@ world
 ''',
         );
         generator.execute();
-        const expected = '''This memo has conflicts.
-
-hello
+        const expected = '''hello
 <<<<<<<<<<<
 <<<<<<<<<<<<<<< Cloud
 new
@@ -317,9 +293,7 @@ new
 world''',
         );
         generator.execute();
-        const expected = '''This memo has conflicts.
-
-hello
+        const expected = '''hello
 >>>>>>>
 <<<<<<<<<<< Cloud
 new
@@ -355,9 +329,7 @@ new
 
         final second = DiffGenerator(conflicted, '${conflicted}added\n');
         second.execute();
-        final expected = '''This memo has conflicts.
-
-$conflicted<<<<<<<<<<< Cloud
+        final expected = '''$conflicted<<<<<<<<<<< Cloud
 added
 <<<<<<<<<<<
 ''';
