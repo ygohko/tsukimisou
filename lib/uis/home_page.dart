@@ -466,7 +466,6 @@ class _HomePageState extends State<HomePage> {
       fromMemoStore,
       missingArchivesIgnored: missingArchivesIgnored,
     );
-    merger.conflictWarningText = localizations.thisMemoHasConflicts;
     merger.localMarkerText = localizations.local;
     merger.cloudMarkerText = localizations.cloud;
     await merger.execute();

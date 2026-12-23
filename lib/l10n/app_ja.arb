@@ -32,7 +32,6 @@
     "loadingArchiveMemoStoresFailed": "アーカイブ先のメモストアの読み込みが失敗しました",
     "couldNotLoadArchiveMemoStores": "アーカイブ先のメモストアを読み込みできませんでした。失われたメモストアを無視してリトライしますか?",
     "retry": "リトライ",
-    "thisMemoHasConflicts": "このメモには衝突があります。",
     "local": "ローカル",
     "cloud": "クラウド",
     "loadingWasFailed": "読み込みに失敗しました",

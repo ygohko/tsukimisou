@@ -33,7 +33,6 @@ class MemoStoreMerger {
   /// Memo store that memos are merged from.
   final MemoStore fromMemoStore;
 
-  var _conflictWarningText = "This memo has conflicts.";
   var _localMarkerText = "Local";
   var _cloudMarkerText = "Cloud";
   final _updatedArchiveNames = <String>[];
@@ -76,7 +75,6 @@ class MemoStoreMerger {
           case _Operation.merge:
             if (memo.text != fromMemo.text) {
               final generator = DiffGenerator(memo.text, fromMemo.text);
-              generator.conflictWarningText = _conflictWarningText;
               generator.localMarkerText = _localMarkerText;
               generator.cloudMarkerText = _cloudMarkerText;
               generator.execute();
@@ -199,7 +197,6 @@ class MemoStoreMerger {
         fromArchive,
         missingArchivesIgnored: true,
       );
-      merger.conflictWarningText = _conflictWarningText;
       merger.localMarkerText = _localMarkerText;
       merger.cloudMarkerText = _cloudMarkerText;
       await merger.execute();
@@ -211,11 +208,6 @@ class MemoStoreMerger {
     }
 
     toMemoStore.markAsChanged();
-  }
-
-  /// Conflict warning text.
-  set conflictWarningText(String text) {
-    _conflictWarningText = text;
   }
 
   /// Local marker text.

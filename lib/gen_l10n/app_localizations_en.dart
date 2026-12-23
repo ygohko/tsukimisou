@@ -108,7 +108,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get couldNotSynchronizeBecauseThereAreConflictingMemos =>
-      'Could not synchronize because there are conflicting.';
+      'Could not synchronize because there are conflicting memos.';
 
   @override
   String get loadingArchiveMemoStoresFailed =>
@@ -120,9 +120,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get retry => 'Retry';
-
-  @override
-  String get thisMemoHasConflicts => 'This memo has conflicts.';
 
   @override
   String get local => 'Local';
