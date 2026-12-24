@@ -452,6 +452,21 @@ class _ViewingPageState extends State<ViewingPage>
 
   Future<void> _archive() async {
     final localizations = AppLocalizations.of(context)!;
+
+    if (_memo.conflicting) {
+        await common_uis.showErrorDialog(
+          context,
+          'Could no archive',
+          localizations.couldNotSaveMemoStoreToLocalStorage,
+          localizations.ok,
+          exception: exception,
+          stackTrace: stackTrace,
+        );
+      }
+
+      return;
+    }
+    
     final memoStore = Provider.of<MemoStore>(context, listen: false);
     late final MemoStore archiveMemoStore;
     try {
