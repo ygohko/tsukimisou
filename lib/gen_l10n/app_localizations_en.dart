@@ -215,7 +215,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get edit => 'Edit';
 
   @override
-  String get sharedFromTsukimisou => 'Shared from Tukimisou';
+  String get sharedFromTsukimisou => 'Shared from Tsukimisou';
 
   @override
   String get memoArchived => 'Memo archived.';

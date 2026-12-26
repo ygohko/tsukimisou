@@ -259,7 +259,7 @@
     "@edit": {
         "description": "Tooltip for Edit button"
     },
-    "sharedFromTsukimisou": "Shared from Tukimisou",
+    "sharedFromTsukimisou": "Shared from Tsukimisou",
     "@sharedFromTsukimisou": {
         "description": "Subject when sharing a memo"
     },

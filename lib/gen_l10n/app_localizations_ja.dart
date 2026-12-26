@@ -213,7 +213,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get edit => '編集';
 
   @override
-  String get sharedFromTsukimisou => 'Tukimisouからの共有';
+  String get sharedFromTsukimisou => 'Tsukimisouからの共有';
 
   @override
   String get memoArchived => 'メモをアーカイブしました。';
