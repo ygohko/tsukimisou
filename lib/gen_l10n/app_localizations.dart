@@ -459,7 +459,7 @@ abstract class AppLocalizations {
   /// Subject when sharing a memo
   ///
   /// In en, this message translates to:
-  /// **'Shared from Tukimisou'**
+  /// **'Shared from Tsukimisou'**
   String get sharedFromTsukimisou;
 
   /// Snack bar text when memo is archived.
