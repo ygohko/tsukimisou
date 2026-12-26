@@ -132,14 +132,14 @@ class MarkdownParser {
       _parseBlockQuote,
       _parseStrikethrough,
       _parseCodeSpan,
-      _parseChechboxChecked,
-      _parseChechboxUnchecked,
+      _parseCheckboxChecked,
+      _parseCheckboxUnchecked,
       _parseLinkTextStarted,
       _parseLinkTargetStarted,
       _parseLinkTargetEnded,
       _parseAutolinkStarted,
       _parseAutolinkEnded,
-      _parseThemeticBreak,
+      _parseThematicBreak,
       _parseEmptyLine,
     ];
     final processedLines = <_ProcessedLine>[];
@@ -506,7 +506,7 @@ class MarkdownParser {
     return (line, false);
   }
 
-  (String, bool) _parseChechboxChecked(String line, bool head) {
+  (String, bool) _parseCheckboxChecked(String line, bool head) {
     if (_processedLine.spans.isNotEmpty) {
       return (line, false);
     }
@@ -529,7 +529,7 @@ class MarkdownParser {
     return (line, false);
   }
 
-  (String, bool) _parseChechboxUnchecked(String line, bool head) {
+  (String, bool) _parseCheckboxUnchecked(String line, bool head) {
     if (_processedLine.spans.isNotEmpty) {
       return (line, false);
     }
@@ -740,7 +740,7 @@ class MarkdownParser {
     return (line, false);
   }
 
-  (String, bool) _parseThemeticBreak(String line, bool head) {
+  (String, bool) _parseThematicBreak(String line, bool head) {
     if (!head) {
       return (line, false);
     }
