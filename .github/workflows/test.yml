@@ -6,7 +6,7 @@ on:
     types: [opened, synchronize]
   push:
     branches:
-      - master
+      - trunk
 
 env:
   FLUTTER_VERSION: '3.47.0'
