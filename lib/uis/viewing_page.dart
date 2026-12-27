@@ -462,7 +462,7 @@ class _ViewingPageState extends State<ViewingPage>
 
       return;
     }
-    
+
     final memoStore = Provider.of<MemoStore>(context, listen: false);
     late final MemoStore archiveMemoStore;
     try {
