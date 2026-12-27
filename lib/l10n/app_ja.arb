@@ -49,7 +49,7 @@
     "unarchivingWasFailed": "アーカイブ解除に失敗しました",
     "couldNotUnarchiveMemo": "メモのアーカイブ解除ができませんでした。",
     "couldNotArchiveConflictingMemo": "衝突中のメモはアーカイブできません",
-    "couldNotArchiveThisMemoBecauseOfConflicting": "衝突中のメモをアーカイブできませんでした。",
+    "couldNotArchiveThisMemoBecauseItIsConflicting": "衝突中のメモをアーカイブすることはできません。",
     "boundTags": "タグ: {tags}",
     "name": "名前: {name}",
     "viewingMode": "表示モード: {viewingMode}",

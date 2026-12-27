@@ -177,8 +177,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get couldNotArchiveConflictingMemo => '衝突中のメモはアーカイブできません';
 
   @override
-  String get couldNotArchiveThisMemoBecauseOfConflicting =>
-      '衝突中のメモをアーカイブできませんでした。';
+  String get couldNotArchiveThisMemoBecauseItIsConflicting =>
+      '衝突中のメモをアーカイブすることはできません。';
 
   @override
   String boundTags(Object tags) {

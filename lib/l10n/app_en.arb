@@ -210,8 +210,8 @@
     "@couldNotArchiveConflictingMemo": {
         "description": "Title for archiving failed because of conflicting error dialog."
     },
-    "couldNotArchiveThisMemoBecauseOfConflicting": "Could not archive this memo because of conflicting.",
-    "@couldNotArchiveThisMemoBecauseOfConflicting": {
+    "couldNotArchiveThisMemoBecauseItIsConflicting": "Could not archive this memo because it is conflicting.",
+    "@couldNotArchiveThisMemoBecauseItIsConflicting": {
         "description": "Text for archiving failed because of conflicting error dialog."
     },
     "boundTags": "Tags: {tags}",

@@ -180,8 +180,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not archive conflicting memo';
 
   @override
-  String get couldNotArchiveThisMemoBecauseOfConflicting =>
-      'Could not archive this memo because of conflicting.';
+  String get couldNotArchiveThisMemoBecauseItIsConflicting =>
+      'Could not archive this memo because it is conflicting.';
 
   @override
   String boundTags(Object tags) {

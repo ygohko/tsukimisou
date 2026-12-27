@@ -456,7 +456,7 @@ class _ViewingPageState extends State<ViewingPage>
       await common_uis.showErrorDialog(
         context,
         localizations.couldNotArchiveConflictingMemo,
-        localizations.couldNotArchiveThisMemoBecauseOfConflicting,
+        localizations.couldNotArchiveThisMemoBecauseItIsConflicting,
         localizations.ok,
       );
 
