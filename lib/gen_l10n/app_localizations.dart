@@ -390,6 +390,18 @@ abstract class AppLocalizations {
   /// **'Could not unarchive memo.'**
   String get couldNotUnarchiveMemo;
 
+  /// Title for archiving failed because of conflicting error dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not archive conflicting memo'**
+  String get couldNotArchiveConflictingMemo;
+
+  /// Text for archiving failed because of conflicting error dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not archive this memo because it is conflicting.'**
+  String get couldNotArchiveThisMemoBecauseItIsConflicting;
+
   /// Text for tags list tile
   ///
   /// In en, this message translates to:

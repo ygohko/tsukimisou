@@ -174,6 +174,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get couldNotUnarchiveMemo => 'メモのアーカイブ解除ができませんでした。';
 
   @override
+  String get couldNotArchiveConflictingMemo => '衝突中のメモはアーカイブできません';
+
+  @override
+  String get couldNotArchiveThisMemoBecauseItIsConflicting =>
+      '衝突中のメモをアーカイブすることはできません。';
+
+  @override
   String boundTags(Object tags) {
     return 'タグ: $tags';
   }

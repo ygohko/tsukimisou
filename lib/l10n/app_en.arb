@@ -206,6 +206,14 @@
     "@couldNotUnarchiveMemo": {
         "description": "Text for unarchiving failed error dialog."
     },
+    "couldNotArchiveConflictingMemo": "Could not archive conflicting memo",
+    "@couldNotArchiveConflictingMemo": {
+        "description": "Title for archiving failed because of conflicting error dialog."
+    },
+    "couldNotArchiveThisMemoBecauseItIsConflicting": "Could not archive this memo because it is conflicting.",
+    "@couldNotArchiveThisMemoBecauseItIsConflicting": {
+        "description": "Text for archiving failed because of conflicting error dialog."
+    },
     "boundTags": "Tags: {tags}",
     "@boundTags": {
         "description": "Text for tags list tile",
