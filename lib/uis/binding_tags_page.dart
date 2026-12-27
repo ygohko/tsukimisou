@@ -37,6 +37,7 @@ class BindingTagsPage extends StatefulWidget {
   final List<String> additionalTags;
   final Map<String, double> tagScores;
   final bool updatesLastModified;
+  final bool fullScreen;
 
   /// Creates a binding tags page.
   const BindingTagsPage({
@@ -45,6 +46,7 @@ class BindingTagsPage extends StatefulWidget {
     required this.additionalTags,
     required this.tagScores,
     this.updatesLastModified = true,
+    this.fullScreen = true,
   });
 
   @override
@@ -83,7 +85,10 @@ class _BindingTagsPageState extends State<BindingTagsPage> {
     final listCount = _candidateTags.length + 1;
     final itemCount = listCount * 2;
     final size = MediaQuery.sizeOf(context);
-    final fullScreen = !hasLargeScreen(context);
+    var fullScreen = widget.fullScreen;
+    if (!hasLargeScreen(context)) {
+      fullScreen = true;
+    }
     final width = fullScreen ? size.width : MemoDialogsSize.width;
     final height = fullScreen ? size.height : MemoDialogsSize.height;
     return PopScope(
