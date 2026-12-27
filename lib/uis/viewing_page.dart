@@ -610,6 +610,7 @@ class _ViewingPageState extends State<ViewingPage>
               additionalTags: memoStore.tags,
               tagScores: tagScores,
               updatesLastModified: updatesLastModified,
+              fullScreen: _fullScreen,
             ),
           ),
         );
