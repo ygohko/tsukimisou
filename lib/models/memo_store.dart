@@ -323,7 +323,7 @@ class MemoStore extends ChangeNotifier {
   /// Whether this memo store is conflicting or not.
   bool get conflicting {
    for (final memo in memos) {
-     if (memo.conflicting > 0) {
+     if (memo.conflicting != 0) {
        return true;
      }
    }
