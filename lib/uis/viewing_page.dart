@@ -455,8 +455,8 @@ class _ViewingPageState extends State<ViewingPage>
     if (_memo.conflicting != 0) {
       await common_uis.showErrorDialog(
         context,
-        'Could not archive conflicting memo',
-        'Could not archive this memo because of conflicting.',
+        localizations.couldNotArchiveConflictingMemo,
+        localizations.couldNotArchiveThisMemoBecauseOfConflicting,
         localizations.ok,
       );
 
