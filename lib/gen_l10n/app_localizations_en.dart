@@ -176,6 +176,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get couldNotUnarchiveMemo => 'Could not unarchive memo.';
 
   @override
+  String get couldNotArchiveConflictingMemo =>
+      'Could not archive conflicting memo';
+
+  @override
+  String get couldNotArchiveThisMemoBecauseOfConflicting =>
+      'Could not archive this memo because of conflicting.';
+
+  @override
   String boundTags(Object tags) {
     return 'Tags: $tags';
   }

@@ -48,6 +48,8 @@
     "cloudNotLoadArchiveMemoStoreFromLocalStorage": "アーカイブのメモストアのローカルストレージからの読み込みができませんでした。",
     "unarchivingWasFailed": "アーカイブ解除に失敗しました",
     "couldNotUnarchiveMemo": "メモのアーカイブ解除ができませんでした。",
+    "couldNotArchiveConflictingMemo": "衝突中のメモはアーカイブできません",
+    "couldNotArchiveThisMemoBecauseOfConflicting": "衝突中のメモをアーカイブできませんでした。",
     "boundTags": "タグ: {tags}",
     "name": "名前: {name}",
     "viewingMode": "表示モード: {viewingMode}",
