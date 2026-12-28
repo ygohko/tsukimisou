@@ -36,131 +36,68 @@ class MemoStoreLoader {
   void deserialize(String serialized) {
     final decoded = jsonDecode(serialized);
     final version = decoded['version'];
-    if (version <= 2) {
-      _deserializeV1V2(decoded, version);
-    } else if (version == 3) {
-      _deserializeV3(decoded);
-    } else if (version == 4) {
-      _deserializeV4(decoded);
-    } else if (version == 5) {
-      _deserializeV5(decoded);
-    } else {
+    if (version > 5) {
       throw FileNotCompatibleException('File not compatible.');
+    }
+
+    _memoStore.clearMemos();
+    _memoStore.lastMerged = decoded['lastMerged'];
+    _memoStore.removedMemoIds = _deserializeStringList(
+      decoded['removedMemoIds'],
+    );
+    for (final deserializedMemo in decoded['memos']) {
+      _memoStore.addMemo(_deserializeMemo(deserializedMemo, version));
+    }
+
+    if (version >= 4) {
+      _memoStore.archiveHashes = _deserializeArchiveHashes(
+        decoded['archiveHashes'],
+      );
+    } else {
+      _memoStore.archiveHashes.clear();
     }
   }
 
-  void _deserializeV1V2(Map decoded, int version) {
-    _memoStore.clearMemos();
-    _memoStore.archiveHashes.clear();
-    _memoStore.lastMerged = decoded['lastMerged'];
-    final deserializedIds = decoded['removedMemoIds'];
-    final removedMemoIds = <String>[];
-    for (var removedMemoId in deserializedIds) {
-      if (removedMemoId is String) {
-        removedMemoIds.add(removedMemoId);
-      }
-    }
-    _memoStore.removedMemoIds = removedMemoIds;
-    final deserializedMemos = decoded['memos'];
-    for (var deserializedMemo in deserializedMemos) {
-      final memo = Memo();
-      memo.id = deserializedMemo['id'];
-      memo.text = deserializedMemo['text'];
-      final deserializedTags = deserializedMemo['tags'];
-      final tags = <String>[];
-      for (var tag in deserializedTags) {
-        if (tag is String) {
-          tags.add(tag);
-        }
-      }
-      memo.setTags(tags);
+  Memo _deserializeMemo(Map deserializedMemo, int version) {
+    final memo = Memo();
+    memo.id = deserializedMemo['id'];
+    memo.text = deserializedMemo['text'];
+    memo.setTags(_deserializeStringList(deserializedMemo['tags']));
+    if (version >= 3) {
+      memo.name = deserializedMemo['name'];
+      memo.viewingMode = deserializedMemo['viewingMode'];
+    } else {
       final lastModified = DateTime.fromMillisecondsSinceEpoch(
         memo.lastModified,
       );
       memo.name = lastModified.toDetailedString();
       memo.viewingMode = 'Plain';
-      memo.lastModified = deserializedMemo['lastModified'];
-      memo.revision = deserializedMemo['revision'];
-      memo.lastMergedRevision = deserializedMemo['lastMergedRevision'];
-      if (version > 1) {
-        memo.beforeModifiedHash = deserializedMemo['beforeModifiedHash'];
-      }
-      memo.conflicting = 0;
-      _memoStore.addMemo(memo);
     }
+    memo.lastModified = deserializedMemo['lastModified'];
+    memo.revision = deserializedMemo['revision'];
+    memo.lastMergedRevision = deserializedMemo['lastMergedRevision'];
+    if (version >= 2) {
+      memo.beforeModifiedHash = deserializedMemo['beforeModifiedHash'];
+    }
+    memo.conflicting = version >= 5 ? deserializedMemo['conflicting'] : 0;
+
+    return memo;
   }
 
-  void _deserializeV3(Map decoded) {
-    _memoStore.clearMemos();
-    _memoStore.archiveHashes.clear();
-    _memoStore.lastMerged = decoded['lastMerged'];
-    final deserializedIds = decoded['removedMemoIds'];
-    final removedMemoIds = <String>[];
-    for (var removedMemoId in deserializedIds) {
-      if (removedMemoId is String) {
-        removedMemoIds.add(removedMemoId);
+  List<String> _deserializeStringList(Iterable values) {
+    final result = <String>[];
+    for (final value in values) {
+      if (value is String) {
+        result.add(value);
       }
     }
-    _memoStore.removedMemoIds = removedMemoIds;
-    final deserializedMemos = decoded['memos'];
-    for (var deserializedMemo in deserializedMemos) {
-      final memo = Memo();
-      memo.id = deserializedMemo['id'];
-      memo.text = deserializedMemo['text'];
-      final deserializedTags = deserializedMemo['tags'];
-      final tags = <String>[];
-      for (var tag in deserializedTags) {
-        if (tag is String) {
-          tags.add(tag);
-        }
-      }
-      memo.setTags(tags);
-      memo.name = deserializedMemo['name'];
-      memo.viewingMode = deserializedMemo['viewingMode'];
-      memo.lastModified = deserializedMemo['lastModified'];
-      memo.revision = deserializedMemo['revision'];
-      memo.lastMergedRevision = deserializedMemo['lastMergedRevision'];
-      memo.beforeModifiedHash = deserializedMemo['beforeModifiedHash'];
-      memo.conflicting = 0;
-      _memoStore.addMemo(memo);
-    }
+
+    return result;
   }
 
-  void _deserializeV4(Map decoded) {
-    _memoStore.clearMemos();
-    _memoStore.lastMerged = decoded['lastMerged'];
-    final deserializedIds = decoded['removedMemoIds'];
-    final removedMemoIds = <String>[];
-    for (var removedMemoId in deserializedIds) {
-      if (removedMemoId is String) {
-        removedMemoIds.add(removedMemoId);
-      }
-    }
-    _memoStore.removedMemoIds = removedMemoIds;
-    final deserializedMemos = decoded['memos'];
-    for (var deserializedMemo in deserializedMemos) {
-      final memo = Memo();
-      memo.id = deserializedMemo['id'];
-      memo.text = deserializedMemo['text'];
-      final deserializedTags = deserializedMemo['tags'];
-      final tags = <String>[];
-      for (var tag in deserializedTags) {
-        if (tag is String) {
-          tags.add(tag);
-        }
-      }
-      memo.setTags(tags);
-      memo.name = deserializedMemo['name'];
-      memo.viewingMode = deserializedMemo['viewingMode'];
-      memo.lastModified = deserializedMemo['lastModified'];
-      memo.revision = deserializedMemo['revision'];
-      memo.lastMergedRevision = deserializedMemo['lastMergedRevision'];
-      memo.beforeModifiedHash = deserializedMemo['beforeModifiedHash'];
-      memo.conflicting = 0;
-      _memoStore.addMemo(memo);
-    }
-
-    final deserializedArchiveHashes = decoded['archiveHashes'];
+  Map<String, String> _deserializeArchiveHashes(
+    Map? deserializedArchiveHashes,
+  ) {
     final archiveHashes = <String, String>{};
     if (deserializedArchiveHashes != null) {
       deserializedArchiveHashes.forEach((key, value) {
@@ -169,53 +106,8 @@ class MemoStoreLoader {
         }
       });
     }
-    _memoStore.archiveHashes = archiveHashes;
-  }
 
-  void _deserializeV5(Map decoded) {
-    _memoStore.clearMemos();
-    _memoStore.lastMerged = decoded['lastMerged'];
-    final deserializedIds = decoded['removedMemoIds'];
-    final removedMemoIds = <String>[];
-    for (var removedMemoId in deserializedIds) {
-      if (removedMemoId is String) {
-        removedMemoIds.add(removedMemoId);
-      }
-    }
-    _memoStore.removedMemoIds = removedMemoIds;
-    final deserializedMemos = decoded['memos'];
-    for (var deserializedMemo in deserializedMemos) {
-      final memo = Memo();
-      memo.id = deserializedMemo['id'];
-      memo.text = deserializedMemo['text'];
-      final deserializedTags = deserializedMemo['tags'];
-      final tags = <String>[];
-      for (var tag in deserializedTags) {
-        if (tag is String) {
-          tags.add(tag);
-        }
-      }
-      memo.setTags(tags);
-      memo.name = deserializedMemo['name'];
-      memo.viewingMode = deserializedMemo['viewingMode'];
-      memo.lastModified = deserializedMemo['lastModified'];
-      memo.revision = deserializedMemo['revision'];
-      memo.lastMergedRevision = deserializedMemo['lastMergedRevision'];
-      memo.beforeModifiedHash = deserializedMemo['beforeModifiedHash'];
-      memo.conflicting = deserializedMemo['conflicting'];
-      _memoStore.addMemo(memo);
-    }
-
-    final deserializedArchiveHashes = decoded['archiveHashes'];
-    final archiveHashes = <String, String>{};
-    if (deserializedArchiveHashes != null) {
-      deserializedArchiveHashes.forEach((key, value) {
-        if (key is String && value is String) {
-          archiveHashes[key] = value;
-        }
-      });
-    }
-    _memoStore.archiveHashes = archiveHashes;
+    return archiveHashes;
   }
 }
 
