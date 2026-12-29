@@ -65,6 +65,7 @@ class MemoStoreMerger {
 
           case _Operation.overwrite:
             memo.text = fromMemo.text;
+            memo.conflicting = fromMemo.conflicting;
             memo.setTags([...fromMemo.tags]);
             memo.name = fromMemo.name;
             memo.viewingMode = fromMemo.viewingMode;
