@@ -653,8 +653,8 @@ Future<ViewingPageResult?> viewMemo(BuildContext context, Memo memo) async {
     },
     barrierDismissible: false,
     transitionBuilder: DialogTransitionBuilders.primary,
-    curve: Curves.fastOutSlowIn,
-    duration: const Duration(milliseconds: 500),
+    curve: Curves.easeOutCubic,
+    duration: const Duration(milliseconds: 400),
   );
 
   return result;
