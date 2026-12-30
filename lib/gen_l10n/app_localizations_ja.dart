@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -19,7 +20,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String showingMemos(
-      Object shownMemosCount, Object memosCount, Object tagsCount) {
+    Object shownMemosCount,
+    Object memosCount,
+    Object tagsCount,
+  ) {
     return '$shownMemosCount件のメモを表示中\n全$memosCount件のメモと全$tagsCount個のタグ';
   }
 
