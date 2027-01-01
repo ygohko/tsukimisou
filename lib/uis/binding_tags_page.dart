@@ -235,7 +235,7 @@ class _BindingTagsPageState extends State<BindingTagsPage> {
       'MemoStore.json',
     );
     try {
-      memoStoreSaver.execute();
+      await memoStoreSaver.execute();
     } on IOException {
       if (mounted) {
         // Save error

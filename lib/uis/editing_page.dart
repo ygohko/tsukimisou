@@ -162,7 +162,7 @@ class _EditingPageState extends State<EditingPage> {
       'MemoStore.json',
     );
     try {
-      memoStoreSaver.execute();
+      await memoStoreSaver.execute();
     } on IOException {
       if (mounted) {
         // Save error

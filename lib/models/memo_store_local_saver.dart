@@ -63,7 +63,7 @@ class MemoStoreLocalSaver extends MemoStoreSaver {
         await getApplicationDocumentsDirectory();
     var path = applicationDocumentsDirectory.path;
     path = '$path${Platform.pathSeparator}Tsukimisou';
-    Directory(path).create();
+    await Directory(path).create();
     path = path + Platform.pathSeparator + fileName;
 
     return MemoStoreLocalSaver(memoStore, path);
@@ -99,7 +99,7 @@ class MemoStoreMockLocalSaver extends MemoStoreSaver
         await getApplicationDocumentsDirectory();
     var path = applicationDocumentsDirectory.path;
     path = '$path${Platform.pathSeparator}Tsukimisou';
-    Directory(path).create();
+    await Directory(path).create();
     path = path + Platform.pathSeparator + fileName;
 
     return MemoStoreMockLocalSaver(memoStore, path);

@@ -431,7 +431,7 @@ class _ViewingPageState extends State<ViewingPage>
       'MemoStore.json',
     );
     try {
-      memoStoreSaver.execute();
+      await memoStoreSaver.execute();
     } on Exception catch (exception, stackTrace) {
       if (mounted) {
         // Save error
@@ -503,8 +503,8 @@ class _ViewingPageState extends State<ViewingPage>
       'Archive-$archiveName.json',
     );
     try {
-      saver.execute();
-      archiveSaver.execute();
+      await saver.execute();
+      await archiveSaver.execute();
     } on Exception catch (exception, stackTrace) {
       if (mounted) {
         // Save error
@@ -560,8 +560,8 @@ class _ViewingPageState extends State<ViewingPage>
       'Archive-$archiveName.json',
     );
     try {
-      saver.execute();
-      archiveSaver.execute();
+      await saver.execute();
+      await archiveSaver.execute();
     } on Exception catch (exception, stackTrace) {
       if (mounted) {
         // Save error
@@ -793,7 +793,7 @@ class _ViewingPageState extends State<ViewingPage>
       'MemoStore.json',
     );
     try {
-      memoStoreSaver.execute();
+      await memoStoreSaver.execute();
     } on Exception catch (exception, stackTrace) {
       if (mounted) {
         // Save error

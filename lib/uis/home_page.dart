@@ -488,7 +488,7 @@ class _HomePageState extends State<HomePage> {
       'MemoStore.json',
     );
     try {
-      localSaver.execute();
+      await localSaver.execute();
     } on Exception catch (exception, stackTrace) {
       // Saving failed.
       messenger.hideCurrentMaterialBanner();
@@ -503,6 +503,7 @@ class _HomePageState extends State<HomePage> {
           stackTrace: stackTrace,
         );
       }
+
       return false;
     }
 
