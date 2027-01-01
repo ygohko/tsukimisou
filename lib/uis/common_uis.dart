@@ -456,7 +456,7 @@ Future<void> showErrorDialog(
         CupertinoDialogAction(
           onPressed: () {
             final text =
-                '## Exception\n\n$exception\n\n## Stack trace\n\n$stackTrace';
+                '## exception\n\n$exception\n\n## stackTrace\n\n$stackTrace';
             Clipboard.setData(ClipboardData(text: text));
           },
           child: Text(localizations.copyException),
