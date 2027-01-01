@@ -132,7 +132,7 @@ void main() {
     );
 
     test(
-        'MemoStoreMerger should make conficted memos if both memos in fromMemoStore and toMemoStore are modified.',
+        'MemoStoreMerger should make conflicted memos if both memos in fromMemoStore and toMemoStore are modified.',
         () async {
       final toMemoStore = MemoStore();
       final toMemo = Memo();
@@ -153,7 +153,7 @@ void main() {
     });
 
     test(
-        'MemoStoreMerger should not make conficted memos if both memos in fromMemoStore and toMemoStore are modified but these texts are same.',
+        'MemoStoreMerger should not make conflicted memos if both memos in fromMemoStore and toMemoStore are modified but these texts are same.',
         () async {
       final toMemoStore = MemoStore();
       final fromMemoStore = MemoStore();

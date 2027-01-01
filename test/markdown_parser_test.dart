@@ -772,7 +772,7 @@ void main() {
       expect(aSpan.toPlainText(), 'Hello, World!');
     });
 
-    testWidgets('MarkdownParser should create widgets for large healines.', (
+    testWidgets('MarkdownParser should create widgets for large headlines.', (
       WidgetTester tester,
     ) async {
       await init(tester);

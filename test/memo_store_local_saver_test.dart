@@ -35,7 +35,7 @@ void main() {
       await file.delete();
     });
 
-    // Temporally inactivate this for now.
+    // Temporarily inactivate this for now.
     /// TODO: Investigate why this test fails.
     /*
     test('MemoStoreLocalSaver.fromFile() should return memo store saver.',

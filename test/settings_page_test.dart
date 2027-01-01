@@ -31,7 +31,7 @@ void main() {
       Settings.sharedPreferencesCreatorHook = null;
     });
 
-    testWidgets('SettinsPage should have specified widgets.', (
+    testWidgets('SettingsPage should have specified widgets.', (
       WidgetTester tester,
     ) async {
       await init(tester);
