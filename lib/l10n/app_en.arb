@@ -194,8 +194,8 @@
     "@archiveNotFound": {
         "description": "Title for archive not found error dialog."
     },
-    "cloudNotLoadArchiveMemoStoreFromLocalStorage": "Could not load archive memo store from local storage.",
-    "@cloudNotLoadArchiveMemoStoreFromLocalStorage": {
+    "couldNotLoadArchiveMemoStoreFromLocalStorage": "Could not load archive memo store from local storage.",
+    "@couldNotLoadArchiveMemoStoreFromLocalStorage": {
         "description": "Text for archive not found error dialog."
     },
     "unarchivingWasFailed": "Unarchiving was failed",

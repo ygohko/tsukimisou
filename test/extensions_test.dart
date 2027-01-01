@@ -27,7 +27,7 @@ void main() {
     });
   });
 
-  group('AbstructProviding', () {
+  group('AbstractProviding', () {
     test('Platform should return whether platform is desktop or not.', () {
       final platform = NativePlatform.current!;
       expect(platform.isDesktop, true);

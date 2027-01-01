@@ -170,7 +170,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get archiveNotFound => 'Archive not found';
 
   @override
-  String get cloudNotLoadArchiveMemoStoreFromLocalStorage =>
+  String get couldNotLoadArchiveMemoStoreFromLocalStorage =>
       'Could not load archive memo store from local storage.';
 
   @override

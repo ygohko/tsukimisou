@@ -97,7 +97,7 @@ class TsukimisouTextStyles {
     return style;
   }
 
-  /// Text style for memo text on vieweing page.
+  /// Text style for memo text on viewing page.
   static TextStyle viewingPageMemoText(BuildContext context) {
     var style = Theme.of(context).textTheme.bodyMedium;
     style ??= const TextStyle();
@@ -106,7 +106,7 @@ class TsukimisouTextStyles {
     return style;
   }
 
-  /// Text style for memo attributes on vieweing page.
+  /// Text style for memo attributes on viewing page.
   static TextStyle viewingPageMemoAttribute(BuildContext context) {
     var style = Theme.of(context).textTheme.titleMedium;
     style ??= const TextStyle();
@@ -115,7 +115,7 @@ class TsukimisouTextStyles {
     return style;
   }
 
-  /// Text style for code spans on vieweing page.
+  /// Text style for code spans on viewing page.
   static TextStyle viewingPageCodeSpan(BuildContext context) {
     var style = Theme.of(context).textTheme.bodyMedium;
     style ??= const TextStyle();
@@ -128,7 +128,7 @@ class TsukimisouTextStyles {
     return style;
   }
 
-  /// Text style for code blocks on vieweing page.
+  /// Text style for code blocks on viewing page.
   static TextStyle viewingPageCodeBlock(BuildContext context) {
     var style = Theme.of(context).textTheme.bodyMedium;
     style ??= const TextStyle();
@@ -147,7 +147,7 @@ class TsukimisouTextStyles {
     return style;
   }
 
-  /// Text style for indicator shown when there are no mems.
+  /// Text style for indicator shown when there are no memos.
   static TextStyle noMemosIndicator(BuildContext context) {
     var style = Theme.of(context).textTheme.titleLarge;
     style ??= const TextStyle();
@@ -451,12 +451,12 @@ Future<void> showErrorDialog(
     );
   } else {
     final actions = <Widget>[];
-    if (appFlavor == 'development') {
+    if (isDevelopmentFlavor()) {
       actions.add(
         CupertinoDialogAction(
           onPressed: () {
             final text =
-                '## Exception\n\n$exception\n\n## Stack trace\n\n$stackTrace';
+                '## exception\n\n$exception\n\n## stackTrace\n\n$stackTrace';
             Clipboard.setData(ClipboardData(text: text));
           },
           child: Text(localizations.copyException),
@@ -527,7 +527,7 @@ Future<ArchiveNotFoundDialogResult> showArchiveNotFoundDialog(
       return AlertDialog(
         title: Text(localizations.archiveNotFound),
         content: Text(
-          localizations.cloudNotLoadArchiveMemoStoreFromLocalStorage,
+          localizations.couldNotLoadArchiveMemoStoreFromLocalStorage,
         ),
         actions: actions,
       );
@@ -778,7 +778,7 @@ Widget richTextContents(
   return parser.contents;
 }
 
-/// Returns a indicator used when there are no memmos.
+/// Returns a indicator used when there are no memos.
 Widget noMemosIndicator(BuildContext context, IconData icon, String text) {
   return Padding(
     padding: const EdgeInsets.all(20.0),

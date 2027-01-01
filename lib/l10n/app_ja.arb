@@ -45,7 +45,7 @@
     "memoNotFound": "メモが見つかりません",
     "linkedMemoIsNotFound": "リンク先のメモが見つかりません。",
     "archiveNotFound": "アーカイブがみつかりません",
-    "cloudNotLoadArchiveMemoStoreFromLocalStorage": "アーカイブのメモストアのローカルストレージからの読み込みができませんでした。",
+    "couldNotLoadArchiveMemoStoreFromLocalStorage": "アーカイブのメモストアのローカルストレージからの読み込みができませんでした。",
     "unarchivingWasFailed": "アーカイブ解除に失敗しました",
     "couldNotUnarchiveMemo": "メモのアーカイブ解除ができませんでした。",
     "couldNotArchiveConflictingMemo": "衝突中のメモはアーカイブできません",

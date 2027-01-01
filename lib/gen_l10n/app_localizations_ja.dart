@@ -168,7 +168,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get archiveNotFound => 'アーカイブがみつかりません';
 
   @override
-  String get cloudNotLoadArchiveMemoStoreFromLocalStorage =>
+  String get couldNotLoadArchiveMemoStoreFromLocalStorage =>
       'アーカイブのメモストアのローカルストレージからの読み込みができませんでした。';
 
   @override

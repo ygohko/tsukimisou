@@ -57,7 +57,7 @@ void main() {
       MemoStoreLocalLoader.constructorHook = null;
     });
 
-    testWidgets('HomePage shoud have specified widgets.', (
+    testWidgets('HomePage should have specified widgets.', (
       WidgetTester tester,
     ) async {
       await init(tester);
@@ -65,7 +65,7 @@ void main() {
       expect(find.byIcon(Icons.add), findsOneWidget);
     });
 
-    testWidgets('HomePage shoud show EditingPage when user taps add button.', (
+    testWidgets('HomePage should show EditingPage when user taps add button.', (
       WidgetTester tester,
     ) async {
       await init(tester);

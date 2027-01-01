@@ -379,7 +379,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Could not load archive memo store from local storage.'**
-  String get cloudNotLoadArchiveMemoStoreFromLocalStorage;
+  String get couldNotLoadArchiveMemoStoreFromLocalStorage;
 
   /// Title for unarchiving failed error dialog.
   ///

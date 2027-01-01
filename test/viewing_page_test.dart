@@ -43,7 +43,7 @@ void main() {
       MemoStoreLocalSaver.constructorHook = null;
     });
 
-    // TODO: Add tests fo TinyMarkdown viewing mode.
+    // TODO: Add tests for TinyMarkdown viewing mode.
     testWidgets('ViewingPage should have specified widgets.', (
       WidgetTester tester,
     ) async {
