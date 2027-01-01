@@ -451,7 +451,7 @@ Future<void> showErrorDialog(
     );
   } else {
     final actions = <Widget>[];
-    if (appFlavor == 'development') {
+    if (isDevelopmentFlavor()) {
       actions.add(
         CupertinoDialogAction(
           onPressed: () {
