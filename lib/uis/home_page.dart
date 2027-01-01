@@ -75,11 +75,9 @@ class _HomePageState extends State<HomePage> {
   }
 
   @override
-  Future<void> didChangeDependencies() async {
+  void didChangeDependencies() {
     super.didChangeDependencies();
-    final settings = Provider.of<Settings>(context);
-    await settings.init();
-    setState(() {});
+    _didChangeDependenciesAsync();
   }
 
   @override
@@ -104,11 +102,16 @@ class _HomePageState extends State<HomePage> {
           final text = media.path;
           intent.reset();
           _addMemo(initialText: text);
-        } else {
-          intent.reset();
         }
       }
+      intent.reset();
     }
+  }
+
+  Future<void> _didChangeDependenciesAsync() async {
+    final settings = Provider.of<Settings>(context);
+    await settings.init();
+    setState(() {});
   }
 
   Future<void> _load() async {
