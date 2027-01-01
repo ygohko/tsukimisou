@@ -216,7 +216,7 @@ class MemoStoreMerger {
     _localMarkerText = text;
   }
 
-  /// Cloud markger text.
+  /// Cloud marker text.
   set cloudMarkerText(String text) {
     _cloudMarkerText = text;
   }
