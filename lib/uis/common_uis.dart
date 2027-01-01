@@ -527,7 +527,7 @@ Future<ArchiveNotFoundDialogResult> showArchiveNotFoundDialog(
       return AlertDialog(
         title: Text(localizations.archiveNotFound),
         content: Text(
-          localizations.cloudNotLoadArchiveMemoStoreFromLocalStorage,
+          localizations.couldNotLoadArchiveMemoStoreFromLocalStorage,
         ),
         actions: actions,
       );
