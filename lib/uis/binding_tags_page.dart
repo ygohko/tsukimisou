@@ -184,14 +184,12 @@ class _BindingTagsPageState extends State<BindingTagsPage> {
       if (tag != '') {
         snackBarText = localizations.thatTagAlreadyExists;
         setState(() {
-          if (tag != null) {
-            if (!_candidateTags.contains(tag)) {
-              _candidateTags.add(tag);
-              added = true;
-            }
-            if (!_boundTags.contains(tag)) {
-              _boundTags.add(tag);
-            }
+          if (!_candidateTags.contains(tag)) {
+            _candidateTags.add(tag);
+            added = true;
+          }
+          if (!_boundTags.contains(tag)) {
+            _boundTags.add(tag);
           }
         });
       } else {
