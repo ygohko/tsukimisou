@@ -45,7 +45,7 @@ class _SettingsPageState extends State<SettingsPage> {
   var _synchronizationHidden = false;
 
   @override
-  Future<void> didChangeDependencies() async {
+  void didChangeDependencies() {
     super.didChangeDependencies();
     final settings = Provider.of<Settings>(context, listen: false);
     final hidden = settings.getSynchronizationHidden();

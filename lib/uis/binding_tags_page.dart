@@ -184,14 +184,12 @@ class _BindingTagsPageState extends State<BindingTagsPage> {
       if (tag != '') {
         snackBarText = localizations.thatTagAlreadyExists;
         setState(() {
-          if (tag != null) {
-            if (!_candidateTags.contains(tag)) {
-              _candidateTags.add(tag);
-              added = true;
-            }
-            if (!_boundTags.contains(tag)) {
-              _boundTags.add(tag);
-            }
+          if (!_candidateTags.contains(tag)) {
+            _candidateTags.add(tag);
+            added = true;
+          }
+          if (!_boundTags.contains(tag)) {
+            _boundTags.add(tag);
           }
         });
       } else {
@@ -237,7 +235,7 @@ class _BindingTagsPageState extends State<BindingTagsPage> {
       'MemoStore.json',
     );
     try {
-      memoStoreSaver.execute();
+      await memoStoreSaver.execute();
     } on IOException {
       if (mounted) {
         // Save error
