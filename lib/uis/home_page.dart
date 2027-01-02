@@ -111,6 +111,9 @@ class _HomePageState extends State<HomePage> {
   Future<void> _didChangeDependenciesAsync() async {
     final settings = Provider.of<Settings>(context);
     await settings.init();
+    if (!mounted) {
+      return;
+    }
     setState(() {});
   }
 
